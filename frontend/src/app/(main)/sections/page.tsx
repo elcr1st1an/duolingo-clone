@@ -50,7 +50,7 @@ export default function SectionsPage() {
         onClick={() => router.push("/")}
         className="flex items-center gap-2 text-duo-eel font-bold mb-6 hover:text-duo-hare"
       >
-        <ArrowLeft size={20} /> Back
+        <ArrowLeft size={20} /> Volver
       </button>
 
       <div className="flex flex-col gap-4">

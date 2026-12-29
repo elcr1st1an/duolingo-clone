@@ -33,7 +33,7 @@ function ShopRow({ icon: Icon, name, description, price, color, bg }: {
       <span className="shrink-0 border-2 border-duo-swan rounded-xl px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-duo-wolf whitespace-nowrap">
         {price === "Prueba gratis" ? price : (
           <span className="flex items-center gap-1">
-            Get for <GemIcon size={12} /> {price}
+            Obtener por <GemIcon size={12} /> {price}
           </span>
         )}
       </span>
