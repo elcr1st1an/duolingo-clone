@@ -5,16 +5,16 @@ import { Check, Plus } from "lucide-react";
 import { Popover, PopoverPanel } from "../Popover";
 import { FlagIcon, FlagCode } from "../FlagIcon";
 
-const CURRENT_COURSE = { flag: "es" as FlagCode, name: "Spanish" };
+const CURRENT_COURSE = { flag: "es" as FlagCode, name: "Español" };
 
 // These aren't backed by real seeded content — clicking one shows a "coming
 // soon" message, per the assignment's "one seeded language is enough /
 // multiple languages can be a placeholder" allowance.
 const AVAILABLE_COURSES: { flag: FlagCode; name: string }[] = [
-  { flag: "fr", name: "French" },
-  { flag: "de", name: "German" },
-  { flag: "jp", name: "Japanese" },
-  { flag: "it", name: "Italian" },
+  { flag: "fr", name: "Francés" },
+  { flag: "de", name: "Alemán" },
+  { flag: "jp", name: "Japonés" },
+  { flag: "it", name: "Italiano" },
 ];
 
 export function CoursePopover({ level }: { level: number }) {
@@ -22,7 +22,7 @@ export function CoursePopover({ level }: { level: number }) {
   const [notice, setNotice] = useState<string | null>(null);
 
   const pickComingSoon = (name: string) => {
-    setNotice(`${name} isn't seeded in this demo yet — only Spanish has content.`);
+    setNotice(`${name} todavía no tiene contenido. Por ahora solo está disponible el curso de español.`);
     setTimeout(() => setNotice(null), 2500);
   };
 
@@ -38,7 +38,7 @@ export function CoursePopover({ level }: { level: number }) {
     >
       <PopoverPanel className="w-72">
         <p className="text-xs font-extrabold uppercase tracking-wide text-duo-hare mb-3">
-          {adding ? "Add a new course" : "My courses"}
+          {adding ? "Agregar un curso" : "Mis cursos"}
         </p>
 
         {!adding ? (
@@ -68,7 +68,7 @@ export function CoursePopover({ level }: { level: number }) {
               </button>
             ))}
             <button onClick={() => setAdding(false)} className="text-xs font-bold text-duo-blue mt-2 self-start">
-              ← Back
+              ← Volver
             </button>
           </div>
         )}

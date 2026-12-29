@@ -7,6 +7,7 @@ import { HeartIcon } from "./art/icons";
 import { useLessonStore } from "@/store/useLessonStore";
 import { useUserStore } from "@/store/useUserStore";
 import { FeedbackBar } from "./FeedbackBar";
+import { exerciseTypeLabel, promptInSpanish } from "@/lib/es";
 import { MultipleChoice } from "./exercises/MultipleChoice";
 import { TranslateWordBank } from "./exercises/TranslateWordBank";
 import { MatchPairs } from "./exercises/MatchPairs";
@@ -53,10 +54,10 @@ export function LessonPlayer({ skillId }: { skillId: number }) {
   if (loadError) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-3 text-center px-4">
-        <p className="text-duo-hare font-bold">Something went wrong loading this lesson.</p>
+        <p className="text-duo-hare font-bold">No se pudo cargar esta lección.</p>
         <div className="flex gap-3">
-          <button onClick={() => loadLesson(skillId, hearts)} className="btn-duo-outline">Retry</button>
-          <button onClick={() => router.push("/")} className="btn-duo-outline">Exit</button>
+          <button onClick={() => loadLesson(skillId, hearts)} className="btn-duo-outline">Reintentar</button>
+          <button onClick={() => router.push("/")} className="btn-duo-outline">Salir</button>
         </div>
       </div>
     );
@@ -89,7 +90,7 @@ export function LessonPlayer({ skillId }: { skillId: number }) {
   }
 
   if (loading || exercises.length === 0) {
-    return <div className="min-h-screen flex items-center justify-center text-duo-hare font-bold">Loading lesson...</div>;
+    return <div className="min-h-screen flex items-center justify-center text-duo-hare font-bold">Cargando lección...</div>;
   }
 
   const exercise = exercises[currentIndex];
@@ -111,7 +112,7 @@ export function LessonPlayer({ skillId }: { skillId: number }) {
     <div className="min-h-screen flex flex-col">
       {/* header: close + progress bar + hearts */}
       <div className="flex items-center gap-4 px-4 py-4 max-w-2xl mx-auto w-full">
-        <button onClick={() => router.push("/")} aria-label="Exit lesson">
+        <button onClick={() => router.push("/")} aria-label="Salir de la lección">
           <X className="text-duo-hare hover:text-duo-wolf" size={26} />
         </button>
         <div className="flex-1 h-4 bg-duo-swan rounded-full overflow-hidden">
@@ -126,9 +127,9 @@ export function LessonPlayer({ skillId }: { skillId: number }) {
       {/* exercise */}
       <div className="flex-1 flex flex-col justify-center max-w-2xl mx-auto w-full px-4 pb-32">
         <p className="text-xs font-extrabold uppercase tracking-wide text-duo-hare mb-2">
-          {exercise.type.replace("_", " ")}
+          {exerciseTypeLabel(exercise.type)}
         </p>
-        <h1 className="text-2xl font-extrabold text-duo-eel mb-8">{exercise.prompt}</h1>
+        <h1 className="text-2xl font-extrabold text-duo-eel mb-8">{promptInSpanish(exercise.prompt)}</h1>
         <ExerciseComponent
           exercise={exercise}
           disabled={answered}

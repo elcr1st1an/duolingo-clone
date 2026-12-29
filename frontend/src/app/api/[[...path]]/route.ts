@@ -111,7 +111,7 @@ async function handle(request: NextRequest): Promise<NextResponse> {
     const active = new Set(activeRows.map((row) => String(row.activity_date).slice(0, 10)));
     const today = new Date();
     const sunday = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - today.getUTCDay()));
-    const labels = ["S", "M", "T", "W", "T", "F", "S"];
+    const labels = ["D", "L", "M", "X", "J", "V", "S"];
     return json(labels.map((day_label, i) => {
       const date = new Date(sunday); date.setUTCDate(sunday.getUTCDate() + i);
       const dateString = date.toISOString().slice(0, 10);

@@ -73,37 +73,37 @@ export function NodePopover({
       {mode === "start" ? (
         <>
           <p className="text-white/85 font-bold text-sm mt-0.5 mb-3">
-            Lesson {lessonNumber} of {lessonTotal}
+            Lección {lessonNumber} de {lessonTotal}
           </p>
           <button
             onClick={onStart}
             className="w-full bg-white rounded-xl py-3 font-extrabold text-sm uppercase tracking-wide shadow-duo-card active:translate-y-0.5 transition-transform"
             style={{ color: bg }}
           >
-            Start +{xpReward} XP
+            Empezar · +{xpReward} XP
           </button>
         </>
       ) : (
         <>
           <p className="text-white/85 font-bold text-sm mt-0.5 mb-3">
-            Prove your proficiency with Legendary
+            Demuestra lo que sabes en el modo leyenda
           </p>
           <button
             onClick={onPractice}
             className="w-full bg-white rounded-xl py-3 font-extrabold text-sm uppercase tracking-wide shadow-duo-card active:translate-y-0.5 transition-transform mb-2"
             style={{ color: bg }}
           >
-            Practice +{Math.max(1, Math.floor(xpReward / 2))} XP
+            Practicar · +{Math.max(1, Math.floor(xpReward / 2))} XP
           </button>
           <button
             onClick={() => setLegendaryNote((v) => !v)}
             className="w-full rounded-xl py-3 font-extrabold text-sm uppercase tracking-wide text-white bg-duo-yellow shadow-duo-yellow active:translate-y-0.5 transition-transform"
           >
-            Legendary +{xpReward * 4} XP
+            Leyenda · +{xpReward * 4} XP
           </button>
           {legendaryNote && (
             <p className="mt-2 text-xs font-bold text-white/90 bg-black/15 rounded-lg px-3 py-2">
-              Legendary is a Super feature — coming soon in this demo.
+              El modo leyenda de Super todavía no está disponible.
             </p>
           )}
         </>

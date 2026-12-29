@@ -9,7 +9,7 @@ export function ComingSoon({ icon: Icon, title, description }: { icon: LucideIco
       <h1 className="text-xl font-extrabold text-duo-eel">{title}</h1>
       <p className="text-duo-wolf text-sm">{description}</p>
       <span className="mt-3 text-xs font-extrabold uppercase tracking-wide text-duo-blue bg-duo-blue/10 px-3 py-1.5 rounded-full">
-        Coming soon
+        Próximamente
       </span>
     </div>
   );

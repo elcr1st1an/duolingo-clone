@@ -24,7 +24,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       type="button"
       role="switch"
       aria-checked={isDark}
-      aria-label="Dark mode"
+      aria-label="Modo oscuro"
       onClick={toggle}
       // The sidebar's More popover closes when its trigger blurs. Suppressing
       // the mousedown default keeps focus where it is, so flipping the switch
@@ -36,7 +36,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       )}
     >
       {isDark ? <Moon size={18} className="text-duo-blue" /> : <Sun size={18} className="text-duo-wolf" />}
-      <span className="flex-1 text-left">Dark mode</span>
+      <span className="flex-1 text-left">Modo oscuro</span>
 
       {/* Track + knob. Held invisible until the stored preference has been
           read, so it can't flash in the wrong position on first paint. */}

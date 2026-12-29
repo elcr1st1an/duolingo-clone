@@ -31,11 +31,11 @@ export function JumpAheadBubble({ color = "green" }: { color?: string }) {
           colorClasses
         )}
       >
-        <SkipForward size={12} /> Jump here?
+        <SkipForward size={12} /> ¿Saltar aquí?
       </button>
       {open && (
         <div className="absolute top-full mt-1 left-1/2 -translate-x-1/2 bg-duo-inverse text-white text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap z-20 animate-pop-in">
-          Skip-ahead placement test coming soon
+          La prueba de nivel estará disponible pronto
         </div>
       )}
     </div>

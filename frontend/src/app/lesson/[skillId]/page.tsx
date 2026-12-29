@@ -5,7 +5,7 @@ import { LessonPlayer } from "@/components/features/LessonPlayer";
 // sit under a Suspense boundary (otherwise `next build` bails on this route).
 export default function LessonPage({ params }: { params: { skillId: string } }) {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-duo-hare font-bold">Loading lesson...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-duo-hare font-bold">Cargando lección...</div>}>
       <LessonPlayer skillId={Number(params.skillId)} />
     </Suspense>
   );

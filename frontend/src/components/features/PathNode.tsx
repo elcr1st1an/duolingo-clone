@@ -93,7 +93,7 @@ export function PathNode({
     >
       {status === "current" && kind === "lesson" && !popover && (
         <div className="absolute -top-11 left-1/2 -translate-x-1/2 bg-duo-card border-2 border-duo-swan text-duo-green font-extrabold text-xs uppercase tracking-wide px-4 py-1.5 rounded-xl shadow-duo-card animate-bounce-in whitespace-nowrap">
-          Start
+          Empezar
           <div className="absolute left-1/2 -translate-x-1/2 -bottom-[7px] w-3 h-3 bg-duo-card border-r-2 border-b-2 border-duo-swan rotate-45" />
         </div>
       )}

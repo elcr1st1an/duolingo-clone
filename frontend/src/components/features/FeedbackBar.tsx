@@ -17,7 +17,7 @@ export function FeedbackBar({ feedback, correctAnswer, canCheck, onCheck, onCont
       <div className="fixed bottom-0 left-0 right-0 border-t-2 border-duo-swan bg-duo-bg">
         <div className="max-w-2xl mx-auto px-4 py-4 flex justify-end">
           <button onClick={onCheck} disabled={!canCheck} className="btn-duo-green w-full sm:w-auto">
-            Check
+            Comprobar
           </button>
         </div>
       </div>
@@ -41,13 +41,13 @@ export function FeedbackBar({ feedback, correctAnswer, canCheck, onCheck, onCont
           )}
           <div>
             <p className={clsx("font-extrabold", correct ? "text-duo-green-dark" : "text-duo-red-dark")}>
-              {correct ? "Nicely done!" : "Correct solution:"}
+              {correct ? "¡Muy bien!" : "Respuesta correcta:"}
             </p>
             {!correct && <p className="text-duo-eel font-bold text-sm">{correctAnswer}</p>}
           </div>
         </div>
         <button onClick={onContinue} className={correct ? "btn-duo-green" : "btn-duo-red"}>
-          Continue
+          Continuar
         </button>
       </div>
     </div>

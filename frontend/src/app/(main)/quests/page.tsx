@@ -23,21 +23,21 @@ export default function QuestsPage() {
     <div className="flex gap-10 max-w-4xl mx-auto pt-6 pb-16">
       <div className="flex-1 min-w-0 max-w-lg">
         <div className="bg-duo-purple rounded-2xl px-6 py-5 text-white mb-8">
-          <p className="text-xl font-extrabold mb-1">Welcome Back!</p>
-          <p className="text-sm text-white/90">Complete quests to earn rewards!</p>
+          <p className="text-xl font-extrabold mb-1">¡Qué bueno verte!</p>
+          <p className="text-sm text-white/90">¡Completa misiones y gana recompensas!</p>
         </div>
 
         <div className="flex items-center justify-between mb-3">
-          <h2 className="font-extrabold text-duo-eel text-lg">Daily Quests</h2>
+          <h2 className="font-extrabold text-duo-eel text-lg">Misiones diarias</h2>
           <span className="text-xs font-extrabold text-duo-wolf uppercase tracking-wide">
-            {hoursUntilMidnight()} hours
+            Quedan {hoursUntilMidnight()} h
           </span>
         </div>
 
         <div className="border border-duo-swan rounded-2xl p-4 flex items-center gap-3 mb-3">
           <XpIcon size={42} />
           <div className="flex-1">
-            <p className="font-bold text-sm text-duo-eel mb-1.5">Earn {user.daily_xp_goal} XP</p>
+            <p className="font-bold text-sm text-duo-eel mb-1.5">Gana {user.daily_xp_goal} XP</p>
             <div className="h-3 bg-duo-swan rounded-full overflow-hidden">
               <div className="h-full bg-duo-yellow rounded-full transition-all" style={{ width: `${pct}%` }} />
             </div>
@@ -48,7 +48,7 @@ export default function QuestsPage() {
 
         <div className="border border-duo-swan rounded-2xl p-4 flex items-center gap-3 opacity-50">
           <GlossyBadge color="grey" size="sm" icon={Lock} muted />
-          <p className="text-sm font-bold text-duo-wolf">More quests unlock soon</p>
+          <p className="text-sm font-bold text-duo-wolf">Pronto habrá más misiones</p>
         </div>
       </div>
 

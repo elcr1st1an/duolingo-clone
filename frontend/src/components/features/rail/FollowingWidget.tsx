@@ -32,7 +32,7 @@ export function FollowingWidget() {
                 tab === t ? "bg-duo-card text-duo-eel shadow-duo-card" : "text-duo-hare"
               }`}
             >
-              {t}
+              {t === "following" ? "Siguiendo" : "Seguidores"}
             </button>
           ))}
         </div>
@@ -46,19 +46,19 @@ export function FollowingWidget() {
               </div>
             </div>
           ))}
-          {shown.length === 0 && <p className="text-xs text-duo-wolf">Nobody here yet.</p>}
+          {shown.length === 0 && <p className="text-xs text-duo-wolf">Aún no hay nadie aquí.</p>}
         </div>
       </div>
 
       <div className="border border-duo-swan rounded-2xl p-4">
-        <p className="font-extrabold text-duo-eel text-sm mb-3">Add Friends</p>
+        <p className="font-extrabold text-duo-eel text-sm mb-3">Agregar amigos</p>
         <div className="flex flex-col gap-3">
           <button className="flex items-center justify-between text-sm font-bold text-duo-eel cursor-default">
-            <span className="flex items-center gap-2"><Users size={16} className="text-duo-blue" /> Find friends</span>
+            <span className="flex items-center gap-2"><Users size={16} className="text-duo-blue" /> Buscar amigos</span>
             <ChevronRight size={16} className="text-duo-hare" />
           </button>
           <button className="flex items-center justify-between text-sm font-bold text-duo-eel cursor-default">
-            <span className="flex items-center gap-2"><UserPlus size={16} className="text-duo-green" /> Invite friends</span>
+            <span className="flex items-center gap-2"><UserPlus size={16} className="text-duo-green" /> Invitar amigos</span>
             <ChevronRight size={16} className="text-duo-hare" />
           </button>
         </div>

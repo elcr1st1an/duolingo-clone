@@ -28,13 +28,13 @@ import {
 // Settings + a few static extras behind a "More" popover — matching real
 // Duolingo's LEARN/LEADERBOARDS/QUESTS/SHOP/PROFILE + MORE structure.
 export const NAV_ITEMS = [
-  { href: "/", label: "Learn", icon: BirdhouseIcon },
-  { href: "/practice", label: "Practice", icon: DumbbellIcon },
-  { href: "/leaderboard", label: "Leaderboards", icon: ShieldIcon },
-  { href: "/quests", label: "Quests", icon: QuestChestIcon },
-  { href: "/shop", label: "Shop", icon: StorefrontIcon },
-  { href: "/profile", label: "Profile", icon: ProfileRingIcon },
-  { href: "/settings", label: "Settings", icon: CogIcon },
+  { href: "/", label: "Aprender", icon: BirdhouseIcon },
+  { href: "/practice", label: "Practicar", icon: DumbbellIcon },
+  { href: "/leaderboard", label: "Clasificación", icon: ShieldIcon },
+  { href: "/quests", label: "Misiones", icon: QuestChestIcon },
+  { href: "/shop", label: "Tienda", icon: StorefrontIcon },
+  { href: "/profile", label: "Perfil", icon: ProfileRingIcon },
+  { href: "/settings", label: "Ajustes", icon: CogIcon },
 ];
 
 // The selected row, in both navs: pale blue fill, blue rule, blue label.
@@ -49,7 +49,7 @@ export function Sidebar() {
 
   return (
     <aside className="hidden md:flex md:w-64 lg:w-72 flex-col border-r border-duo-swan h-screen sticky top-0 px-4 py-6 shrink-0">
-      <Link href="/" className="px-3 mb-8" aria-label="Lingo home">
+      <Link href="/" className="px-3 mb-8" aria-label="Inicio de Lingo">
         <Logo />
       </Link>
       <nav className="flex flex-col gap-1">
@@ -82,7 +82,7 @@ export function Sidebar() {
             <span className="w-[26px] h-[26px] rounded-full bg-duo-purple flex items-center justify-center shrink-0">
               <MoreHorizontal size={16} strokeWidth={3} className="text-white" />
             </span>
-            More
+            Más
           </button>
 
           {moreOpen && <MoreMenu pathname={pathname} />}
@@ -97,13 +97,13 @@ export function Sidebar() {
 function MoreMenu({ pathname }: { pathname: string }) {
   return (
     <div className="absolute left-full ml-2 bottom-0 w-60 bg-duo-card border border-duo-swan rounded-2xl shadow-xl py-2 z-30 animate-pop-in">
-      <MoreLink href="#" icon={GraduationCap} label="Lingo English Test" />
-      <MoreLink href="#" icon={School} label="Schools" />
+      <MoreLink href="#" icon={GraduationCap} label="Prueba de inglés de Lingo" />
+      <MoreLink href="#" icon={School} label="Escuelas" />
       <div className="my-1 border-t border-duo-swan" />
       <ThemeToggle />
-      <MoreLink href="/settings" icon={CogIcon} label="Settings" active={pathname === "/settings"} />
-      <MoreLink href="#" icon={HelpCircle} label="Help" />
-      <MoreLink href="#" icon={LogOut} label="Log Out" />
+      <MoreLink href="/settings" icon={CogIcon} label="Ajustes" active={pathname === "/settings"} />
+      <MoreLink href="#" icon={HelpCircle} label="Ayuda" />
+      <MoreLink href="#" icon={LogOut} label="Cerrar sesión" />
     </div>
   );
 }
@@ -130,10 +130,10 @@ function PromoWidget() {
   return (
     <div className="mt-auto border border-duo-swan rounded-2xl p-4 text-center">
       <DuoOwl size={52} className="mx-auto mb-1" />
-      <p className="font-extrabold text-sm text-duo-eel leading-snug mb-1">Want to learn faster?</p>
-      <p className="text-xs text-duo-wolf mb-3">Lingo makes it easy!</p>
+      <p className="font-extrabold text-sm text-duo-eel leading-snug mb-1">¿Quieres aprender más rápido?</p>
+      <p className="text-xs text-duo-wolf mb-3">¡Con Lingo es fácil!</p>
       <button className="w-full border-2 border-duo-blue text-duo-blue font-extrabold text-xs uppercase tracking-wide rounded-2xl py-2 cursor-default">
-        Try Flashcards
+        Probar tarjetas
       </button>
     </div>
   );

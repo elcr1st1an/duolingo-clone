@@ -1,7 +1,7 @@
 // Static, non-functional footer links — matches real Duolingo's right-rail
 // footer. Deliberately inert (no real About/Blog/Careers pages exist here);
 // present purely for visual parity.
-const LINKS = ["About", "Blog", "Store", "Efficacy", "Careers", "Investors", "Terms", "Privacy"];
+const LINKS = ["Acerca de", "Blog", "Tienda", "Resultados", "Empleo", "Inversionistas", "Términos", "Privacidad"];
 
 export function FooterLinks() {
   return (

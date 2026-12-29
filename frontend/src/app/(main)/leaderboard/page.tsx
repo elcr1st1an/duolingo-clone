@@ -16,11 +16,11 @@ const MEDAL_COLOR = ["text-duo-yellow-dark", "text-duo-hare", "text-duo-fox"];
 // learner hasn't reached are drawn in the grey ramp, which is how real
 // Duolingo shows the ladder above the standings.
 const LEAGUES: { tier: LeagueTier; name: string }[] = [
-  { tier: "bronze", name: "Bronze" },
-  { tier: "silver", name: "Silver" },
-  { tier: "gold", name: "Gold" },
-  { tier: "sapphire", name: "Sapphire" },
-  { tier: "ruby", name: "Ruby" },
+  { tier: "bronze", name: "Bronce" },
+  { tier: "silver", name: "Plata" },
+  { tier: "gold", name: "Oro" },
+  { tier: "sapphire", name: "Zafiro" },
+  { tier: "ruby", name: "Rubí" },
 ];
 
 export default function LeaderboardPage() {
@@ -43,8 +43,8 @@ export default function LeaderboardPage() {
 
       <div className="flex flex-col items-center text-center mb-6">
         <LeagueBadgeIcon size={88} tier="bronze" className="mb-3" />
-        <h1 className="text-2xl font-extrabold text-duo-eel">Bronze League</h1>
-        <p className="text-duo-wolf text-sm">Top learners this week</p>
+        <h1 className="text-2xl font-extrabold text-duo-eel">Liga de bronce</h1>
+        <p className="text-duo-wolf text-sm">Estudiantes con más XP esta semana</p>
       </div>
 
       <div className="border border-duo-swan rounded-2xl divide-y divide-duo-swan overflow-hidden">
@@ -62,7 +62,7 @@ export default function LeaderboardPage() {
             <Avatar name={entry.display_name} seed={entry.username} size={36} isOwl={entry.is_current_user} />
             <span className={clsx("flex-1 font-bold", entry.is_current_user ? "text-duo-blue" : "text-duo-eel")}>
               {entry.display_name}
-              {entry.is_current_user && " (You)"}
+              {entry.is_current_user && " (Tú)"}
             </span>
             <span className="font-bold text-duo-wolf text-sm">{entry.weekly_xp} XP</span>
           </div>

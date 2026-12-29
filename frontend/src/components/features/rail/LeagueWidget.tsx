@@ -11,15 +11,15 @@ export function LeagueWidget() {
   return (
     <div className="border border-duo-swan rounded-2xl p-4">
       <div className="flex items-center justify-between mb-2">
-        <p className="font-extrabold text-duo-eel text-sm">Bronze League</p>
+        <p className="font-extrabold text-duo-eel text-sm">Liga de bronce</p>
         <Link href="/leaderboard" className="text-xs font-extrabold text-duo-blue uppercase tracking-wide">
-          View League
+          Ver liga
         </Link>
       </div>
       <div className="flex items-center gap-3">
         <LeagueBadgeIcon size={40} tier="bronze" className="shrink-0" />
         <p className="text-xs text-duo-wolf leading-snug">
-          Complete a lesson to join this week's leaderboard and compete against other learners.
+          Completa una lección para entrar en la clasificación semanal y competir con otros estudiantes.
         </p>
       </div>
     </div>

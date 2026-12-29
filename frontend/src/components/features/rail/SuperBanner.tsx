@@ -14,14 +14,14 @@ export function SuperBanner() {
         <DuoOwl size={64} gradient className="shrink-0" />
         <div className="min-w-0">
           <SuperWordmark className="text-base" />
-          <p className="font-extrabold text-duo-eel leading-snug">Try Super for free</p>
+          <p className="font-extrabold text-duo-eel leading-snug">Prueba Super gratis</p>
           <p className="text-sm text-duo-wolf leading-snug">
-            No ads, personalized practice, and unlimited Legendary!
+            Sin anuncios, práctica personalizada y modo leyenda ilimitado.
           </p>
         </div>
       </div>
       <button className="bg-duo-indigo text-white font-extrabold text-xs uppercase tracking-wide rounded-2xl px-5 py-3 shrink-0 shadow-duo-indigo cursor-default whitespace-nowrap">
-        Try 1 week free
+        Probar gratis 1 semana
       </button>
     </div>
   );

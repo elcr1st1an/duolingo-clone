@@ -12,8 +12,8 @@ import { api, PathResponse } from "@/lib/api";
 // placeholders, per the assignment's allowance to mock out-of-scope content
 // rather than fake real progress for it.
 const FUTURE_SECTIONS = [
-  { name: "Section 2", units: 3 },
-  { name: "Section 3", units: 3 },
+  { name: "Sección 2", units: 3 },
+  { name: "Sección 3", units: 3 },
 ];
 
 export default function SectionsPage() {
@@ -40,7 +40,7 @@ export default function SectionsPage() {
   }
 
   const pickComingSoon = (name: string) => {
-    setNotice(`${name} isn't seeded in this demo yet — only Section 1 has content.`);
+    setNotice(`${name} todavía no tiene contenido. Por ahora solo está disponible la sección 1.`);
     setTimeout(() => setNotice(null), 2500);
   };
 
@@ -55,13 +55,13 @@ export default function SectionsPage() {
 
       <div className="flex flex-col gap-4">
         <div className="bg-duo-blue/10 border border-duo-blue/20 rounded-2xl p-5">
-          <p className="text-xs font-extrabold uppercase tracking-wide text-duo-blue mb-1">A1 · In progress</p>
-          <h2 className="text-2xl font-extrabold text-duo-eel mb-3">Section 1</h2>
+          <p className="text-xs font-extrabold uppercase tracking-wide text-duo-blue mb-1">A1 · En curso</p>
+          <h2 className="text-2xl font-extrabold text-duo-eel mb-3">Sección 1</h2>
           <div className="h-3 bg-duo-card rounded-full overflow-hidden mb-1">
             <div className="h-full bg-duo-blue rounded-full transition-all" style={{ width: `${pct}%` }} />
           </div>
-          <p className="text-xs font-bold text-duo-wolf mb-4">{pct}% complete</p>
-          <button onClick={() => router.push("/")} className="btn-duo-blue">Continue</button>
+          <p className="text-xs font-bold text-duo-wolf mb-4">{pct}% completado</p>
+          <button onClick={() => router.push("/")} className="btn-duo-blue">Continuar</button>
         </div>
 
         {FUTURE_SECTIONS.map((section) => (
@@ -71,13 +71,13 @@ export default function SectionsPage() {
             </div>
             <div className="flex-1">
               <h3 className="font-extrabold text-duo-eel">{section.name}</h3>
-              <p className="text-xs font-bold text-duo-hare">{section.units} units · locked</p>
+              <p className="text-xs font-bold text-duo-hare">{section.units} unidades · bloqueadas</p>
             </div>
             <button
               onClick={() => pickComingSoon(section.name)}
               className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-duo-hare border-2 border-duo-swan rounded-xl px-3 py-2"
             >
-              <Sparkles size={14} /> Coming soon
+              <Sparkles size={14} /> Próximamente
             </button>
           </div>
         ))}

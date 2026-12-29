@@ -18,8 +18,8 @@ export function GemsPopover({ gems }: { gems: number }) {
         <div className="flex items-center gap-3 mb-1">
           <GemIcon size={40} />
           <div>
-            <p className="font-extrabold text-duo-eel">Gems</p>
-            <p className="text-sm text-duo-wolf">You have {gems} gems</p>
+            <p className="font-extrabold text-duo-eel">Gemas</p>
+            <p className="text-sm text-duo-wolf">Tienes {gems} gemas</p>
           </div>
         </div>
         <Link href="/shop" className="text-sm font-extrabold text-duo-blue mt-2 inline-block">

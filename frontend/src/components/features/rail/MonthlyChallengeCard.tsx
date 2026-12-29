@@ -12,17 +12,17 @@ export function MonthlyChallengeCard() {
       <div className="flex items-center gap-3 mb-3">
         <TrophyIcon size={34} className="shrink-0" />
         <p className="font-extrabold text-duo-eel text-sm leading-snug">
-          Monthly challenges unlock soon!
+          ¡Pronto habrá retos mensuales!
         </p>
       </div>
       <p className="text-xs text-duo-wolf leading-snug mb-3">
-        Complete each month's challenge to earn exclusive badges.
+        Completa el reto de cada mes para ganar insignias exclusivas.
       </p>
       <Link
         href="/"
         className="block text-center bg-duo-card border-2 border-duo-swan text-duo-blue font-extrabold text-xs uppercase tracking-wide rounded-2xl py-2.5"
       >
-        Start a Lesson
+        Empezar una lección
       </Link>
     </div>
   );

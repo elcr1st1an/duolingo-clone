@@ -11,8 +11,8 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "Lingo — the free, fun way to learn a language",
-  description: "Learn a language for free, forever.",
+  title: "Lingo — aprende idiomas a tu ritmo",
+  description: "Aprende un idioma con lecciones cortas y divertidas.",
 };
 
 // Runs before first paint, ahead of React, so a dark-mode user never sees a
@@ -33,7 +33,7 @@ const themeBootScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="es" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>

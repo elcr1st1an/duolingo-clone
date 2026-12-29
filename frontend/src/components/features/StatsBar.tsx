@@ -21,7 +21,7 @@ export function StatsBar() {
     return (
       <div className="flex items-center justify-end gap-2 w-full max-w-3xl mx-auto px-4 py-4 text-sm font-bold text-duo-red">
         <WifiOff size={16} /> Can't reach the server
-        <button onClick={fetchUser} className="underline underline-offset-2">Retry</button>
+        <button onClick={fetchUser} className="underline underline-offset-2">Reintentar</button>
       </div>
     );
   }
@@ -33,7 +33,7 @@ export function StatsBar() {
       {/* Below `md` the Sidebar (and with it the wordmark) is hidden, so the
           top bar carries the brand instead — same as real Duolingo's mobile
           web header. */}
-      <Link href="/" className="md:hidden" aria-label="Lingo home">
+      <Link href="/" className="md:hidden" aria-label="Inicio de Lingo">
         <Logo size="sm" />
       </Link>
       <CoursePopover level={Math.floor(user.total_xp / 50) + 1} />

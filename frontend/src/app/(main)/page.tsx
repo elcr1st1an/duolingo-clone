@@ -22,14 +22,14 @@ export default function HomePage() {
   if (error) {
     return (
       <div className="flex flex-col items-center gap-3 pt-24 text-center">
-        <p className="text-duo-hare font-bold">Couldn't load your path — is the backend running?</p>
-        <button onClick={loadPath} className="btn-duo-outline">Retry</button>
+        <p className="text-duo-hare font-bold">No se pudo cargar tu ruta. ¿Está disponible el servicio?</p>
+        <button onClick={loadPath} className="btn-duo-outline">Reintentar</button>
       </div>
     );
   }
 
   if (!path) {
-    return <div className="flex justify-center pt-24 text-duo-hare font-bold">Loading your path...</div>;
+    return <div className="flex justify-center pt-24 text-duo-hare font-bold">Cargando tu ruta...</div>;
   }
 
   return (

@@ -11,8 +11,8 @@ function formatCountdown(seconds: number | null): string {
   if (seconds === null) return "";
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.ceil((seconds % 3600) / 60);
-  if (hours > 0) return `${hours} hour${hours === 1 ? "" : "s"}`;
-  return `${minutes} minute${minutes === 1 ? "" : "s"}`;
+  if (hours > 0) return `${hours} h`;
+  return `${minutes} min`;
 }
 
 export function HeartsPopover({ hearts, maxHearts, onChange }: {
@@ -30,13 +30,13 @@ export function HeartsPopover({ hearts, maxHearts, onChange }: {
       await api.refillHearts();
       onChange();
     } catch {
-      setNotice("Not enough gems to refill right now.");
+      setNotice("No tienes suficientes gemas para recargar ahora.");
       setTimeout(() => setNotice(null), 2500);
     }
   };
 
   const comingSoon = () => {
-    setNotice("Unlimited hearts (Super) isn't wired up in this demo.");
+    setNotice("Los corazones ilimitados de Super aún no están disponibles.");
     setTimeout(() => setNotice(null), 2500);
   };
 
@@ -52,7 +52,7 @@ export function HeartsPopover({ hearts, maxHearts, onChange }: {
       }
     >
       <PopoverPanel className="text-center">
-        <p className="font-extrabold text-duo-eel mb-3">Hearts</p>
+        <p className="font-extrabold text-duo-eel mb-3">Corazones</p>
         <div className="flex justify-center gap-1.5 mb-3">
           {Array.from({ length: maxHearts }).map((_, i) => (
             <HeartIcon key={i} size={28} muted={i >= hearts} />
@@ -60,10 +60,10 @@ export function HeartsPopover({ hearts, maxHearts, onChange }: {
         </div>
 
         {full ? (
-          <p className="text-sm text-duo-wolf mb-4">Hearts are full — keep on learning!</p>
+          <p className="text-sm text-duo-wolf mb-4">Tienes todos los corazones. ¡Sigue aprendiendo!</p>
         ) : (
           <p className="text-sm mb-4">
-            <span className="font-extrabold text-duo-red">Next heart in {formatCountdown(nextIn)}</span>
+            <span className="font-extrabold text-duo-red">Siguiente corazón en {formatCountdown(nextIn)}</span>
           </p>
         )}
 
@@ -72,7 +72,7 @@ export function HeartsPopover({ hearts, maxHearts, onChange }: {
             <span className="flex items-center gap-2 font-bold text-sm text-duo-eel">
               <InfinityIcon size={18} className="text-duo-purple" /> Unlimited hearts
             </span>
-            <span className="text-xs font-extrabold text-duo-purple">FREE TRIAL</span>
+            <span className="text-xs font-extrabold text-duo-purple">PRUEBA GRATIS</span>
           </button>
           <button
             onClick={refill}

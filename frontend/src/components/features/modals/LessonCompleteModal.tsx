@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
 import { LessonCompleteResult } from "@/lib/api";
+import { courseLabel } from "@/lib/es";
 import { DuoOwl } from "../art/DuoOwl";
 import { CrownIcon, FlameIcon, TargetIcon, XpIcon, ArtIconProps } from "../art/icons";
 
@@ -37,20 +38,20 @@ export function LessonCompleteModal({ result }: { result: LessonCompleteResult }
 
       <div className="text-center flex flex-col items-center gap-2 animate-pop-in max-w-sm w-full">
         <DuoOwl size={128} className="mb-1" />
-        <h2 className="text-2xl font-extrabold text-duo-yellow-dark">Lesson complete!</h2>
+        <h2 className="text-2xl font-extrabold text-duo-yellow-dark">¡Lección completada!</h2>
         {result.next_skill_unlocked && (
-          <p className="text-duo-green font-bold text-sm">"{result.next_skill_unlocked}" unlocked!</p>
+          <p className="text-duo-green font-bold text-sm">¡Se desbloqueó «{courseLabel(result.next_skill_unlocked)}»!</p>
         )}
 
         <div className="grid grid-cols-2 gap-3 w-full my-6">
-          <StatChip icon={XpIcon} color="yellow" label="Total XP" value={`+${result.xp_earned}`} />
-          <StatChip icon={FlameIcon} color="fox" label="Day streak" value={result.streak} />
-          <StatChip icon={CrownIcon} color="purple" label="Crowns" value={result.crowns} />
-          <StatChip icon={TargetIcon} color="blue" label="Daily goal" value={result.daily_goal_met ? "Met!" : "Not yet"} />
+          <StatChip icon={XpIcon} color="yellow" label="XP total" value={`+${result.xp_earned}`} />
+          <StatChip icon={FlameIcon} color="fox" label="Racha diaria" value={result.streak} />
+          <StatChip icon={CrownIcon} color="purple" label="Coronas" value={result.crowns} />
+          <StatChip icon={TargetIcon} color="blue" label="Meta diaria" value={result.daily_goal_met ? "¡Cumplida!" : "Pendiente"} />
         </div>
 
         <button onClick={() => router.push("/")} className="btn-duo-green w-full">
-          Continue
+          Continuar
         </button>
       </div>
     </div>

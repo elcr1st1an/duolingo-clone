@@ -25,9 +25,9 @@ export function StreakPopover({ streak }: { streak: number }) {
     >
       <PopoverPanel>
         <div className={clsx("rounded-2xl p-4 -m-1 mb-4", streak > 0 ? "bg-duo-fox/10" : "bg-duo-snow")}>
-          <p className="font-extrabold text-lg text-duo-eel">{streak} day streak</p>
+          <p className="font-extrabold text-lg text-duo-eel">Racha de {streak} {streak === 1 ? "día" : "días"}</p>
           <p className="text-sm text-duo-wolf mt-1">
-            {streak > 0 ? "Keep it up — do a lesson today to extend it!" : "Do a lesson today to start a new streak!"}
+            {streak > 0 ? "¡Sigue así! Haz una lección hoy para mantener tu racha." : "Haz una lección hoy para iniciar una racha."}
           </p>
 
           <div className="flex justify-between mt-4">
@@ -53,8 +53,8 @@ export function StreakPopover({ streak }: { streak: number }) {
             <Lock size={18} className="text-duo-hare" />
           </div>
           <div>
-            <p className="font-bold text-sm text-duo-eel">Streak Society</p>
-            <p className="text-xs text-duo-wolf">Reach a 7 day streak to unlock exclusive rewards.</p>
+            <p className="font-bold text-sm text-duo-eel">Sociedad de rachas</p>
+            <p className="text-xs text-duo-wolf">Mantén una racha de 7 días para desbloquear recompensas exclusivas.</p>
           </div>
         </div>
       </PopoverPanel>

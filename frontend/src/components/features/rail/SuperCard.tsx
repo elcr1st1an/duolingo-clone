@@ -18,13 +18,13 @@ export function SuperCard() {
       <DuoOwl size={78} gradient className="absolute -top-1 right-1 pointer-events-none" />
       <SuperWordmark className="text-lg mb-2" />
       <p className="font-extrabold text-duo-eel leading-snug mb-1 max-w-[60%]">
-        Try Super for free
+        Prueba Super gratis
       </p>
       <p className="text-sm text-duo-wolf leading-snug mb-4">
-        No ads, personalized practice, and unlimited Legendary!
+        Sin anuncios, práctica personalizada y modo leyenda ilimitado.
       </p>
       <button className="w-full bg-duo-indigo text-white font-extrabold text-sm uppercase tracking-wide rounded-2xl py-3 shadow-duo-indigo cursor-default">
-        Try 1 week free
+        Probar gratis 1 semana
       </button>
     </div>
   );

@@ -9,6 +9,7 @@ import { Avatar } from "@/components/features/art/Avatar";
 import {
   ArtIconProps, CrownIcon, FlameIcon, LeagueBadgeIcon, TargetIcon, TrophyIcon, XpIcon,
 } from "@/components/features/art/icons";
+import { achievementLabel } from "@/lib/es";
 
 // Maps the achievement rows' `icon_name` (seeded in backend/app/seed.py) onto
 // the art set. Unearned badges render the same shape in the grey ramp rather
@@ -28,7 +29,7 @@ export default function ProfilePage() {
     api.getProfile().then(setProfile).catch((err) => console.error("Failed to load profile", err));
   }, []);
 
-  if (!profile) return <div className="pt-24 text-center text-duo-hare font-bold">Loading profile...</div>;
+  if (!profile) return <div className="pt-24 text-center text-duo-hare font-bold">Cargando perfil...</div>;
   const { user } = profile;
 
   return (
@@ -43,15 +44,15 @@ export default function ProfilePage() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 mb-8">
-          <StatCard icon={FlameIcon} label="Day streak" value={user.streak} />
-          <StatCard icon={XpIcon} label="Total XP" value={user.total_xp} />
-          <StatCard icon={CrownIcon} label="Skills completed" value={profile.skills_completed} />
-          <StatCard icon={TargetIcon} label="Lessons completed" value={profile.lessons_completed} />
+          <StatCard icon={FlameIcon} label="Racha diaria" value={user.streak} />
+          <StatCard icon={XpIcon} label="XP total" value={user.total_xp} />
+          <StatCard icon={CrownIcon} label="Habilidades completadas" value={profile.skills_completed} />
+          <StatCard icon={TargetIcon} label="Lecciones completadas" value={profile.lessons_completed} />
         </div>
 
         <div className="flex items-center justify-between mb-3">
-          <h2 className="font-extrabold text-duo-eel text-lg">Achievements</h2>
-          <span className="text-xs font-extrabold text-duo-blue uppercase tracking-wide">View All</span>
+          <h2 className="font-extrabold text-duo-eel text-lg">Logros</h2>
+          <span className="text-xs font-extrabold text-duo-blue uppercase tracking-wide">Ver todos</span>
         </div>
         <div className="flex flex-col divide-y divide-duo-swan border border-duo-swan rounded-2xl px-4">
           {profile.achievements.map((a) => {
@@ -62,10 +63,10 @@ export default function ProfilePage() {
                 <Icon size={46} muted={!a.earned} />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">
-                    <p className="font-extrabold text-sm text-duo-eel">{a.title}</p>
-                    <span className="text-xs font-bold text-duo-wolf shrink-0 ml-2">{a.earned ? "Earned!" : "Locked"}</span>
+                    <p className="font-extrabold text-sm text-duo-eel">{achievementLabel(a.code, "title", a.title)}</p>
+                    <span className="text-xs font-bold text-duo-wolf shrink-0 ml-2">{a.earned ? "Conseguido" : "Bloqueado"}</span>
                   </div>
-                  <p className="text-xs text-duo-wolf mb-2">{a.description}</p>
+                  <p className="text-xs text-duo-wolf mb-2">{achievementLabel(a.code, "description", a.description)}</p>
                   <div className="h-2 bg-duo-swan rounded-full overflow-hidden">
                     <div className={clsx("h-full rounded-full", a.earned ? "bg-duo-yellow" : "bg-duo-hare/40")} style={{ width: `${pct}%` }} />
                   </div>

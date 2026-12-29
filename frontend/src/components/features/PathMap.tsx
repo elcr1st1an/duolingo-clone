@@ -10,6 +10,7 @@ import { NodePopover, NodePopoverMode } from "./NodePopover";
 import { GuidebookButton } from "./GuidebookButton";
 import { GlossyColor } from "./GlossyBadge";
 import { useUserStore } from "@/store/useUserStore";
+import { courseLabel } from "@/lib/es";
 
 // Classic Duolingo "snake" offsets — repeats every 8 nodes, alternating
 // left and right (measured off the real path: amplitude ~70px, swinging
@@ -133,9 +134,9 @@ export function PathMap({ path, onRefresh }: { path: PathResponse; onRefresh?: (
               className="flex items-center gap-1.5 text-xs font-bold uppercase opacity-90 hover:opacity-100 hover:underline underline-offset-2"
             >
               <ArrowLeft size={14} strokeWidth={3} />
-              {banner.title}
+              {courseLabel(banner.title)}
             </button>
-            <p className="font-extrabold text-lg truncate">{banner.description}</p>
+            <p className="font-extrabold text-lg truncate">{courseLabel(banner.description)}</p>
           </div>
           <GuidebookButton />
         </div>
@@ -166,7 +167,7 @@ export function PathMap({ path, onRefresh }: { path: PathResponse; onRefresh?: (
             {unitIdx > 0 && (
               <div className="flex items-center gap-4 px-2 py-8">
                 <span className="h-px flex-1 bg-duo-swan" />
-                <span className="text-sm font-bold text-duo-hare text-center">{unit.description}</span>
+                <span className="text-sm font-bold text-duo-hare text-center">{courseLabel(unit.description)}</span>
                 <span className="h-px flex-1 bg-duo-swan" />
               </div>
             )}
@@ -185,7 +186,7 @@ export function PathMap({ path, onRefresh }: { path: PathResponse; onRefresh?: (
                       colorTheme={unit.color_theme}
                       offset={offset}
                       clickable={false}
-                      label="Unit trophy"
+                      label="Trofeo de la unidad"
                     />
                   );
                 }
@@ -202,7 +203,7 @@ export function PathMap({ path, onRefresh }: { path: PathResponse; onRefresh?: (
                       offset={offset}
                       clickable={!!cp?.available && !openingChest}
                       onActivate={() => handleOpenChest(unit.id)}
-                      label={cp?.opened ? "Treasure chest (opened)" : cp?.available ? "Open treasure chest" : "Treasure chest"}
+                      label={cp?.opened ? "Cofre abierto" : cp?.available ? "Abrir cofre" : "Cofre del tesoro"}
                     />
                   );
                 }
@@ -223,14 +224,14 @@ export function PathMap({ path, onRefresh }: { path: PathResponse; onRefresh?: (
                     offset={offset}
                     clickable={clickable}
                     onActivate={() => setOpenNode(isOpen ? null : nodeKey)}
-                    label={skill.title}
+                      label={courseLabel(skill.title)}
                     showJump={jumpTarget}
                     jumpTarget={jumpTarget}
                     progressPct={status === "current" ? skill.lessons_completed / Math.max(skill.total_lessons, 1) : 0}
                     popover={isOpen ? (
                       <NodePopover
                         color={popColor}
-                        unitTitle={unit.description}
+                        unitTitle={courseLabel(unit.description)}
                         mode={mode}
                         lessonNumber={Math.min(skill.lessons_completed + 1, skill.total_lessons)}
                         lessonTotal={skill.total_lessons}
@@ -250,7 +251,7 @@ export function PathMap({ path, onRefresh }: { path: PathResponse; onRefresh?: (
 
       {reward !== null && (
         <p className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-duo-inverse text-white text-sm font-extrabold px-5 py-3 rounded-xl shadow-duo-card animate-pop-in z-50 flex items-center gap-2">
-          <GemIcon size={18} /> +{reward} gems!
+          <GemIcon size={18} /> ¡+{reward} gemas!
         </p>
       )}
     </div>

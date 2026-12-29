@@ -17,15 +17,15 @@ export function DailyQuestsWidget() {
   return (
     <div className="border border-duo-swan rounded-2xl p-4">
       <div className="flex items-center justify-between mb-3">
-        <p className="font-extrabold text-duo-eel text-sm">Daily Quests</p>
+        <p className="font-extrabold text-duo-eel text-sm">Misiones diarias</p>
         <Link href="/quests" className="text-xs font-extrabold text-duo-blue uppercase tracking-wide">
-          View All
+          Ver todas
         </Link>
       </div>
       <div className="flex items-center gap-3">
         <XpIcon size={30} />
         <div className="flex-1">
-          <p className="text-xs font-bold text-duo-eel mb-1">Earn {user.daily_xp_goal} XP</p>
+          <p className="text-xs font-bold text-duo-eel mb-1">Gana {user.daily_xp_goal} XP</p>
           <div className="h-2.5 bg-duo-swan rounded-full overflow-hidden">
             <div className="h-full bg-duo-yellow rounded-full transition-all" style={{ width: `${pct}%` }} />
           </div>
