@@ -29,7 +29,7 @@ jobs:
         env:
           NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'https://api.lingo.x.net.do' }}
         run: npm run build
-      - name: Configure SSH
+      - name: Configure SFTP
         env:
           CPANEL_SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
         run: |
@@ -39,8 +39,11 @@ jobs:
           ssh-keyscan -p 22 latam.intodomain.com >> ~/.ssh/known_hosts
       - name: Deploy frontend and restart cPanel app
         run: |
-          target='xnetdo@latam.intodomain.com:/home/xnetdo/lingo-app/frontend'
-          rsync -az --delete frontend/.next/standalone/ "$target/"
-          if [ -d frontend/public ]; then rsync -az frontend/public/ "$target/public/"; fi
-          rsync -az --delete frontend/.next/static/ "$target/.next/static/"
-          ssh -p 22 xnetdo@latam.intodomain.com 'mkdir -p /home/xnetdo/lingo-app/frontend/tmp && touch /home/xnetdo/lingo-app/frontend/tmp/restart.txt'
+          mkdir -p frontend/tmp
+          touch frontend/tmp/restart.txt
+          sftp -b - -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -P 22 xnetdo@latam.intodomain.com <<'SFTP'
+          put -r frontend/.next/standalone/. /home/xnetdo/lingo-app/frontend/
+          put -r frontend/.next/static /home/xnetdo/lingo-app/frontend/.next/
+          put -r frontend/public/. /home/xnetdo/lingo-app/frontend/public/
+          put frontend/tmp/restart.txt /home/xnetdo/lingo-app/frontend/tmp/restart.txt
+          SFTP
