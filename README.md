@@ -129,41 +129,31 @@ To reseed from scratch: delete `app/duolingo.db` and restart the server
 ```bash
 cd frontend
 npm install
-cp .env.example .env.local   # set NEXT_PUBLIC_API_URL if backend isn't on :8000
+cp .env.example .env.local   # configure MYSQL_* for the local Next.js API
 npm run dev
 ```
 
-Runs on `http://localhost:3000`.
+Runs on `http://localhost:3000`. The API is implemented by Next.js at
+`/api/*` and connects to MySQL using the `MYSQL_*` variables in `.env.local`.
 
 ## Deployment
 
-**Backend → Render** (web service, root directory `backend`):
+The cPanel deployment builds the Next.js app in GitHub Actions and uploads the
+standalone Node.js application. The application serves its API from the same
+origin at `/api/*`; Python/Passenger is not part of the production path.
 
-| Setting | Value |
-|---|---|
-| Build command | `pip install -r requirements.txt` |
-| Start command | `uvicorn app.main:app --host 0.0.0.0 --port $PORT` (also in `Procfile`) |
-| `PYTHON_VERSION` | `3.11.9` |
-| `CORS_ORIGINS` | the Vercel URL, comma-separated |
+The cPanel Node.js application at `lingo.x.net.do` serves the site and API.
+GitHub Actions builds the standalone Next.js app and uploads it to cPanel;
+requests use the same-origin `/api/*` routes. Python and the old API subdomain
+are no longer part of this deployment path.
 
-`PYTHON_VERSION` is not optional. Render **ignores `runtime.txt`** (it's
-deprecated there, though the file is kept for Heroku-style platforms that
-still read it), so without the env var the service builds on Python 3.14 —
-for which `pydantic-core` ships no wheel, so pip falls back to compiling it
-from Rust and the build fails on a read-only cargo cache. The error surfaces
-as a maturin failure with no obvious link to the Python version.
-
-`CORS_ORIGINS` is read in `main.py` and defaults to `*`, so the first deploy
-works before the frontend URL exists; set it once Vercel has assigned one.
-
-**Frontend → Vercel** (root directory `frontend`): set
-`NEXT_PUBLIC_API_URL` to the Render service URL. No other configuration.
-
-On Render's free tier the SQLite file lives on ephemeral disk, so the
-database is recreated and reseeded whenever the instance restarts. That's
-deliberate for a demo — the seeded learner is always in a known good state —
-but it does mean progress made on the live link isn't permanent. Locally the
-file persists normally.
+The cPanel MySQL database is `xnetdo_lingo_app`, with a dedicated account
+limited to that database. cPanel stores `MYSQL_HOST`, `MYSQL_PORT`,
+`MYSQL_DATABASE`, `MYSQL_USER`, and `MYSQL_PASSWORD` in the Node.js app
+environment. Never commit real values or put them in GitHub Actions. On its
+first API request, the app creates its tables and inserts the demo course if
+the database has no users. The frontend uses `NEXT_PUBLIC_API_URL` only for a
+deliberate external API origin; leave it blank for cPanel.
 
 ## Architecture overview
 
@@ -174,12 +164,10 @@ The data model still fully supports multiple users — the leaderboard is
 seeded with 6 other real user rows — only the *authentication* is stubbed,
 not the schema.
 
-**Backend layering:** `routes.py` (HTTP) → `crud.py` (business logic + DB
-queries) → `models.py` (schema). Pydantic schemas in `schemas.py` are kept
-separate from ORM models so the API contract can evolve independently of
-storage. This keeps routes as thin translators and puts all the interesting
-gamification rules (streak decay, heart regen, crown progression, skill
-unlocking, achievement evaluation) in one testable place.
+**API:** Next.js Node route handlers provide `/api/*` and use MySQL for the
+course, learner progress, hearts, achievements, and leaderboard. The previous
+Python implementation remains in `backend/` as legacy source, but production
+requests do not start or depend on it.
 
 **Frontend state:** Two Zustand stores. `useUserStore` holds the top-bar
 gamification numbers (streak/XP/hearts/gems) and is refetched after any

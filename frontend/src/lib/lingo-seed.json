@@ -1,0 +1,3674 @@
+{
+  "UNITS": [
+    {
+      "title": "Section 1, Unit 1",
+      "description": "Order at a café",
+      "color_theme": "duo-green",
+      "skills": [
+        {
+          "title": "Order drinks",
+          "icon": "coffee",
+          "lessons": [
+            [
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the tea\"",
+                "payload": {
+                  "hint": "the tea"
+                },
+                "correct_answer": "el té"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"hot\"?",
+                "payload": {
+                  "options": [
+                    "la bebida",
+                    "la leche",
+                    "caliente"
+                  ]
+                },
+                "correct_answer": "caliente"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Quiero un vaso de ___.",
+                  "options": [
+                    "agua",
+                    "pan",
+                    "mesa",
+                    "silla"
+                  ]
+                },
+                "correct_answer": "agua"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "frío": "cold",
+                    "la leche": "the milk",
+                    "la taza": "the cup",
+                    "un refresco": "a soda",
+                    "sin azúcar": "without sugar"
+                  }
+                },
+                "correct_answer": "frío:cold,la leche:the milk,la taza:the cup,un refresco:a soda,sin azúcar:without sugar"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: el agua",
+                "payload": {
+                  "word_bank": [
+                    "caliente",
+                    "the",
+                    "el",
+                    "water"
+                  ]
+                },
+                "correct_answer": "the water"
+              }
+            ],
+            [
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the water\"",
+                "payload": {
+                  "hint": "the water"
+                },
+                "correct_answer": "el agua"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "la leche": "the milk",
+                    "sin azúcar": "without sugar",
+                    "el té": "the tea",
+                    "caliente": "hot",
+                    "con leche": "with milk"
+                  }
+                },
+                "correct_answer": "la leche:the milk,sin azúcar:without sugar,el té:the tea,caliente:hot,con leche:with milk"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"the ice\"?",
+                "payload": {
+                  "options": [
+                    "sin azúcar",
+                    "el hielo",
+                    "el café"
+                  ]
+                },
+                "correct_answer": "el hielo"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "El ___ está caliente.",
+                  "options": [
+                    "té",
+                    "jugo",
+                    "pan",
+                    "postre"
+                  ]
+                },
+                "correct_answer": "té"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: la bebida",
+                "payload": {
+                  "word_bank": [
+                    "el",
+                    "the",
+                    "drink",
+                    "vaso"
+                  ]
+                },
+                "correct_answer": "the drink"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the glass\"",
+                "payload": {
+                  "hint": "the glass"
+                },
+                "correct_answer": "el vaso"
+              }
+            ],
+            [
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Me gusta el café con ___.",
+                  "options": [
+                    "leche",
+                    "hielo",
+                    "queso",
+                    "pollo"
+                  ]
+                },
+                "correct_answer": "leche"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: the drink",
+                "payload": {
+                  "word_bank": [
+                    "with",
+                    "the",
+                    "la",
+                    "bebida"
+                  ]
+                },
+                "correct_answer": "la bebida"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "un refresco": "a soda",
+                    "la taza": "the cup",
+                    "caliente": "hot",
+                    "la leche": "the milk",
+                    "frío": "cold"
+                  }
+                },
+                "correct_answer": "un refresco:a soda,la taza:the cup,caliente:hot,la leche:the milk,frío:cold"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"the juice\"?",
+                "payload": {
+                  "options": [
+                    "el jugo",
+                    "el café",
+                    "con leche"
+                  ]
+                },
+                "correct_answer": "el jugo"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the water\"",
+                "payload": {
+                  "hint": "the water"
+                },
+                "correct_answer": "el agua"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"the glass\"?",
+                "payload": {
+                  "options": [
+                    "la taza",
+                    "el vaso",
+                    "el café"
+                  ]
+                },
+                "correct_answer": "el vaso"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Order food",
+          "icon": "utensils",
+          "lessons": [
+            [
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"the bread\"?",
+                "payload": {
+                  "options": [
+                    "el pescado",
+                    "el pan",
+                    "la sopa"
+                  ]
+                },
+                "correct_answer": "el pan"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the dessert\"",
+                "payload": {
+                  "hint": "the dessert"
+                },
+                "correct_answer": "el postre"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "el sándwich": "the sandwich",
+                    "el pescado": "the fish",
+                    "la sopa": "the soup",
+                    "el huevo": "the egg",
+                    "la galleta": "the cookie"
+                  }
+                },
+                "correct_answer": "el sándwich:the sandwich,el pescado:the fish,la sopa:the soup,el huevo:the egg,la galleta:the cookie"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: the chicken",
+                "payload": {
+                  "word_bank": [
+                    "pollo",
+                    "el",
+                    "dessert",
+                    "the"
+                  ]
+                },
+                "correct_answer": "el pollo"
+              }
+            ],
+            [
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "La ___ está muy caliente.",
+                  "options": [
+                    "sopa",
+                    "galleta",
+                    "propina",
+                    "silla"
+                  ]
+                },
+                "correct_answer": "sopa"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "la galleta": "the cookie",
+                    "el queso": "the cheese",
+                    "el postre": "the dessert",
+                    "el pan": "the bread",
+                    "la carne": "the meat"
+                  }
+                },
+                "correct_answer": "la galleta:the cookie,el queso:the cheese,el postre:the dessert,el pan:the bread,la carne:the meat"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the soup\"",
+                "payload": {
+                  "hint": "the soup"
+                },
+                "correct_answer": "la sopa"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: la fruta",
+                "payload": {
+                  "word_bank": [
+                    "the",
+                    "ensalada",
+                    "fruit",
+                    "galleta"
+                  ]
+                },
+                "correct_answer": "the fruit"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"the egg\"?",
+                "payload": {
+                  "options": [
+                    "el huevo",
+                    "el arroz",
+                    "la ensalada"
+                  ]
+                },
+                "correct_answer": "el huevo"
+              }
+            ],
+            [
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"the cheese\"?",
+                "payload": {
+                  "options": [
+                    "la carne",
+                    "el queso",
+                    "el pollo"
+                  ]
+                },
+                "correct_answer": "el queso"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "La ___ está muy caliente.",
+                  "options": [
+                    "sopa",
+                    "galleta",
+                    "propina",
+                    "silla"
+                  ]
+                },
+                "correct_answer": "sopa"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: la fruta",
+                "payload": {
+                  "word_bank": [
+                    "the",
+                    "el",
+                    "fruit",
+                    "huevo"
+                  ]
+                },
+                "correct_answer": "the fruit"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "la galleta": "the cookie",
+                    "el arroz": "the rice",
+                    "la ensalada": "the salad",
+                    "el pan": "the bread",
+                    "el huevo": "the egg"
+                  }
+                },
+                "correct_answer": "la galleta:the cookie,el arroz:the rice,la ensalada:the salad,el pan:the bread,el huevo:the egg"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the soup\"",
+                "payload": {
+                  "hint": "the soup"
+                },
+                "correct_answer": "la sopa"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the sandwich\"",
+                "payload": {
+                  "hint": "the sandwich"
+                },
+                "correct_answer": "el sándwich"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"the cake\"?",
+                "payload": {
+                  "options": [
+                    "la sopa",
+                    "el pastel",
+                    "la ensalada"
+                  ]
+                },
+                "correct_answer": "el pastel"
+              }
+            ],
+            [
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: the meat",
+                "payload": {
+                  "word_bank": [
+                    "bread",
+                    "carne",
+                    "la",
+                    "fish"
+                  ]
+                },
+                "correct_answer": "la carne"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the sandwich\"",
+                "payload": {
+                  "hint": "the sandwich"
+                },
+                "correct_answer": "el sándwich"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"the cookie\"?",
+                "payload": {
+                  "options": [
+                    "la fruta",
+                    "la galleta",
+                    "la ensalada"
+                  ]
+                },
+                "correct_answer": "la galleta"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "el queso": "the cheese",
+                    "el pescado": "the fish",
+                    "el pollo": "the chicken",
+                    "el pan": "the bread",
+                    "la ensalada": "the salad"
+                  }
+                },
+                "correct_answer": "el queso:the cheese,el pescado:the fish,el pollo:the chicken,el pan:the bread,la ensalada:the salad"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Como un ___ de queso.",
+                  "options": [
+                    "sándwich",
+                    "vaso",
+                    "menú",
+                    "café"
+                  ]
+                },
+                "correct_answer": "sándwich"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "la fruta": "the fruit",
+                    "la sopa": "the soup",
+                    "el huevo": "the egg",
+                    "el postre": "the dessert",
+                    "el pastel": "the cake"
+                  }
+                },
+                "correct_answer": "la fruta:the fruit,la sopa:the soup,el huevo:the egg,el postre:the dessert,el pastel:the cake"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Be polite",
+          "icon": "hand-wave",
+          "lessons": [
+            [
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: gracias",
+                "payload": {
+                  "word_bank": [
+                    "thank",
+                    "you",
+                    "cuesta?",
+                    "¿cuánto"
+                  ]
+                },
+                "correct_answer": "thank you"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "la cuenta": "the bill",
+                    "de nada": "you're welcome",
+                    "necesito": "I need",
+                    "otra vez": "again",
+                    "sí": "yes"
+                  }
+                },
+                "correct_answer": "la cuenta:the bill,de nada:you're welcome,necesito:I need,otra vez:again,sí:yes"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"sorry\"",
+                "payload": {
+                  "hint": "sorry"
+                },
+                "correct_answer": "lo siento"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"I want\"?",
+                "payload": {
+                  "options": [
+                    "quiero",
+                    "muy bien",
+                    "de nada"
+                  ]
+                },
+                "correct_answer": "quiero"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "___ un café, por favor.",
+                  "options": [
+                    "Quiero",
+                    "Gracias",
+                    "Perdón",
+                    "Claro"
+                  ]
+                },
+                "correct_answer": "Quiero"
+              }
+            ],
+            [
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"how much is it?\"?",
+                "payload": {
+                  "options": [
+                    "¿cuánto cuesta?",
+                    "lo siento",
+                    "quiero"
+                  ]
+                },
+                "correct_answer": "¿cuánto cuesta?"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"of course\"",
+                "payload": {
+                  "hint": "of course"
+                },
+                "correct_answer": "claro"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "quiero": "I want",
+                    "sí": "yes",
+                    "muy bien": "very well",
+                    "necesito": "I need",
+                    "lo siento": "sorry"
+                  }
+                },
+                "correct_answer": "quiero:I want,sí:yes,muy bien:very well,necesito:I need,lo siento:sorry"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "La cuenta, por ___.",
+                  "options": [
+                    "favor",
+                    "nada",
+                    "gusto",
+                    "aquí"
+                  ]
+                },
+                "correct_answer": "favor"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: thank you",
+                "payload": {
+                  "word_bank": [
+                    "gracias",
+                    "much",
+                    "welcome"
+                  ]
+                },
+                "correct_answer": "gracias"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"please\"",
+                "payload": {
+                  "hint": "please"
+                },
+                "correct_answer": "por favor"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"no\"?",
+                "payload": {
+                  "options": [
+                    "no",
+                    "perdón",
+                    "lo siento"
+                  ]
+                },
+                "correct_answer": "no"
+              }
+            ],
+            [
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the bill\"",
+                "payload": {
+                  "hint": "the bill"
+                },
+                "correct_answer": "la cuenta"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "sí": "yes",
+                    "otra vez": "again",
+                    "¿cuánto cuesta?": "how much is it?",
+                    "por favor": "please",
+                    "claro": "of course"
+                  }
+                },
+                "correct_answer": "sí:yes,otra vez:again,¿cuánto cuesta?:how much is it?,por favor:please,claro:of course"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: gracias",
+                "payload": {
+                  "word_bank": [
+                    "you",
+                    "thank",
+                    "gracias",
+                    "otra"
+                  ]
+                },
+                "correct_answer": "thank you"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Muchas ___ por todo.",
+                  "options": [
+                    "gracias",
+                    "perdón",
+                    "claro",
+                    "quiero"
+                  ]
+                },
+                "correct_answer": "gracias"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"I want\"?",
+                "payload": {
+                  "options": [
+                    "quiero",
+                    "claro",
+                    "otra vez"
+                  ]
+                },
+                "correct_answer": "quiero"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "necesito": "I need",
+                    "de nada": "you're welcome",
+                    "muy bien": "very well",
+                    "perdón": "excuse me",
+                    "no": "no"
+                  }
+                },
+                "correct_answer": "necesito:I need,de nada:you're welcome,muy bien:very well,perdón:excuse me,no:no"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"sorry\"",
+                "payload": {
+                  "hint": "sorry"
+                },
+                "correct_answer": "lo siento"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "___ un café, por favor.",
+                  "options": [
+                    "Quiero",
+                    "Gracias",
+                    "Perdón",
+                    "Claro"
+                  ]
+                },
+                "correct_answer": "Quiero"
+              }
+            ],
+            [
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"excuse me\"",
+                "payload": {
+                  "hint": "excuse me"
+                },
+                "correct_answer": "perdón"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: gracias",
+                "payload": {
+                  "word_bank": [
+                    "you",
+                    "favor",
+                    "necesito",
+                    "thank"
+                  ]
+                },
+                "correct_answer": "thank you"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"very well\"?",
+                "payload": {
+                  "options": [
+                    "muy bien",
+                    "otra vez",
+                    "gracias"
+                  ]
+                },
+                "correct_answer": "muy bien"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "necesito": "I need",
+                    "¿cuánto cuesta?": "how much is it?",
+                    "de nada": "you're welcome",
+                    "sí": "yes",
+                    "claro": "of course"
+                  }
+                },
+                "correct_answer": "necesito:I need,¿cuánto cuesta?:how much is it?,de nada:you're welcome,sí:yes,claro:of course"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "La cuenta, por ___.",
+                  "options": [
+                    "favor",
+                    "nada",
+                    "gusto",
+                    "aquí"
+                  ]
+                },
+                "correct_answer": "favor"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Muchas ___ por todo.",
+                  "options": [
+                    "gracias",
+                    "perdón",
+                    "claro",
+                    "quiero"
+                  ]
+                },
+                "correct_answer": "gracias"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "At the table",
+          "icon": "table",
+          "lessons": [
+            [
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"the tip\"?",
+                "payload": {
+                  "options": [
+                    "la propina",
+                    "abierto",
+                    "el mesero"
+                  ]
+                },
+                "correct_answer": "la propina"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "la cuchara": "the spoon",
+                    "el plato": "the plate",
+                    "la servilleta": "the napkin",
+                    "aquí": "here",
+                    "la orden": "the order"
+                  }
+                },
+                "correct_answer": "la cuchara:the spoon,el plato:the plate,la servilleta:the napkin,aquí:here,la orden:the order"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: la mesa",
+                "payload": {
+                  "word_bank": [
+                    "abierto",
+                    "the",
+                    "table",
+                    "cuchillo"
+                  ]
+                },
+                "correct_answer": "the table"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the fork\"",
+                "payload": {
+                  "hint": "the fork"
+                },
+                "correct_answer": "el tenedor"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "¿Me trae el ___, por favor?",
+                  "options": [
+                    "menú",
+                    "hielo",
+                    "pollo",
+                    "barrio"
+                  ]
+                },
+                "correct_answer": "menú"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "el cuchillo": "the knife",
+                    "para llevar": "to go",
+                    "la silla": "the chair",
+                    "el menú": "the menu",
+                    "el mesero": "the waiter"
+                  }
+                },
+                "correct_answer": "el cuchillo:the knife,para llevar:to go,la silla:the chair,el menú:the menu,el mesero:the waiter"
+              }
+            ],
+            [
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "la silla": "the chair",
+                    "el cuchillo": "the knife",
+                    "el tenedor": "the fork",
+                    "para llevar": "to go",
+                    "el mesero": "the waiter"
+                  }
+                },
+                "correct_answer": "la silla:the chair,el cuchillo:the knife,el tenedor:the fork,para llevar:to go,el mesero:the waiter"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: la servilleta",
+                "payload": {
+                  "word_bank": [
+                    "napkin",
+                    "la",
+                    "propina",
+                    "the"
+                  ]
+                },
+                "correct_answer": "the napkin"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"the spoon\"?",
+                "payload": {
+                  "options": [
+                    "el menú",
+                    "la cuchara",
+                    "la orden"
+                  ]
+                },
+                "correct_answer": "la cuchara"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the tip\"",
+                "payload": {
+                  "hint": "the tip"
+                },
+                "correct_answer": "la propina"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Es para ___.",
+                  "options": [
+                    "llevar",
+                    "aquí",
+                    "abierto",
+                    "propina"
+                  ]
+                },
+                "correct_answer": "llevar"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "el plato": "the plate",
+                    "aquí": "here",
+                    "abierto": "open",
+                    "el menú": "the menu",
+                    "la orden": "the order"
+                  }
+                },
+                "correct_answer": "el plato:the plate,aquí:here,abierto:open,el menú:the menu,la orden:the order"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the table\"",
+                "payload": {
+                  "hint": "the table"
+                },
+                "correct_answer": "la mesa"
+              }
+            ],
+            [
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "El ___ trae la comida.",
+                  "options": [
+                    "mesero",
+                    "menú",
+                    "plato",
+                    "tenedor"
+                  ]
+                },
+                "correct_answer": "mesero"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "la servilleta": "the napkin",
+                    "aquí": "here",
+                    "el tenedor": "the fork",
+                    "el mesero": "the waiter",
+                    "la orden": "the order"
+                  }
+                },
+                "correct_answer": "la servilleta:the napkin,aquí:here,el tenedor:the fork,el mesero:the waiter,la orden:the order"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: el menú",
+                "payload": {
+                  "word_bank": [
+                    "the",
+                    "menu",
+                    "el",
+                    "tenedor"
+                  ]
+                },
+                "correct_answer": "the menu"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"the chair\"?",
+                "payload": {
+                  "options": [
+                    "la orden",
+                    "la mesa",
+                    "la silla"
+                  ]
+                },
+                "correct_answer": "la silla"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the knife\"",
+                "payload": {
+                  "hint": "the knife"
+                },
+                "correct_answer": "el cuchillo"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Section 1, Unit 2",
+      "description": "Greet people and say goodbye",
+      "color_theme": "duo-purple",
+      "skills": [
+        {
+          "title": "Say hello",
+          "icon": "hand-wave",
+          "lessons": [
+            [
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Mucho ___ en conocerte.",
+                  "options": [
+                    "gusto",
+                    "bien",
+                    "tal",
+                    "poco"
+                  ]
+                },
+                "correct_answer": "gusto"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: más o menos",
+                "payload": {
+                  "word_bank": [
+                    "so-so",
+                    "¿y",
+                    "buenas"
+                  ]
+                },
+                "correct_answer": "so-so"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "¿cómo estás?": "how are you?",
+                    "buenos días": "good morning",
+                    "bienvenido": "welcome",
+                    "encantado": "delighted",
+                    "mucho gusto": "nice to meet you"
+                  }
+                },
+                "correct_answer": "¿cómo estás?:how are you?,buenos días:good morning,bienvenido:welcome,encantado:delighted,mucho gusto:nice to meet you"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"good evening\"?",
+                "payload": {
+                  "options": [
+                    "muy bien",
+                    "hola",
+                    "buenas noches"
+                  ]
+                },
+                "correct_answer": "buenas noches"
+              }
+            ],
+            [
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"how are you?\"",
+                "payload": {
+                  "hint": "how are you?"
+                },
+                "correct_answer": "¿cómo estás?"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "más o menos": "so-so",
+                    "bien": "well",
+                    "igualmente": "likewise",
+                    "buenas noches": "good evening",
+                    "bienvenido": "welcome"
+                  }
+                },
+                "correct_answer": "más o menos:so-so,bien:well,igualmente:likewise,buenas noches:good evening,bienvenido:welcome"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the greeting",
+                "payload": {
+                  "sentence": "Buenos ___, señora.",
+                  "options": [
+                    "días",
+                    "tardes",
+                    "noches",
+                    "gusto"
+                  ]
+                },
+                "correct_answer": "días"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"very well\"?",
+                "payload": {
+                  "options": [
+                    "más o menos",
+                    "buenos días",
+                    "muy bien"
+                  ]
+                },
+                "correct_answer": "muy bien"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: what's up?",
+                "payload": {
+                  "word_bank": [
+                    "delighted",
+                    "¿qué",
+                    "nice",
+                    "tal?"
+                  ]
+                },
+                "correct_answer": "¿qué tal?"
+              }
+            ],
+            [
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"hello\"",
+                "payload": {
+                  "hint": "hello"
+                },
+                "correct_answer": "hola"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "bienvenido": "welcome",
+                    "igualmente": "likewise",
+                    "bien": "well",
+                    "muy bien": "very well",
+                    "buenas tardes": "good afternoon"
+                  }
+                },
+                "correct_answer": "bienvenido:welcome,igualmente:likewise,bien:well,muy bien:very well,buenas tardes:good afternoon"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: delighted",
+                "payload": {
+                  "word_bank": [
+                    "morning",
+                    "encantado",
+                    "good"
+                  ]
+                },
+                "correct_answer": "encantado"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"good morning\"?",
+                "payload": {
+                  "options": [
+                    "más o menos",
+                    "muy bien",
+                    "buenos días"
+                  ]
+                },
+                "correct_answer": "buenos días"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the greeting",
+                "payload": {
+                  "sentence": "___, ¿cómo estás?",
+                  "options": [
+                    "Hola",
+                    "Adiós",
+                    "Gracias",
+                    "Agua"
+                  ]
+                },
+                "correct_answer": "Hola"
+              }
+            ],
+            [
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "buenos días": "good morning",
+                    "bien": "well",
+                    "hola": "hello",
+                    "buenas tardes": "good afternoon",
+                    "¿qué tal?": "what's up?"
+                  }
+                },
+                "correct_answer": "buenos días:good morning,bien:well,hola:hello,buenas tardes:good afternoon,¿qué tal?:what's up?"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"nice to meet you\"?",
+                "payload": {
+                  "options": [
+                    "hola",
+                    "bien",
+                    "mucho gusto"
+                  ]
+                },
+                "correct_answer": "mucho gusto"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: and you?",
+                "payload": {
+                  "word_bank": [
+                    "tú?",
+                    "¿y",
+                    "to",
+                    "so-so"
+                  ]
+                },
+                "correct_answer": "¿y tú?"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"likewise\"",
+                "payload": {
+                  "hint": "likewise"
+                },
+                "correct_answer": "igualmente"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the greeting",
+                "payload": {
+                  "sentence": "___, ¿cómo estás?",
+                  "options": [
+                    "Hola",
+                    "Adiós",
+                    "Gracias",
+                    "Agua"
+                  ]
+                },
+                "correct_answer": "Hola"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "más o menos": "so-so",
+                    "muy bien": "very well",
+                    "buenas noches": "good evening",
+                    "¿cómo estás?": "how are you?",
+                    "bienvenido": "welcome"
+                  }
+                },
+                "correct_answer": "más o menos:so-so,muy bien:very well,buenas noches:good evening,¿cómo estás?:how are you?,bienvenido:welcome"
+              }
+            ],
+            [
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"nice to meet you\"?",
+                "payload": {
+                  "options": [
+                    "bienvenido",
+                    "¿y tú?",
+                    "mucho gusto"
+                  ]
+                },
+                "correct_answer": "mucho gusto"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the greeting",
+                "payload": {
+                  "sentence": "Buenos ___, señora.",
+                  "options": [
+                    "días",
+                    "tardes",
+                    "noches",
+                    "gusto"
+                  ]
+                },
+                "correct_answer": "días"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"and you?\"",
+                "payload": {
+                  "hint": "and you?"
+                },
+                "correct_answer": "¿y tú?"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: welcome",
+                "payload": {
+                  "word_bank": [
+                    "bienvenido",
+                    "good",
+                    "afternoon"
+                  ]
+                },
+                "correct_answer": "bienvenido"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "hola": "hello",
+                    "muy bien": "very well",
+                    "buenas tardes": "good afternoon",
+                    "más o menos": "so-so",
+                    "buenos días": "good morning"
+                  }
+                },
+                "correct_answer": "hola:hello,muy bien:very well,buenas tardes:good afternoon,más o menos:so-so,buenos días:good morning"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"well\"?",
+                "payload": {
+                  "options": [
+                    "bien",
+                    "buenos días",
+                    "hola"
+                  ]
+                },
+                "correct_answer": "bien"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "encantado": "delighted",
+                    "¿qué tal?": "what's up?",
+                    "buenas noches": "good evening",
+                    "¿cómo estás?": "how are you?",
+                    "igualmente": "likewise"
+                  }
+                },
+                "correct_answer": "encantado:delighted,¿qué tal?:what's up?,buenas noches:good evening,¿cómo estás?:how are you?,igualmente:likewise"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Share your name",
+          "icon": "user",
+          "lessons": [
+            [
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"what is your name?\"?",
+                "payload": {
+                  "options": [
+                    "¿cómo te llamas?",
+                    "la mujer",
+                    "señor"
+                  ]
+                },
+                "correct_answer": "¿cómo te llamas?"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "señor": "sir",
+                    "la chica": "the girl",
+                    "el chico": "the boy",
+                    "la gente": "the people",
+                    "señora": "ma'am"
+                  }
+                },
+                "correct_answer": "señor:sir,la chica:the girl,el chico:the boy,la gente:the people,señora:ma'am"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: miss",
+                "payload": {
+                  "word_bank": [
+                    "what",
+                    "señorita",
+                    "the"
+                  ]
+                },
+                "correct_answer": "señorita"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the question",
+                "payload": {
+                  "sentence": "¿Cómo te ___?",
+                  "options": [
+                    "llamas",
+                    "hablas",
+                    "vives",
+                    "eres"
+                  ]
+                },
+                "correct_answer": "llamas"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the friend\"",
+                "payload": {
+                  "hint": "the friend"
+                },
+                "correct_answer": "el amigo"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"my name is\"?",
+                "payload": {
+                  "options": [
+                    "me llamo",
+                    "¿quién?",
+                    "el amigo"
+                  ]
+                },
+                "correct_answer": "me llamo"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the name\"",
+                "payload": {
+                  "hint": "the name"
+                },
+                "correct_answer": "el nombre"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Ella es mi ___.",
+                  "options": [
+                    "amiga",
+                    "amigo",
+                    "señor",
+                    "chico"
+                  ]
+                },
+                "correct_answer": "amiga"
+              }
+            ],
+            [
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"the girl\"?",
+                "payload": {
+                  "options": [
+                    "la chica",
+                    "señorita",
+                    "señor"
+                  ]
+                },
+                "correct_answer": "la chica"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"who?\"",
+                "payload": {
+                  "hint": "who?"
+                },
+                "correct_answer": "¿quién?"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the question",
+                "payload": {
+                  "sentence": "¿Cómo te ___?",
+                  "options": [
+                    "llamas",
+                    "hablas",
+                    "vives",
+                    "eres"
+                  ]
+                },
+                "correct_answer": "llamas"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: miss",
+                "payload": {
+                  "word_bank": [
+                    "people",
+                    "señorita",
+                    "girl"
+                  ]
+                },
+                "correct_answer": "señorita"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "el chico": "the boy",
+                    "la amiga": "the friend (f.)",
+                    "la mujer": "the woman",
+                    "me llamo": "my name is",
+                    "la gente": "the people"
+                  }
+                },
+                "correct_answer": "el chico:the boy,la amiga:the friend (f.),la mujer:the woman,me llamo:my name is,la gente:the people"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"the friend\"?",
+                "payload": {
+                  "options": [
+                    "el chico",
+                    "el amigo",
+                    "señor"
+                  ]
+                },
+                "correct_answer": "el amigo"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "señora": "ma'am",
+                    "señor": "sir",
+                    "el hombre": "the man",
+                    "¿cómo te llamas?": "what is your name?",
+                    "el nombre": "the name"
+                  }
+                },
+                "correct_answer": "señora:ma'am,señor:sir,el hombre:the man,¿cómo te llamas?:what is your name?,el nombre:the name"
+              }
+            ],
+            [
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"ma'am\"",
+                "payload": {
+                  "hint": "ma'am"
+                },
+                "correct_answer": "señora"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"the girl\"?",
+                "payload": {
+                  "options": [
+                    "la chica",
+                    "me llamo",
+                    "el chico"
+                  ]
+                },
+                "correct_answer": "la chica"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: the boy",
+                "payload": {
+                  "word_bank": [
+                    "chico",
+                    "man",
+                    "el",
+                    "the"
+                  ]
+                },
+                "correct_answer": "el chico"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Ella es mi ___.",
+                  "options": [
+                    "amiga",
+                    "amigo",
+                    "señor",
+                    "chico"
+                  ]
+                },
+                "correct_answer": "amiga"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "la gente": "the people",
+                    "la mujer": "the woman",
+                    "el nombre": "the name",
+                    "señor": "sir",
+                    "el amigo": "the friend"
+                  }
+                },
+                "correct_answer": "la gente:the people,la mujer:the woman,el nombre:the name,señor:sir,el amigo:the friend"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"what is your name?\"?",
+                "payload": {
+                  "options": [
+                    "la amiga",
+                    "¿cómo te llamas?",
+                    "el chico"
+                  ]
+                },
+                "correct_answer": "¿cómo te llamas?"
+              }
+            ],
+            [
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"the man\"?",
+                "payload": {
+                  "options": [
+                    "el hombre",
+                    "¿quién?",
+                    "el chico"
+                  ]
+                },
+                "correct_answer": "el hombre"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Ella es mi ___.",
+                  "options": [
+                    "amiga",
+                    "amigo",
+                    "señor",
+                    "chico"
+                  ]
+                },
+                "correct_answer": "amiga"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: the girl",
+                "payload": {
+                  "word_bank": [
+                    "chica",
+                    "name",
+                    "la",
+                    "your"
+                  ]
+                },
+                "correct_answer": "la chica"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "la mujer": "the woman",
+                    "el nombre": "the name",
+                    "el chico": "the boy",
+                    "la amiga": "the friend (f.)",
+                    "me llamo": "my name is"
+                  }
+                },
+                "correct_answer": "la mujer:the woman,el nombre:the name,el chico:the boy,la amiga:the friend (f.),me llamo:my name is"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"miss\"",
+                "payload": {
+                  "hint": "miss"
+                },
+                "correct_answer": "señorita"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: señora",
+                "payload": {
+                  "word_bank": [
+                    "ma'am",
+                    "llamas?",
+                    "hombre"
+                  ]
+                },
+                "correct_answer": "ma'am"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Ella es mi ___.",
+                  "options": [
+                    "amiga",
+                    "amigo",
+                    "señor",
+                    "chico"
+                  ]
+                },
+                "correct_answer": "amiga"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "señor": "sir",
+                    "¿quién?": "who?",
+                    "la gente": "the people",
+                    "¿cómo te llamas?": "what is your name?",
+                    "el amigo": "the friend"
+                  }
+                },
+                "correct_answer": "señor:sir,¿quién?:who?,la gente:the people,¿cómo te llamas?:what is your name?,el amigo:the friend"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Say goodbye",
+          "icon": "message",
+          "lessons": [
+            [
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"excuse me\"",
+                "payload": {
+                  "hint": "excuse me"
+                },
+                "correct_answer": "con permiso"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"good night\"?",
+                "payload": {
+                  "options": [
+                    "buenas noches",
+                    "adiós",
+                    "chao"
+                  ]
+                },
+                "correct_answer": "buenas noches"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Que tengas un buen ___.",
+                  "options": [
+                    "día",
+                    "viaje",
+                    "nombre",
+                    "país"
+                  ]
+                },
+                "correct_answer": "día"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: see you later",
+                "payload": {
+                  "word_bank": [
+                    "hasta",
+                    "luego",
+                    "you",
+                    "tomorrow"
+                  ]
+                },
+                "correct_answer": "hasta luego"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "buen viaje": "have a good trip",
+                    "hasta mañana": "see you tomorrow",
+                    "hasta pronto": "see you soon",
+                    "gracias": "thank you",
+                    "nos vemos": "see you"
+                  }
+                },
+                "correct_answer": "buen viaje:have a good trip,hasta mañana:see you tomorrow,hasta pronto:see you soon,gracias:thank you,nos vemos:see you"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Que tengas un buen ___.",
+                  "options": [
+                    "día",
+                    "viaje",
+                    "nombre",
+                    "país"
+                  ]
+                },
+                "correct_answer": "día"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: may you have",
+                "payload": {
+                  "word_bank": [
+                    "a",
+                    "tengas",
+                    "que",
+                    "a"
+                  ]
+                },
+                "correct_answer": "que tengas"
+              }
+            ],
+            [
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"see you\"",
+                "payload": {
+                  "hint": "see you"
+                },
+                "correct_answer": "nos vemos"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the farewell",
+                "payload": {
+                  "sentence": "Hasta ___.",
+                  "options": [
+                    "luego",
+                    "gusto",
+                    "favor",
+                    "poco"
+                  ]
+                },
+                "correct_answer": "luego"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"goodbye\"?",
+                "payload": {
+                  "options": [
+                    "un buen día",
+                    "adiós",
+                    "con permiso"
+                  ]
+                },
+                "correct_answer": "adiós"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: thank you",
+                "payload": {
+                  "word_bank": [
+                    "take",
+                    "gracias",
+                    "you"
+                  ]
+                },
+                "correct_answer": "gracias"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "un buen día": "a good day",
+                    "de nada": "you're welcome",
+                    "hasta luego": "see you later",
+                    "cuídate": "take care",
+                    "con permiso": "excuse me"
+                  }
+                },
+                "correct_answer": "un buen día:a good day,de nada:you're welcome,hasta luego:see you later,cuídate:take care,con permiso:excuse me"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"have a good trip\"?",
+                "payload": {
+                  "options": [
+                    "nos vemos",
+                    "buen viaje",
+                    "hasta pronto"
+                  ]
+                },
+                "correct_answer": "buen viaje"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"see you tomorrow\"",
+                "payload": {
+                  "hint": "see you tomorrow"
+                },
+                "correct_answer": "hasta mañana"
+              }
+            ],
+            [
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: que tengas",
+                "payload": {
+                  "word_bank": [
+                    "have",
+                    "you",
+                    "may",
+                    "nos",
+                    "nada"
+                  ]
+                },
+                "correct_answer": "may you have"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"good night\"?",
+                "payload": {
+                  "options": [
+                    "hasta pronto",
+                    "cuídate",
+                    "buenas noches"
+                  ]
+                },
+                "correct_answer": "buenas noches"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Que tengas un buen ___.",
+                  "options": [
+                    "día",
+                    "viaje",
+                    "nombre",
+                    "país"
+                  ]
+                },
+                "correct_answer": "día"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"goodbye\"",
+                "payload": {
+                  "hint": "goodbye"
+                },
+                "correct_answer": "adiós"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "hasta pronto": "see you soon",
+                    "gracias": "thank you",
+                    "un buen día": "a good day",
+                    "hasta luego": "see you later",
+                    "con permiso": "excuse me"
+                  }
+                },
+                "correct_answer": "hasta pronto:see you soon,gracias:thank you,un buen día:a good day,hasta luego:see you later,con permiso:excuse me"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "nos vemos": "see you",
+                    "de nada": "you're welcome",
+                    "chao": "bye",
+                    "buen viaje": "have a good trip",
+                    "hasta mañana": "see you tomorrow"
+                  }
+                },
+                "correct_answer": "nos vemos:see you,de nada:you're welcome,chao:bye,buen viaje:have a good trip,hasta mañana:see you tomorrow"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"take care\"",
+                "payload": {
+                  "hint": "take care"
+                },
+                "correct_answer": "cuídate"
+              }
+            ],
+            [
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: hasta mañana",
+                "payload": {
+                  "word_bank": [
+                    "see",
+                    "tomorrow",
+                    "you",
+                    "buenas",
+                    "luego"
+                  ]
+                },
+                "correct_answer": "see you tomorrow"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"see you soon\"",
+                "payload": {
+                  "hint": "see you soon"
+                },
+                "correct_answer": "hasta pronto"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the farewell",
+                "payload": {
+                  "sentence": "___, nos vemos mañana.",
+                  "options": [
+                    "Adiós",
+                    "Hola",
+                    "Gracias",
+                    "Bien"
+                  ]
+                },
+                "correct_answer": "Adiós"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"see you\"?",
+                "payload": {
+                  "options": [
+                    "buen viaje",
+                    "nos vemos",
+                    "cuídate"
+                  ]
+                },
+                "correct_answer": "nos vemos"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "chao": "bye",
+                    "hasta luego": "see you later",
+                    "gracias": "thank you",
+                    "adiós": "goodbye",
+                    "cuídate": "take care"
+                  }
+                },
+                "correct_answer": "chao:bye,hasta luego:see you later,gracias:thank you,adiós:goodbye,cuídate:take care"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the farewell",
+                "payload": {
+                  "sentence": "___, nos vemos mañana.",
+                  "options": [
+                    "Adiós",
+                    "Hola",
+                    "Gracias",
+                    "Bien"
+                  ]
+                },
+                "correct_answer": "Adiós"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"may you have\"?",
+                "payload": {
+                  "options": [
+                    "hasta mañana",
+                    "que tengas",
+                    "hasta pronto"
+                  ]
+                },
+                "correct_answer": "que tengas"
+              }
+            ],
+            [
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"have a good trip\"",
+                "payload": {
+                  "hint": "have a good trip"
+                },
+                "correct_answer": "buen viaje"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"excuse me\"?",
+                "payload": {
+                  "options": [
+                    "buen viaje",
+                    "con permiso",
+                    "de nada"
+                  ]
+                },
+                "correct_answer": "con permiso"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: goodbye",
+                "payload": {
+                  "word_bank": [
+                    "trip",
+                    "you",
+                    "adiós"
+                  ]
+                },
+                "correct_answer": "adiós"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the farewell",
+                "payload": {
+                  "sentence": "___, nos vemos mañana.",
+                  "options": [
+                    "Adiós",
+                    "Hola",
+                    "Gracias",
+                    "Bien"
+                  ]
+                },
+                "correct_answer": "Adiós"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "que tengas": "may you have",
+                    "cuídate": "take care",
+                    "gracias": "thank you",
+                    "de nada": "you're welcome",
+                    "un buen día": "a good day"
+                  }
+                },
+                "correct_answer": "que tengas:may you have,cuídate:take care,gracias:thank you,de nada:you're welcome,un buen día:a good day"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Ask how it's going",
+          "icon": "smile",
+          "lessons": [
+            [
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Estoy ___ porque trabajé mucho.",
+                  "options": [
+                    "cansado",
+                    "feliz",
+                    "triste",
+                    "bien"
+                  ]
+                },
+                "correct_answer": "cansado"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "estoy bien": "I am well",
+                    "mucho": "a lot",
+                    "pero": "but",
+                    "hoy": "today",
+                    "también": "also"
+                  }
+                },
+                "correct_answer": "estoy bien:I am well,mucho:a lot,pero:but,hoy:today,también:also"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"always\"?",
+                "payload": {
+                  "options": [
+                    "tengo hambre",
+                    "mucho",
+                    "siempre"
+                  ]
+                },
+                "correct_answer": "siempre"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"because\"",
+                "payload": {
+                  "hint": "because"
+                },
+                "correct_answer": "porque"
+              }
+            ],
+            [
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"a little\"",
+                "payload": {
+                  "hint": "a little"
+                },
+                "correct_answer": "un poco"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "hoy": "today",
+                    "ahora": "now",
+                    "tengo hambre": "I am hungry",
+                    "mucho": "a lot",
+                    "estoy cansado": "I am tired"
+                  }
+                },
+                "correct_answer": "hoy:today,ahora:now,tengo hambre:I am hungry,mucho:a lot,estoy cansado:I am tired"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: pero",
+                "payload": {
+                  "word_bank": [
+                    "but",
+                    "bien",
+                    "también"
+                  ]
+                },
+                "correct_answer": "but"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Estoy ___ porque trabajé mucho.",
+                  "options": [
+                    "cansado",
+                    "feliz",
+                    "triste",
+                    "bien"
+                  ]
+                },
+                "correct_answer": "cansado"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"I am well\"?",
+                "payload": {
+                  "options": [
+                    "estoy cansado",
+                    "porque",
+                    "estoy bien"
+                  ]
+                },
+                "correct_answer": "estoy bien"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"always\"",
+                "payload": {
+                  "hint": "always"
+                },
+                "correct_answer": "siempre"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Hoy estoy muy ___.",
+                  "options": [
+                    "bien",
+                    "poco",
+                    "hoy",
+                    "pero"
+                  ]
+                },
+                "correct_answer": "bien"
+              }
+            ],
+            [
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "estoy feliz": "I am happy",
+                    "tengo hambre": "I am hungry",
+                    "pero": "but",
+                    "estoy cansado": "I am tired",
+                    "porque": "because"
+                  }
+                },
+                "correct_answer": "estoy feliz:I am happy,tengo hambre:I am hungry,pero:but,estoy cansado:I am tired,porque:because"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Hoy estoy muy ___.",
+                  "options": [
+                    "bien",
+                    "poco",
+                    "hoy",
+                    "pero"
+                  ]
+                },
+                "correct_answer": "bien"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"I am sad\"",
+                "payload": {
+                  "hint": "I am sad"
+                },
+                "correct_answer": "estoy triste"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: today",
+                "payload": {
+                  "word_bank": [
+                    "am",
+                    "hoy",
+                    "am"
+                  ]
+                },
+                "correct_answer": "hoy"
+              }
+            ],
+            [
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"today\"",
+                "payload": {
+                  "hint": "today"
+                },
+                "correct_answer": "hoy"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"a lot\"?",
+                "payload": {
+                  "options": [
+                    "mucho",
+                    "también",
+                    "hoy"
+                  ]
+                },
+                "correct_answer": "mucho"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "ahora": "now",
+                    "porque": "because",
+                    "pero": "but",
+                    "también": "also",
+                    "tengo hambre": "I am hungry"
+                  }
+                },
+                "correct_answer": "ahora:now,porque:because,pero:but,también:also,tengo hambre:I am hungry"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: estoy bien",
+                "payload": {
+                  "word_bank": [
+                    "well",
+                    "am",
+                    "I",
+                    "porque",
+                    "pero"
+                  ]
+                },
+                "correct_answer": "I am well"
+              }
+            ],
+            [
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Tengo ___ y quiero agua.",
+                  "options": [
+                    "sed",
+                    "hambre",
+                    "mucho",
+                    "ahora"
+                  ]
+                },
+                "correct_answer": "sed"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"a little\"?",
+                "payload": {
+                  "options": [
+                    "un poco",
+                    "mucho",
+                    "porque"
+                  ]
+                },
+                "correct_answer": "un poco"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: tengo hambre",
+                "payload": {
+                  "word_bank": [
+                    "hungry",
+                    "estoy",
+                    "I",
+                    "porque",
+                    "am"
+                  ]
+                },
+                "correct_answer": "I am hungry"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "hoy": "today",
+                    "mucho": "a lot",
+                    "estoy bien": "I am well",
+                    "estoy cansado": "I am tired",
+                    "siempre": "always"
+                  }
+                },
+                "correct_answer": "hoy:today,mucho:a lot,estoy bien:I am well,estoy cansado:I am tired,siempre:always"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"also\"",
+                "payload": {
+                  "hint": "also"
+                },
+                "correct_answer": "también"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Tengo ___ y quiero agua.",
+                  "options": [
+                    "sed",
+                    "hambre",
+                    "mucho",
+                    "ahora"
+                  ]
+                },
+                "correct_answer": "sed"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Section 1, Unit 3",
+      "description": "Say where you are from",
+      "color_theme": "duo-teal",
+      "skills": [
+        {
+          "title": "Your country",
+          "icon": "globe",
+          "lessons": [
+            [
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the city\"",
+                "payload": {
+                  "hint": "the city"
+                },
+                "correct_answer": "la ciudad"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"Peru\"?",
+                "payload": {
+                  "options": [
+                    "soy de",
+                    "Perú",
+                    "allí"
+                  ]
+                },
+                "correct_answer": "Perú"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "Colombia": "Colombia",
+                    "España": "Spain",
+                    "Chile": "Chile",
+                    "¿de dónde eres?": "where are you from?",
+                    "el país": "the country"
+                  }
+                },
+                "correct_answer": "Colombia:Colombia,España:Spain,Chile:Chile,¿de dónde eres?:where are you from?,el país:the country"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "___ de México.",
+                  "options": [
+                    "Soy",
+                    "Eres",
+                    "Vivo",
+                    "Hablo"
+                  ]
+                },
+                "correct_answer": "Soy"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: Argentina",
+                "payload": {
+                  "word_bank": [
+                    "Argentina",
+                    "eres?",
+                    "allí"
+                  ]
+                },
+                "correct_answer": "Argentina"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "___ de México.",
+                  "options": [
+                    "Soy",
+                    "Eres",
+                    "Vivo",
+                    "Hablo"
+                  ]
+                },
+                "correct_answer": "Soy"
+              }
+            ],
+            [
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the country\"",
+                "payload": {
+                  "hint": "the country"
+                },
+                "correct_answer": "el país"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"Peru\"?",
+                "payload": {
+                  "options": [
+                    "eres de",
+                    "Chile",
+                    "Perú"
+                  ]
+                },
+                "correct_answer": "Perú"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: Argentina",
+                "payload": {
+                  "word_bank": [
+                    "eres?",
+                    "Argentina",
+                    "¿de"
+                  ]
+                },
+                "correct_answer": "Argentina"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "Colombia": "Colombia",
+                    "soy de": "I am from",
+                    "México": "Mexico",
+                    "aquí": "here",
+                    "la ciudad": "the city"
+                  }
+                },
+                "correct_answer": "Colombia:Colombia,soy de:I am from,México:Mexico,aquí:here,la ciudad:the city"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the question",
+                "payload": {
+                  "sentence": "¿De dónde ___?",
+                  "options": [
+                    "eres",
+                    "soy",
+                    "vives",
+                    "hablas"
+                  ]
+                },
+                "correct_answer": "eres"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"there\"?",
+                "payload": {
+                  "options": [
+                    "Colombia",
+                    "Argentina",
+                    "allí"
+                  ]
+                },
+                "correct_answer": "allí"
+              }
+            ],
+            [
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: the world",
+                "payload": {
+                  "word_bank": [
+                    "mundo",
+                    "el",
+                    "country",
+                    "where"
+                  ]
+                },
+                "correct_answer": "el mundo"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the question",
+                "payload": {
+                  "sentence": "¿De dónde ___?",
+                  "options": [
+                    "eres",
+                    "soy",
+                    "vives",
+                    "hablas"
+                  ]
+                },
+                "correct_answer": "eres"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "eres de": "you are from",
+                    "Argentina": "Argentina",
+                    "México": "Mexico",
+                    "España": "Spain",
+                    "soy de": "I am from"
+                  }
+                },
+                "correct_answer": "eres de:you are from,Argentina:Argentina,México:Mexico,España:Spain,soy de:I am from"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"here\"",
+                "payload": {
+                  "hint": "here"
+                },
+                "correct_answer": "aquí"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"Peru\"?",
+                "payload": {
+                  "options": [
+                    "aquí",
+                    "Perú",
+                    "soy de"
+                  ]
+                },
+                "correct_answer": "Perú"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "España es un ___ bonito.",
+                  "options": [
+                    "país",
+                    "mundo",
+                    "barrio",
+                    "idioma"
+                  ]
+                },
+                "correct_answer": "país"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Languages",
+          "icon": "languages",
+          "lessons": [
+            [
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: a little",
+                "payload": {
+                  "word_bank": [
+                    "un",
+                    "poco",
+                    "Spanish",
+                    "slowly"
+                  ]
+                },
+                "correct_answer": "un poco"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "no entiendo": "I do not understand",
+                    "hablo": "I speak",
+                    "fácil": "easy",
+                    "difícil": "difficult",
+                    "la palabra": "the word"
+                  }
+                },
+                "correct_answer": "no entiendo:I do not understand,hablo:I speak,fácil:easy,difícil:difficult,la palabra:the word"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"you speak\"?",
+                "payload": {
+                  "options": [
+                    "el inglés",
+                    "aprendo",
+                    "hablas"
+                  ]
+                },
+                "correct_answer": "hablas"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "___ español un poco.",
+                  "options": [
+                    "Hablo",
+                    "Vivo",
+                    "Tengo",
+                    "Soy"
+                  ]
+                },
+                "correct_answer": "Hablo"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"again\"",
+                "payload": {
+                  "hint": "again"
+                },
+                "correct_answer": "otra vez"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"I study\"",
+                "payload": {
+                  "hint": "I study"
+                },
+                "correct_answer": "estudio"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "el idioma": "the language",
+                    "despacio": "slowly",
+                    "el inglés": "English",
+                    "aprendo": "I learn",
+                    "el español": "Spanish"
+                  }
+                },
+                "correct_answer": "el idioma:the language,despacio:slowly,el inglés:English,aprendo:I learn,el español:Spanish"
+              }
+            ],
+            [
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the language\"",
+                "payload": {
+                  "hint": "the language"
+                },
+                "correct_answer": "el idioma"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"I learn\"?",
+                "payload": {
+                  "options": [
+                    "despacio",
+                    "difícil",
+                    "aprendo"
+                  ]
+                },
+                "correct_answer": "aprendo"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: difficult",
+                "payload": {
+                  "word_bank": [
+                    "slowly",
+                    "the",
+                    "difícil"
+                  ]
+                },
+                "correct_answer": "difícil"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "___ español un poco.",
+                  "options": [
+                    "Hablo",
+                    "Vivo",
+                    "Tengo",
+                    "Soy"
+                  ]
+                },
+                "correct_answer": "Hablo"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "estudio": "I study",
+                    "el español": "Spanish",
+                    "el inglés": "English",
+                    "la palabra": "the word",
+                    "otra vez": "again"
+                  }
+                },
+                "correct_answer": "estudio:I study,el español:Spanish,el inglés:English,la palabra:the word,otra vez:again"
+              }
+            ],
+            [
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: the language",
+                "payload": {
+                  "word_bank": [
+                    "idioma",
+                    "do",
+                    "el",
+                    "slowly"
+                  ]
+                },
+                "correct_answer": "el idioma"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "despacio": "slowly",
+                    "aprendo": "I learn",
+                    "un poco": "a little",
+                    "otra vez": "again",
+                    "el inglés": "English"
+                  }
+                },
+                "correct_answer": "despacio:slowly,aprendo:I learn,un poco:a little,otra vez:again,el inglés:English"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Más ___, por favor.",
+                  "options": [
+                    "despacio",
+                    "fácil",
+                    "otra",
+                    "poco"
+                  ]
+                },
+                "correct_answer": "despacio"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"I study\"?",
+                "payload": {
+                  "options": [
+                    "no entiendo",
+                    "el español",
+                    "estudio"
+                  ]
+                },
+                "correct_answer": "estudio"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"I speak\"",
+                "payload": {
+                  "hint": "I speak"
+                },
+                "correct_answer": "hablo"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"I do not understand\"?",
+                "payload": {
+                  "options": [
+                    "no entiendo",
+                    "la palabra",
+                    "un poco"
+                  ]
+                },
+                "correct_answer": "no entiendo"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: hablas",
+                "payload": {
+                  "word_bank": [
+                    "hablo",
+                    "speak",
+                    "el",
+                    "you"
+                  ]
+                },
+                "correct_answer": "you speak"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Where you live",
+          "icon": "home-heart",
+          "lessons": [
+            [
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "nuevo": "new",
+                    "la casa": "the house",
+                    "vivo en": "I live in",
+                    "el pueblo": "the town",
+                    "el barrio": "the neighborhood"
+                  }
+                },
+                "correct_answer": "nuevo:new,la casa:the house,vivo en:I live in,el pueblo:the town,el barrio:the neighborhood"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: solo",
+                "payload": {
+                  "word_bank": [
+                    "alone",
+                    "el",
+                    "cerca"
+                  ]
+                },
+                "correct_answer": "alone"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"far\"",
+                "payload": {
+                  "hint": "far"
+                },
+                "correct_answer": "lejos"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the question",
+                "payload": {
+                  "sentence": "¿Dónde ___ tú?",
+                  "options": [
+                    "vives",
+                    "eres",
+                    "hablas",
+                    "tengo"
+                  ]
+                },
+                "correct_answer": "vives"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"near\"?",
+                "payload": {
+                  "options": [
+                    "mi casa",
+                    "cerca",
+                    "el barrio"
+                  ]
+                },
+                "correct_answer": "cerca"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: mi casa",
+                "payload": {
+                  "word_bank": [
+                    "my",
+                    "house",
+                    "el",
+                    "pueblo"
+                  ]
+                },
+                "correct_answer": "my house"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "___ en una ciudad grande.",
+                  "options": [
+                    "Vivo",
+                    "Soy",
+                    "Hablo",
+                    "Tengo"
+                  ]
+                },
+                "correct_answer": "Vivo"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"where do you live?\"?",
+                "payload": {
+                  "options": [
+                    "el pueblo",
+                    "cerca",
+                    "¿dónde vives?"
+                  ]
+                },
+                "correct_answer": "¿dónde vives?"
+              }
+            ],
+            [
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: the apartment",
+                "payload": {
+                  "word_bank": [
+                    "el",
+                    "where",
+                    "apartamento",
+                    "the"
+                  ]
+                },
+                "correct_answer": "el apartamento"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"small\"",
+                "payload": {
+                  "hint": "small"
+                },
+                "correct_answer": "pequeño"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "solo": "alone",
+                    "grande": "big",
+                    "lejos": "far",
+                    "nuevo": "new",
+                    "el pueblo": "the town"
+                  }
+                },
+                "correct_answer": "solo:alone,grande:big,lejos:far,nuevo:new,el pueblo:the town"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the question",
+                "payload": {
+                  "sentence": "¿Dónde ___ tú?",
+                  "options": [
+                    "vives",
+                    "eres",
+                    "hablas",
+                    "tengo"
+                  ]
+                },
+                "correct_answer": "vives"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"my house\"?",
+                "payload": {
+                  "options": [
+                    "mi casa",
+                    "la casa",
+                    "el barrio"
+                  ]
+                },
+                "correct_answer": "mi casa"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the neighborhood\"",
+                "payload": {
+                  "hint": "the neighborhood"
+                },
+                "correct_answer": "el barrio"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "___ en una ciudad grande.",
+                  "options": [
+                    "Vivo",
+                    "Soy",
+                    "Hablo",
+                    "Tengo"
+                  ]
+                },
+                "correct_answer": "Vivo"
+              }
+            ],
+            [
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: ¿dónde vives?",
+                "payload": {
+                  "word_bank": [
+                    "live?",
+                    "where",
+                    "do",
+                    "el",
+                    "you",
+                    "lejos"
+                  ]
+                },
+                "correct_answer": "where do you live?"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "cerca": "near",
+                    "nuevo": "new",
+                    "la calle": "the street",
+                    "solo": "alone",
+                    "mi casa": "my house"
+                  }
+                },
+                "correct_answer": "cerca:near,nuevo:new,la calle:the street,solo:alone,mi casa:my house"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Mi ___ está cerca.",
+                  "options": [
+                    "casa",
+                    "calle",
+                    "pueblo",
+                    "barrio"
+                  ]
+                },
+                "correct_answer": "casa"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"the town\"?",
+                "payload": {
+                  "options": [
+                    "el pueblo",
+                    "cerca",
+                    "lejos"
+                  ]
+                },
+                "correct_answer": "el pueblo"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"small\"",
+                "payload": {
+                  "hint": "small"
+                },
+                "correct_answer": "pequeño"
+              }
+            ],
+            [
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "___ en una ciudad grande.",
+                  "options": [
+                    "Vivo",
+                    "Soy",
+                    "Hablo",
+                    "Tengo"
+                  ]
+                },
+                "correct_answer": "Vivo"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the neighborhood\"",
+                "payload": {
+                  "hint": "the neighborhood"
+                },
+                "correct_answer": "el barrio"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"the apartment\"?",
+                "payload": {
+                  "options": [
+                    "el apartamento",
+                    "mi casa",
+                    "la casa"
+                  ]
+                },
+                "correct_answer": "el apartamento"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "vivo en": "I live in",
+                    "grande": "big",
+                    "cerca": "near",
+                    "la casa": "the house",
+                    "pequeño": "small"
+                  }
+                },
+                "correct_answer": "vivo en:I live in,grande:big,cerca:near,la casa:the house,pequeño:small"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: far",
+                "payload": {
+                  "word_bank": [
+                    "near",
+                    "lejos",
+                    "house"
+                  ]
+                },
+                "correct_answer": "lejos"
+              }
+            ],
+            [
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "¿dónde vives?": "where do you live?",
+                    "la calle": "the street",
+                    "pequeño": "small",
+                    "el pueblo": "the town",
+                    "el barrio": "the neighborhood"
+                  }
+                },
+                "correct_answer": "¿dónde vives?:where do you live?,la calle:the street,pequeño:small,el pueblo:the town,el barrio:the neighborhood"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"big\"",
+                "payload": {
+                  "hint": "big"
+                },
+                "correct_answer": "grande"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"new\"?",
+                "payload": {
+                  "options": [
+                    "solo",
+                    "nuevo",
+                    "el apartamento"
+                  ]
+                },
+                "correct_answer": "nuevo"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Mi ___ está cerca.",
+                  "options": [
+                    "casa",
+                    "calle",
+                    "pueblo",
+                    "barrio"
+                  ]
+                },
+                "correct_answer": "casa"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "About you",
+          "icon": "user",
+          "lessons": [
+            [
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "mamá": "mom",
+                    "los años": "the years",
+                    "el estudiante": "the student",
+                    "el gato": "the cat",
+                    "el libro": "the book"
+                  }
+                },
+                "correct_answer": "mamá:mom,los años:the years,el estudiante:the student,el gato:the cat,el libro:the book"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: my family",
+                "payload": {
+                  "word_bank": [
+                    "teacher",
+                    "my",
+                    "mi",
+                    "familia"
+                  ]
+                },
+                "correct_answer": "mi familia"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"my friend\"?",
+                "payload": {
+                  "options": [
+                    "me gusta",
+                    "tengo",
+                    "mi amigo"
+                  ]
+                },
+                "correct_answer": "mi amigo"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Mi ___ se llama Ana.",
+                  "options": [
+                    "mamá",
+                    "papá",
+                    "libro",
+                    "gato"
+                  ]
+                },
+                "correct_answer": "mamá"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"I have\"",
+                "payload": {
+                  "hint": "I have"
+                },
+                "correct_answer": "tengo"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: the dog",
+                "payload": {
+                  "word_bank": [
+                    "my",
+                    "perro",
+                    "el",
+                    "job"
+                  ]
+                },
+                "correct_answer": "el perro"
+              }
+            ],
+            [
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "How do you say \"the teacher\"?",
+                "payload": {
+                  "options": [
+                    "mamá",
+                    "el libro",
+                    "el maestro"
+                  ]
+                },
+                "correct_answer": "el maestro"
+              },
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "trabajo en": "I work at",
+                    "el estudiante": "the student",
+                    "mamá": "mom",
+                    "me gusta": "I like",
+                    "mi amigo": "my friend"
+                  }
+                },
+                "correct_answer": "trabajo en:I work at,el estudiante:the student,mamá:mom,me gusta:I like,mi amigo:my friend"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the years\"",
+                "payload": {
+                  "hint": "the years"
+                },
+                "correct_answer": "los años"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Mi ___ se llama Ana.",
+                  "options": [
+                    "mamá",
+                    "papá",
+                    "libro",
+                    "gato"
+                  ]
+                },
+                "correct_answer": "mamá"
+              }
+            ],
+            [
+              {
+                "type": "MATCH_PAIRS",
+                "prompt": "Select the matching pairs",
+                "payload": {
+                  "pairs": {
+                    "mi amigo": "my friend",
+                    "mamá": "mom",
+                    "el perro": "the dog",
+                    "mi familia": "my family",
+                    "tengo": "I have"
+                  }
+                },
+                "correct_answer": "mi amigo:my friend,mamá:mom,el perro:the dog,mi familia:my family,tengo:I have"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in English: el libro",
+                "payload": {
+                  "word_bank": [
+                    "me",
+                    "book",
+                    "the",
+                    "papá"
+                  ]
+                },
+                "correct_answer": "the book"
+              },
+              {
+                "type": "FILL_BLANK",
+                "prompt": "Complete the sentence",
+                "payload": {
+                  "sentence": "Me ___ el café.",
+                  "options": [
+                    "gusta",
+                    "tengo",
+                    "hablo",
+                    "vivo"
+                  ]
+                },
+                "correct_answer": "gusta"
+              },
+              {
+                "type": "MULTIPLE_CHOICE",
+                "prompt": "Which one of these is \"I like\"?",
+                "payload": {
+                  "options": [
+                    "papá",
+                    "me gusta",
+                    "el estudiante"
+                  ]
+                },
+                "correct_answer": "me gusta"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the student\"",
+                "payload": {
+                  "hint": "the student"
+                },
+                "correct_answer": "el estudiante"
+              },
+              {
+                "type": "TYPE_ANSWER",
+                "prompt": "Type this in Spanish: \"the teacher\"",
+                "payload": {
+                  "hint": "the teacher"
+                },
+                "correct_answer": "el maestro"
+              },
+              {
+                "type": "TRANSLATE",
+                "prompt": "Write this in Spanish: dad",
+                "payload": {
+                  "word_bank": [
+                    "papá",
+                    "dog",
+                    "I"
+                  ]
+                },
+                "correct_answer": "papá"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ACHIEVEMENTS": [
+    [
+      "first_lesson",
+      "First Steps",
+      "Complete your first lesson",
+      "footprints",
+      "lessons_completed",
+      1
+    ],
+    [
+      "skill_master",
+      "Skill Master",
+      "Complete your first skill",
+      "star",
+      "skills_completed",
+      1
+    ],
+    [
+      "three_day_streak",
+      "On a Roll",
+      "Reach a 3 day streak",
+      "flame",
+      "streak",
+      3
+    ],
+    [
+      "seven_day_streak",
+      "Week Warrior",
+      "Reach a 7 day streak",
+      "flame",
+      "streak",
+      7
+    ],
+    [
+      "century_club",
+      "Century Club",
+      "Earn 100 total XP",
+      "trophy",
+      "total_xp",
+      100
+    ],
+    [
+      "xp_500",
+      "XP Legend",
+      "Earn 500 total XP",
+      "trophy",
+      "total_xp",
+      500
+    ]
+  ],
+  "RIVAL_USERS": [
+    [
+      "maria_g",
+      "Maria",
+      "🐨",
+      420
+    ],
+    [
+      "leo_speaks",
+      "Leo",
+      "🦊",
+      610
+    ],
+    [
+      "noor_learns",
+      "Noor",
+      "🐼",
+      280
+    ],
+    [
+      "kenji_x",
+      "Kenji",
+      "🐯",
+      95
+    ],
+    [
+      "sofia_dev",
+      "Sofia",
+      "🐸",
+      730
+    ],
+    [
+      "amit_p",
+      "Amit",
+      "🦁",
+      340
+    ]
+  ]
+}

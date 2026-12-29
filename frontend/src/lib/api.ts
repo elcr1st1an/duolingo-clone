@@ -2,7 +2,9 @@
  * Thin fetch wrapper. Every call carries X-User-Id so the backend can
  * resolve "the current learner" without real auth (see backend/app/routes.py).
  */
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+// In production the API is served by Next.js on the same origin. Set
+// NEXT_PUBLIC_API_URL only for an intentional local or external override.
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "";
 const CURRENT_USER_ID = 1;
 
 /**

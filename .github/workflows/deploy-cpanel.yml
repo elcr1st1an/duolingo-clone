@@ -26,8 +26,6 @@ jobs:
         run: npm ci
       - name: Build Next.js on GitHub
         working-directory: frontend
-        env:
-          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'https://api.lingo.x.net.do' }}
         run: npm run build
       - name: Configure SFTP
         env:
@@ -43,13 +41,9 @@ jobs:
           touch frontend/tmp/restart.txt
           mkdir -p frontend/public
           touch frontend/public/.keep
-          mkdir -p backend/tmp
-          touch backend/tmp/restart.txt
           sftp -b - -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -P 22 xnetdo@latam.intodomain.com <<'SFTP'
           put -r frontend/.next/standalone/. /home/xnetdo/lingo-app/frontend/
           put -r frontend/.next/static /home/xnetdo/lingo-app/frontend/.next/
           put -r frontend/public/. /home/xnetdo/lingo-app/frontend/public/
           put frontend/tmp/restart.txt /home/xnetdo/lingo-app/frontend/tmp/restart.txt
-          put -r backend/. /home/xnetdo/lingo-app/backend/
-          put backend/tmp/restart.txt /home/xnetdo/lingo-app/backend/tmp/restart.txt
           SFTP
