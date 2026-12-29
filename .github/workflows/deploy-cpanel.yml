@@ -41,9 +41,13 @@ jobs:
         run: |
           mkdir -p frontend/tmp
           touch frontend/tmp/restart.txt
+          mkdir -p backend/tmp
+          touch backend/tmp/restart.txt
           sftp -b - -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -P 22 xnetdo@latam.intodomain.com <<'SFTP'
           put -r frontend/.next/standalone/. /home/xnetdo/lingo-app/frontend/
           put -r frontend/.next/static /home/xnetdo/lingo-app/frontend/.next/
           put -r frontend/public/. /home/xnetdo/lingo-app/frontend/public/
           put frontend/tmp/restart.txt /home/xnetdo/lingo-app/frontend/tmp/restart.txt
+          put -r backend/. /home/xnetdo/lingo-app/backend/
+          put backend/tmp/restart.txt /home/xnetdo/lingo-app/backend/tmp/restart.txt
           SFTP
