@@ -18,8 +18,7 @@ export type NodePopoverMode = "start" | "practice";
  * The panel that opens when you tap a path node. Two variants, mirroring the
  * real app:
  *  - "start"    — the current node: unit name, "Lesson N of M", START +XP
- *  - "practice" — an already-finished node: PRACTICE at half XP, plus the
- *                 gold LEGENDARY upsell (a Super feature, so Coming Soon here)
+ *  - "practice" — an already-finished node: practice at half XP.
  * Locked nodes deliberately open nothing at all — they're inert.
  */
 export function NodePopover({

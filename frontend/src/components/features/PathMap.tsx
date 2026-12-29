@@ -115,7 +115,6 @@ export function PathMap({ path, onRefresh }: { path: PathResponse; onRefresh?: (
   const banner = path.units[activeUnit] ?? path.units[0];
   // The first unit you haven't touched at all — the only one that may offer
   // a jump-ahead (see the map below).
-  const firstUnstartedIdx = path.units.findIndex((u) => u.skills.every((s) => s.status === "locked"));
 
   return (
     // The tall bottom padding is load-bearing, not cosmetic: without a
@@ -142,16 +141,11 @@ export function PathMap({ path, onRefresh }: { path: PathResponse; onRefresh?: (
         </div>
       </div>
 
-      {/* Only the *next* unit offers a jump-ahead, not every locked one —
-          otherwise Units 2 and 3 both show a "Jump here?" bubble at the same
-          time, which the real path never does (you can only test out of the
-          unit you're actually next to). */}
       {path.units.map((unit, unitIdx) => {
         const entries = buildEntries(unit);
         // Each unit's snake curve starts fresh at offset 0 rather than
         // carrying momentum over from the previous unit's ending offset.
         let globalIndex = 0;
-        const unitNotStarted = unitIdx === firstUnstartedIdx;
         const unitDone = unit.skills.every((s) => s.status === "completed");
         const popColor = POPOVER_COLOR[unit.color_theme] ?? "green";
 
@@ -212,7 +206,6 @@ export function PathMap({ path, onRefresh }: { path: PathResponse; onRefresh?: (
                 const nodeKey = `${unit.id}-${skill.id}`;
                 const isOpen = openNode === nodeKey;
                 const clickable = status === "done" || status === "current";
-                const jumpTarget = unitNotStarted && i === 0;
                 const mode: NodePopoverMode = status === "done" ? "practice" : "start";
 
                 return (
@@ -225,8 +218,6 @@ export function PathMap({ path, onRefresh }: { path: PathResponse; onRefresh?: (
                     clickable={clickable}
                     onActivate={() => setOpenNode(isOpen ? null : nodeKey)}
                       label={courseLabel(skill.title)}
-                    showJump={jumpTarget}
-                    jumpTarget={jumpTarget}
                     progressPct={status === "current" ? skill.lessons_completed / Math.max(skill.total_lessons, 1) : 0}
                     popover={isOpen ? (
                       <NodePopover

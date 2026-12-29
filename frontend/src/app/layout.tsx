@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
 import "./globals.css";
 import { ThemeInit } from "@/components/features/ThemeInit";
 import { THEME_STORAGE_KEY } from "@/store/useThemeStore";
-
-const nunito = Nunito({
-  subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
-  variable: "--font-nunito",
-});
 
 export const metadata: Metadata = {
   title: "Lingo — aprende idiomas a tu ritmo",
@@ -37,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
-      <body className={`${nunito.variable} font-sans antialiased`}>
+      <body className="font-sans antialiased">
         <ThemeInit />
         {children}
       </body>

@@ -46,7 +46,7 @@ const config: Config = {
         "duo-inverse": themed("duo-inverse"), // toasts + tooltips
       },
       fontFamily: {
-        sans: ["var(--font-nunito)", "system-ui", "sans-serif"],
+        sans: ["Nunito", "system-ui", "sans-serif"],
       },
       boxShadow: {
         // signature Duolingo "3D pressable button" bottom edge

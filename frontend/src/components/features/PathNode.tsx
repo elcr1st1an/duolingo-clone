@@ -1,10 +1,9 @@
 "use client";
 
 import { ReactNode } from "react";
-import { Check, SkipForward, Star } from "lucide-react";
+import { Check, Star } from "lucide-react";
 import clsx from "clsx";
 import { GlossyBadge, GlossyColor } from "./GlossyBadge";
-import { JumpAheadBubble } from "./JumpAheadBubble";
 import { ChestIcon, TrophyIcon } from "./art/icons";
 
 export type NodeStatus = "done" | "current" | "upcoming" | "locked";
@@ -46,7 +45,7 @@ const RING_COLOR: Record<GlossyColor, string> = {
 // opens its Start panel, plus "done" nodes (Practice/Legendary panel).
 export function PathNode({
   status, icon: Icon = Star, colorTheme, offset, clickable, onActivate, label,
-  kind = "lesson", showJump, jumpTarget, progressPct = 0, popover,
+  kind = "lesson", progressPct = 0, popover,
 }: {
   status: NodeStatus;
   icon?: any;
@@ -56,11 +55,6 @@ export function PathNode({
   onActivate?: () => void;
   label?: string;
   kind?: NodeKind;
-  // The first node of a not-yet-started unit gets a "Jump here?" bubble
-  // above it (real Duolingo's placement test entry point), rendered in
-  // this unit's color instead of the usual muted grey.
-  showJump?: boolean;
-  jumpTarget?: boolean;
   // How far into this node's skill you've already banked lessons — drawn
   // as a partial ring, only meaningful on the "current" node (the only
   // one with any in-progress state to show).
@@ -69,19 +63,18 @@ export function PathNode({
   popover?: ReactNode;
 }) {
   const color = COLOR_MAP[colorTheme] ?? "green";
-  const lit = status === "done" || status === "current" || jumpTarget;
+  const lit = status === "done" || status === "current";
   const ringPct = Math.max(0, Math.min(1, progressPct));
 
   const NodeIcon =
     kind === "trophy" ? TrophyIcon
     : status === "done" ? Check
-    : jumpTarget ? SkipForward
     : Icon;
 
   // A Start / Jump bubble floats ~44px above the disc, which would otherwise
   // land on top of the node (or unit divider) directly above it — so any node
   // carrying one claims that vertical room for itself.
-  const hasBubbleAbove = showJump || (status === "current" && kind === "lesson" && !popover);
+  const hasBubbleAbove = status === "current" && kind === "lesson" && !popover;
 
   return (
     <div
@@ -97,8 +90,6 @@ export function PathNode({
           <div className="absolute left-1/2 -translate-x-1/2 -bottom-[7px] w-3 h-3 bg-duo-card border-r-2 border-b-2 border-duo-swan rotate-45" />
         </div>
       )}
-      {showJump && <JumpAheadBubble color={color} />}
-
       <button
         onClick={clickable ? onActivate : undefined}
         disabled={!clickable}
