@@ -48,6 +48,6 @@ jobs:
           put -r frontend/.next/static /home/xnetdo/lingo-app/frontend/.next/
           put -r frontend/public/. /home/xnetdo/lingo-app/frontend/public/
           put frontend/tmp/restart.txt /home/xnetdo/lingo-app/frontend/tmp/restart.txt
-          put -r backend/. /home/xnetdo/lingo-app/api/
-          put backend/tmp/restart.txt /home/xnetdo/lingo-app/api/tmp/restart.txt
+          put -r backend/. /home/xnetdo/lingo-app/backend/
+          put backend/tmp/restart.txt /home/xnetdo/lingo-app/backend/tmp/restart.txt
           SFTP
