@@ -41,6 +41,8 @@ jobs:
         run: |
           mkdir -p frontend/tmp
           touch frontend/tmp/restart.txt
+          mkdir -p frontend/public
+          touch frontend/public/.keep
           mkdir -p backend/tmp
           touch backend/tmp/restart.txt
           sftp -b - -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -P 22 xnetdo@latam.intodomain.com <<'SFTP'
