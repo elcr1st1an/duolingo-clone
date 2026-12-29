@@ -2,15 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Lock, Sparkles } from "lucide-react";
+import { ArrowLeft, Lock } from "lucide-react";
 import { api, PathResponse } from "@/lib/api";
 
-// Real Duolingo groups its course into a handful of "Sections" (each a big
-// bundle of units) shown as a standalone list, reached by tapping the
-// "Section N, Unit M" label on a unit banner (see PathMap.tsx). This app
-// only seeds one section's worth of content — Section 2/3 are Coming Soon
-// placeholders, per the assignment's allowance to mock out-of-scope content
-// rather than fake real progress for it.
+// Only the first section has lesson content in this deployment.
 const FUTURE_SECTIONS = [
   { name: "Sección 2", units: 3 },
   { name: "Sección 3", units: 3 },
@@ -19,7 +14,6 @@ const FUTURE_SECTIONS = [
 export default function SectionsPage() {
   const router = useRouter();
   const [path, setPath] = useState<PathResponse | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
     api.getPath().then(setPath).catch(() => setPath(null));
@@ -38,11 +32,6 @@ export default function SectionsPage() {
     }
     pct = total > 0 ? Math.round((done / total) * 100) : 0;
   }
-
-  const pickComingSoon = (name: string) => {
-    setNotice(`${name} todavía no tiene contenido. Por ahora solo está disponible la sección 1.`);
-    setTimeout(() => setNotice(null), 2500);
-  };
 
   return (
     <div className="max-w-2xl mx-auto pt-4">
@@ -73,21 +62,11 @@ export default function SectionsPage() {
               <h3 className="font-extrabold text-duo-eel">{section.name}</h3>
               <p className="text-xs font-bold text-duo-hare">{section.units} unidades · bloqueadas</p>
             </div>
-            <button
-              onClick={() => pickComingSoon(section.name)}
-              className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-duo-hare border-2 border-duo-swan rounded-xl px-3 py-2"
-            >
-              <Sparkles size={14} /> Próximamente
-            </button>
+            <span className="text-xs font-extrabold uppercase tracking-wide text-duo-hare border-2 border-duo-swan rounded-xl px-3 py-2">Sin contenido</span>
           </div>
         ))}
       </div>
 
-      {notice && (
-        <p className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-duo-inverse text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-duo-card animate-pop-in z-30">
-          {notice}
-        </p>
-      )}
     </div>
   );
 }

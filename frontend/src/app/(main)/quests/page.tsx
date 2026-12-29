@@ -1,10 +1,8 @@
 "use client";
 
-import { Lock } from "lucide-react";
 import { useUserStore } from "@/store/useUserStore";
 import { RightRail } from "@/components/features/rail/RightRail";
 import { MonthlyChallengeCard } from "@/components/features/rail/MonthlyChallengeCard";
-import { GlossyBadge } from "@/components/features/GlossyBadge";
 import { ChestIcon, XpIcon } from "@/components/features/art/icons";
 
 function hoursUntilMidnight(): number {
@@ -46,9 +44,15 @@ export default function QuestsPage() {
           <ChestIcon size={34} muted={pct < 100} />
         </div>
 
-        <div className="border border-duo-swan rounded-2xl p-4 flex items-center gap-3 opacity-50">
-          <GlossyBadge color="grey" size="sm" icon={Lock} muted />
-          <p className="text-sm font-bold text-duo-wolf">Pronto habrá más misiones</p>
+        <div className="border border-duo-swan rounded-2xl p-4 flex items-center gap-3">
+          <div className="flex-1">
+            <p className="font-bold text-sm text-duo-eel mb-1.5">Mantén tu racha</p>
+            <div className="h-3 bg-duo-swan rounded-full overflow-hidden">
+              <div className="h-full bg-duo-green rounded-full transition-all" style={{ width: `${Math.min(100, Math.round((user.streak / 7) * 100))}%` }} />
+            </div>
+            <p className="text-xs text-duo-wolf mt-1">{Math.min(user.streak, 7)} de 7 días</p>
+          </div>
+          <span aria-hidden="true" className="text-2xl">🔥</span>
         </div>
       </div>
 

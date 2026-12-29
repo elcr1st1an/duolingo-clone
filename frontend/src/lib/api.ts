@@ -110,6 +110,7 @@ export interface Achievement {
 export interface Profile { user: User; skills_completed: number; lessons_completed: number; achievements: Achievement[]; }
 
 export interface DayActivity { day_label: string; date: string; active: boolean; is_today: boolean; }
+export interface MonthlyChallenge { active_days: number; goal: number; completed: boolean; }
 
 // ---- API surface ----
 
@@ -117,6 +118,7 @@ export const api = {
   getUser: () => request<User>("/api/user/me"),
   simulateDay: () => request<User>("/api/user/simulate-day", { method: "POST" }),
   getWeeklyActivity: () => request<DayActivity[]>("/api/user/weekly-activity"),
+  getMonthlyChallenge: () => request<MonthlyChallenge>("/api/monthly-challenge"),
   getPath: () => request<PathResponse>("/api/path"),
   openCheckpoint: (unitId: number) =>
     request<CheckpointOpenResult>(`/api/checkpoint/${unitId}/open`, { method: "POST" }),

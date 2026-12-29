@@ -132,9 +132,9 @@ function PromoWidget() {
       <DuoOwl size={52} className="mx-auto mb-1" />
       <p className="font-extrabold text-sm text-duo-eel leading-snug mb-1">¿Quieres aprender más rápido?</p>
       <p className="text-xs text-duo-wolf mb-3">¡Con Lingo es fácil!</p>
-      <button className="w-full border-2 border-duo-blue text-duo-blue font-extrabold text-xs uppercase tracking-wide rounded-2xl py-2 cursor-default">
-        Probar tarjetas
-      </button>
+      <Link href="/practice" className="block w-full border-2 border-duo-blue text-duo-blue font-extrabold text-xs uppercase tracking-wide rounded-2xl py-2">
+        Repasar lecciones
+      </Link>
     </div>
   );
 }

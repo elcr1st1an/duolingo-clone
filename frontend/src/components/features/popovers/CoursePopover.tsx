@@ -52,7 +52,7 @@ export function CoursePopover({ level }: { level: number }) {
               onClick={() => setAdding(true)}
               className="w-full flex items-center gap-3 px-3 py-2 mt-2 rounded-xl border-2 border-dashed border-duo-swan text-duo-wolf font-bold hover:bg-duo-snow"
             >
-              <Plus size={18} /> Add a new course
+              <Plus size={18} /> Agregar un curso
             </button>
           </>
         ) : (

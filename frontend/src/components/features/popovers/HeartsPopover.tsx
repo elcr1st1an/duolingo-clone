@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Infinity as InfinityIcon } from "lucide-react";
 import clsx from "clsx";
 import { api } from "@/lib/api";
 import { Popover, PopoverPanel } from "../Popover";
@@ -35,11 +34,6 @@ export function HeartsPopover({ hearts, maxHearts, onChange }: {
     }
   };
 
-  const comingSoon = () => {
-    setNotice("Los corazones ilimitados de Super aún no están disponibles.");
-    setTimeout(() => setNotice(null), 2500);
-  };
-
   const full = hearts >= maxHearts;
 
   return (
@@ -68,19 +62,13 @@ export function HeartsPopover({ hearts, maxHearts, onChange }: {
         )}
 
         <div className="flex flex-col gap-2 text-left">
-          <button onClick={comingSoon} className="flex items-center justify-between border border-duo-swan rounded-xl px-4 py-3 hover:bg-duo-snow">
-            <span className="flex items-center gap-2 font-bold text-sm text-duo-eel">
-              <InfinityIcon size={18} className="text-duo-purple" /> Unlimited hearts
-            </span>
-            <span className="text-xs font-extrabold text-duo-purple">PRUEBA GRATIS</span>
-          </button>
           <button
             onClick={refill}
             disabled={full}
             className="flex items-center justify-between border border-duo-swan rounded-xl px-4 py-3 hover:bg-duo-snow disabled:opacity-40"
           >
             <span className="flex items-center gap-2 font-bold text-sm text-duo-eel">
-              <HeartIcon size={18} /> Refill hearts
+              <HeartIcon size={18} /> Recargar corazones
             </span>
             <span className="flex items-center gap-1 text-xs font-extrabold text-duo-blue">
               <GemIcon size={14} /> 350

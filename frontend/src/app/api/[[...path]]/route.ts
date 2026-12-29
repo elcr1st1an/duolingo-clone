@@ -119,6 +119,15 @@ async function handle(request: NextRequest): Promise<NextResponse> {
     }));
   }
 
+  if (route === "monthly-challenge" && method === "GET") {
+    user = await getUser(userId);
+    if (!user) return error(404, "User not found");
+    const activity = await one("SELECT COUNT(*) AS active_days FROM daily_activity WHERE user_id = ? AND activity_date >= DATE_FORMAT(CURDATE(), '%Y-%m-01') AND activity_date <= CURDATE() AND xp_earned > 0", [userId]);
+    const goal = 10;
+    const activeDays = Number(activity?.active_days ?? 0);
+    return json({ active_days: activeDays, goal, completed: activeDays >= goal });
+  }
+
   if (route === "path" && method === "GET") {
     user = await getUser(userId);
     if (!user) return error(404, "User not found");

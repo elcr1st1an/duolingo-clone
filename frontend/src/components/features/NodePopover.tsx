@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { GlossyColor } from "./GlossyBadge";
 
 // Card background per unit color — the popup is painted in the unit's own
@@ -36,7 +36,6 @@ export function NodePopover({
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [legendaryNote, setLegendaryNote] = useState(false);
   const bg = CARD_BG[color];
 
   // Dismiss on outside click / Escape, so only one node panel is ever open
@@ -86,7 +85,7 @@ export function NodePopover({
       ) : (
         <>
           <p className="text-white/85 font-bold text-sm mt-0.5 mb-3">
-            Demuestra lo que sabes en el modo leyenda
+            Repasa esta habilidad para seguir practicando.
           </p>
           <button
             onClick={onPractice}
@@ -95,17 +94,6 @@ export function NodePopover({
           >
             Practicar · +{Math.max(1, Math.floor(xpReward / 2))} XP
           </button>
-          <button
-            onClick={() => setLegendaryNote((v) => !v)}
-            className="w-full rounded-xl py-3 font-extrabold text-sm uppercase tracking-wide text-white bg-duo-yellow shadow-duo-yellow active:translate-y-0.5 transition-transform"
-          >
-            Leyenda · +{xpReward * 4} XP
-          </button>
-          {legendaryNote && (
-            <p className="mt-2 text-xs font-bold text-white/90 bg-black/15 rounded-lg px-3 py-2">
-              El modo leyenda de Super todavía no está disponible.
-            </p>
-          )}
         </>
       )}
     </div>
