@@ -31,10 +31,10 @@ jobs:
         run: npm run build
       - name: Configure SFTP
         env:
-          CPANEL_SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          CPANEL_SSH_KEY_B64: ${{ secrets.CPANEL_SSH_KEY_B64 }}
         run: |
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$CPANEL_SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s' "$CPANEL_SSH_KEY_B64" | base64 --decode > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -p 22 latam.intodomain.com >> ~/.ssh/known_hosts
       - name: Deploy frontend and restart cPanel app
