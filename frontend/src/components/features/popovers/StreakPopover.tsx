@@ -7,7 +7,7 @@ import { api, DayActivity } from "@/lib/api";
 import { Popover, PopoverPanel } from "../Popover";
 import { FlameIcon } from "../art/icons";
 
-export function StreakPopover({ streak }: { streak: number }) {
+export function StreakPopover({ streak, loading = false }: { streak: number; loading?: boolean }) {
   const [days, setDays] = useState<DayActivity[] | null>(null);
 
   useEffect(() => {
@@ -17,17 +17,17 @@ export function StreakPopover({ streak }: { streak: number }) {
   return (
     <Popover
       trigger={
-        <span className={clsx("flex items-center gap-1.5 font-extrabold", streak > 0 ? "text-duo-fox" : "text-duo-hare")}>
-          <FlameIcon size={24} muted={streak === 0} />
-          {streak}
+        <span className={clsx("flex items-center gap-1.5 font-extrabold", !loading && streak > 0 ? "text-duo-fox" : "text-duo-hare")}>
+          <FlameIcon size={24} muted={loading || streak === 0} />
+          {loading ? "…" : streak}
         </span>
       }
     >
       <PopoverPanel>
         <div className={clsx("rounded-2xl p-4 -m-1 mb-4", streak > 0 ? "bg-duo-fox/10" : "bg-duo-snow")}>
-          <p className="font-extrabold text-lg text-duo-eel">Racha de {streak} {streak === 1 ? "día" : "días"}</p>
+          <p className="font-extrabold text-lg text-duo-eel">{loading ? "Actualizando la racha…" : `Racha de ${streak} ${streak === 1 ? "día" : "días"}`}</p>
           <p className="text-sm text-duo-wolf mt-1">
-            {streak > 0 ? "¡Sigue así! Haz una lección hoy para mantener tu racha." : "Haz una lección hoy para iniciar una racha."}
+            {loading ? "" : streak > 0 ? "¡Sigue así! Haz una lección hoy para mantener tu racha." : "Haz una lección hoy para iniciar una racha."}
           </p>
 
           <div className="flex justify-between mt-4">

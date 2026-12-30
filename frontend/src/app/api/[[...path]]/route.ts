@@ -32,18 +32,25 @@ async function getUser(userId: number, lock = false): Promise<DbRow | null> {
     await execute("UPDATE users SET streak = 0 WHERE id = ?", [userId]);
     user.streak = 0;
   } else if (lastActive === today) {
-    // Repair streaks inflated by the old UTC-vs-MySQL date comparison.
-    const activityDays = await rows("SELECT DATE_FORMAT(activity_date, '%Y-%m-%d') AS activity_date FROM daily_activity WHERE user_id=? AND activity_date<=CURDATE() ORDER BY activity_date DESC LIMIT 366", [userId]);
+    // Repair streaks inflated by the old UTC-vs-MySQL date comparison using
+    // the actual distinct activity dates, including the user's best run.
+    const activityDays = await rows("SELECT DATE_FORMAT(activity_date, '%Y-%m-%d') AS activity_date FROM daily_activity WHERE user_id=? AND activity_date<=CURDATE() ORDER BY activity_date DESC", [userId]);
     let correctStreak = 0;
-    const expected = new Date(`${today}T00:00:00Z`);
+    let longestStreak = 0;
+    let run = 0;
+    let previousDate: string | null = null;
     for (const activity of activityDays) {
-      if (String(activity.activity_date).slice(0, 10) !== expected.toISOString().slice(0, 10)) break;
-      correctStreak += 1;
-      expected.setUTCDate(expected.getUTCDate() - 1);
+      const date = String(activity.activity_date).slice(0, 10);
+      run = previousDate && daysBetween(date, previousDate) === 1 ? run + 1 : 1;
+      longestStreak = Math.max(longestStreak, run);
+      if (date === today && correctStreak === 0) correctStreak = run;
+      previousDate = date;
     }
-    if (Number(user.streak) !== correctStreak) {
-      await execute("UPDATE users SET streak=? WHERE id=?", [correctStreak, userId]);
+    if (Number(user.streak) !== correctStreak || Number(user.longest_streak) !== longestStreak) {
+      await execute("UPDATE users SET streak=?,longest_streak=? WHERE id=?", [correctStreak, longestStreak, userId]);
       user.streak = correctStreak;
+      user.longest_streak = longestStreak;
+      await execute("DELETE ua FROM user_achievements ua JOIN achievements a ON a.id=ua.achievement_id WHERE ua.user_id=? AND a.requirement_type='streak' AND a.requirement_value>?", [userId, longestStreak]);
     }
   }
   if (Number(user.hearts) < Number(user.max_hearts) && user.last_heart_lost_at) {

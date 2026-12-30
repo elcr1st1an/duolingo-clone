@@ -14,6 +14,7 @@ import { HeartsPopover } from "./popovers/HeartsPopover";
 // DailyQuestsWidget.tsx), not up here.
 export function StatsBar() {
   const user = useUserStore((s) => s.user);
+  const loading = useUserStore((s) => s.loading);
   const error = useUserStore((s) => s.error);
   const fetchUser = useUserStore((s) => s.fetchUser);
 
@@ -37,7 +38,7 @@ export function StatsBar() {
         <Logo size="sm" />
       </Link>
       <CoursePopover level={Math.floor(user.total_xp / 50) + 1} />
-      <StreakPopover streak={user.streak} />
+      <StreakPopover streak={user.streak} loading={loading} />
       <GemsPopover gems={user.gems} />
       <HeartsPopover hearts={user.hearts} maxHearts={user.max_hearts} onChange={fetchUser} />
     </div>

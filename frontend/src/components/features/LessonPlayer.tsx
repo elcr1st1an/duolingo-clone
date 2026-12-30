@@ -54,6 +54,12 @@ export function LessonPlayer({ skillId }: { skillId: number }) {
     if (!loading) fetchUser();
   }, [hearts]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    // The lesson completion result updates the database; refresh the shared
+    // top bar before the learner returns to the path.
+    if (isLessonComplete) void fetchUser();
+  }, [isLessonComplete, fetchUser]);
+
   if (loadError) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-3 text-center px-4">
