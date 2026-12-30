@@ -125,7 +125,7 @@ async function handle(request: NextRequest): Promise<NextResponse> {
     } finally { connection.release(); }
     const newUser = await one("SELECT * FROM users WHERE id=?", [createdId]);
     const token = await createSession(createdId);
-    const response = json({ user: safeUser(newUser!), role: "student" });
+    const response = json({ user: safeUser(newUser!), role: "student", teacher_activation_available: adminEmailAllowed(email) });
     response.headers.set("Set-Cookie", sessionCookie(token));
     return response;
   }

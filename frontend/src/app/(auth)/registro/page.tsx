@@ -18,8 +18,8 @@ export default function RegisterPage() {
   async function submit(event: React.FormEvent) {
     event.preventDefault(); setBusy(true); setError("");
     try {
-      await api.register({ ...form, class_group_id: form.class_group_id ? Number(form.class_group_id) : null });
-      router.push("/");
+      const result = await api.register({ ...form, class_group_id: form.class_group_id ? Number(form.class_group_id) : null });
+      router.push(result.teacher_activation_available ? "/activar-docente" : "/");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message.replace(/^API \d+: /, "") : "No se pudo crear la cuenta.");
     } finally { setBusy(false); }

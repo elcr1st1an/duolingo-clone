@@ -47,7 +47,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     } catch {
       // non-JSON error body (proxy/gateway HTML, say) — keep the raw text
     }
-    throw new ApiError(res.status, detail, `API ${res.status}: ${body}`);
+    throw new ApiError(res.status, detail, typeof detail === "string" ? detail : body);
   }
   return res.json();
 }
@@ -124,7 +124,7 @@ export interface AdminOverview {
 // ---- API surface ----
 
 export const api = {
-  register: (input: { email: string; password: string; first_name: string; last_name: string; student_number?: string; class_group_id?: number | null }) => request<{ user: User; role: string }>("/api/auth/register", { method: "POST", body: JSON.stringify(input) }),
+  register: (input: { email: string; password: string; first_name: string; last_name: string; student_number?: string; class_group_id?: number | null }) => request<{ user: User; role: string; teacher_activation_available: boolean }>("/api/auth/register", { method: "POST", body: JSON.stringify(input) }),
   login: (email: string, password: string) => request<{ user: User }>("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
   activateTeacher: (setupToken: string) => request<{ role: "admin" }>("/api/auth/activate-teacher", { method: "POST", body: JSON.stringify({ admin_setup_token: setupToken }) }),
   logout: () => request<{ ok: boolean }>("/api/auth/logout", { method: "POST" }),
