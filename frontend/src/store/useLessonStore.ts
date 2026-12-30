@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { ApiError, api, Exercise, LessonCompleteResult } from "@/lib/api";
+import { playLessonSound } from "@/lib/sounds";
 
 type FeedbackState = "idle" | "correct" | "incorrect";
 
@@ -17,6 +18,8 @@ interface LessonState {
   result: LessonCompleteResult | null;
   loading: boolean;
   loadError: boolean;
+  isSubmitting: boolean;
+  isAdvancing: boolean;
   // Replaying an already-finished node from its Practice button: the
   // completion call halves XP and skips crown/unlock progress server-side.
   practice: boolean;
@@ -42,6 +45,8 @@ const initialState = {
   result: null,
   loading: false,
   loadError: false,
+  isSubmitting: false,
+  isAdvancing: false,
   practice: false,
 };
 
@@ -67,19 +72,24 @@ export const useLessonStore = create<LessonState>((set, get) => ({
   },
 
   submitAnswer: async (exerciseId, answer) => {
+    if (get().isSubmitting || get().feedback !== "idle") return;
+    set({ isSubmitting: true });
     try {
       const result = await api.checkAnswer(exerciseId, answer);
+      playLessonSound(result.correct ? "correct" : "incorrect");
       set({
         feedback: result.correct ? "correct" : "incorrect",
         lastCorrectAnswer: result.correct_answer,
         hearts: result.hearts_remaining,
         correctCount: get().correctCount + (result.correct ? 1 : 0),
+        isSubmitting: false,
       });
       if (!result.correct && result.hearts_remaining <= 0) {
         set({ isOutOfHearts: true });
       }
     } catch {
       // network hiccup — leave feedback at "idle" so the Check button is still usable
+      set({ isSubmitting: false });
     }
   },
 
@@ -102,16 +112,18 @@ export const useLessonStore = create<LessonState>((set, get) => ({
   },
 
   advance: () => {
-    const { currentIndex, exercises, lessonId, correctCount, hearts, practice } = get();
+    const { currentIndex, exercises, lessonId, correctCount, hearts, practice, feedback, isAdvancing } = get();
+    if (feedback === "idle" || isAdvancing) return;
     const nextIndex = currentIndex + 1;
     if (nextIndex >= exercises.length) {
       // lesson finished — fire completion request
+      set({ isAdvancing: true });
       api.completeLesson(lessonId!, correctCount, exercises.length, hearts, practice)
-        .then((result) => set({ isLessonComplete: true, result }))
-        .catch(() => set({ loadError: true }));
+        .then((result) => set({ isAdvancing: false, isLessonComplete: true, result }))
+        .catch(() => set({ isAdvancing: false, loadError: true }));
       return;
     }
-    set({ currentIndex: nextIndex, feedback: "idle", lastCorrectAnswer: null });
+    set({ currentIndex: nextIndex, feedback: "idle", lastCorrectAnswer: null, isAdvancing: false });
   },
 
   reset: () => set({ ...initialState }),

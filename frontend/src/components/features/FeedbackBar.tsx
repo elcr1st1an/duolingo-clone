@@ -7,17 +7,19 @@ interface Props {
   feedback: "idle" | "correct" | "incorrect";
   correctAnswer: string | null;
   canCheck: boolean;
+  isSubmitting: boolean;
+  isAdvancing: boolean;
   onCheck: () => void;
   onContinue: () => void;
 }
 
-export function FeedbackBar({ feedback, correctAnswer, canCheck, onCheck, onContinue }: Props) {
+export function FeedbackBar({ feedback, correctAnswer, canCheck, isSubmitting, isAdvancing, onCheck, onContinue }: Props) {
   if (feedback === "idle") {
     return (
       <div className="fixed bottom-0 left-0 right-0 border-t-2 border-duo-swan bg-duo-bg">
         <div className="max-w-2xl mx-auto px-4 py-4 flex justify-end">
-          <button onClick={onCheck} disabled={!canCheck} className="btn-duo-green w-full sm:w-auto">
-            Comprobar
+          <button onClick={onCheck} disabled={!canCheck || isSubmitting} aria-busy={isSubmitting} className="btn-duo-green w-full sm:w-auto active:scale-[0.98] disabled:opacity-60">
+            {isSubmitting ? "Comprobando…" : "Comprobar"}
           </button>
         </div>
       </div>
@@ -46,8 +48,8 @@ export function FeedbackBar({ feedback, correctAnswer, canCheck, onCheck, onCont
             {!correct && <p className="text-duo-eel font-bold text-sm">{correctAnswer}</p>}
           </div>
         </div>
-        <button onClick={onContinue} className={correct ? "btn-duo-green" : "btn-duo-red"}>
-          Continuar
+        <button onClick={onContinue} disabled={isAdvancing} aria-busy={isAdvancing} className={clsx(correct ? "btn-duo-green" : "btn-duo-red", "active:scale-[0.98] disabled:opacity-60")}>
+          {isAdvancing ? "Guardando…" : "Continuar"}
         </button>
       </div>
     </div>

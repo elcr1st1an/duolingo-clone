@@ -11,6 +11,10 @@ const json = (data: unknown, status = 200) => NextResponse.json(data, { status }
 const error = (status: number, detail: unknown) => json({ detail }, status);
 const todayIso = () => new Date().toISOString().slice(0, 10);
 const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
+async function databaseToday(): Promise<string> {
+  const row = await one("SELECT DATE_FORMAT(CURDATE(), '%Y-%m-%d') AS today");
+  return String(row?.today || todayIso()).slice(0, 10);
+}
 
 function parsePayload(value: unknown): Record<string, unknown> {
   if (typeof value === "string") {
@@ -22,10 +26,25 @@ function parsePayload(value: unknown): Record<string, unknown> {
 async function getUser(userId: number, lock = false): Promise<DbRow | null> {
   const user = await one(`SELECT * FROM users WHERE id = ?${lock ? " FOR UPDATE" : ""}`, [userId]);
   if (!user) return null;
-  const today = todayIso();
-  if (user.last_active_date && daysBetween(String(user.last_active_date).slice(0, 10), today) > 1 && Number(user.streak) !== 0) {
+  const today = await databaseToday();
+  const lastActive = user.last_active_date ? String(user.last_active_date).slice(0, 10) : null;
+  if (lastActive && daysBetween(lastActive, today) > 1 && Number(user.streak) !== 0) {
     await execute("UPDATE users SET streak = 0 WHERE id = ?", [userId]);
     user.streak = 0;
+  } else if (lastActive === today) {
+    // Repair streaks inflated by the old UTC-vs-MySQL date comparison.
+    const activityDays = await rows("SELECT DATE_FORMAT(activity_date, '%Y-%m-%d') AS activity_date FROM daily_activity WHERE user_id=? AND activity_date<=CURDATE() ORDER BY activity_date DESC LIMIT 366", [userId]);
+    let correctStreak = 0;
+    const expected = new Date(`${today}T00:00:00Z`);
+    for (const activity of activityDays) {
+      if (String(activity.activity_date).slice(0, 10) !== expected.toISOString().slice(0, 10)) break;
+      correctStreak += 1;
+      expected.setUTCDate(expected.getUTCDate() - 1);
+    }
+    if (Number(user.streak) !== correctStreak) {
+      await execute("UPDATE users SET streak=? WHERE id=?", [correctStreak, userId]);
+      user.streak = correctStreak;
+    }
   }
   if (Number(user.hearts) < Number(user.max_hearts) && user.last_heart_lost_at) {
     const lostAt = new Date(String(user.last_heart_lost_at).replace(" ", "T") + "Z");
@@ -321,7 +340,7 @@ async function handle(request: NextRequest): Promise<NextResponse> {
     if (!user) return error(404, "User not found");
     const activeRows = await rows("SELECT activity_date FROM daily_activity WHERE user_id = ? AND activity_date >= DATE_SUB(CURDATE(), INTERVAL (DAYOFWEEK(CURDATE()) - 1) DAY)", [userId]);
     const active = new Set(activeRows.map((row) => String(row.activity_date).slice(0, 10)));
-    const today = new Date();
+    const today = new Date(`${await databaseToday()}T00:00:00Z`);
     const sunday = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - today.getUTCDay()));
     const labels = ["D", "L", "M", "X", "J", "V", "S"];
     return json(labels.map((day_label, i) => {
@@ -447,12 +466,14 @@ async function handle(request: NextRequest): Promise<NextResponse> {
       const [lockedUsers] = await connection.query<any[]>("SELECT * FROM users WHERE id=? FOR UPDATE", [userId]);
       currentUser = lockedUsers[0] ?? null;
       if (!currentUser) { await connection.rollback(); return error(404, "User not found"); }
+      const [todayRows] = await connection.query<any[]>("SELECT DATE_FORMAT(CURDATE(), '%Y-%m-%d') AS today");
+      const dbToday = String(todayRows[0]?.today || todayIso()).slice(0, 10);
       await connection.execute("INSERT INTO user_lesson_completions (user_id, lesson_id, xp_earned, accuracy) VALUES (?, ?, ?, ?)", [userId, lesson.id, xpEarned, accuracy]);
       const lastActive = currentUser.last_active_date ? String(currentUser.last_active_date).slice(0, 10) : null;
       let streak = Number(currentUser.streak);
       let longest = Number(currentUser.longest_streak);
-      if (lastActive !== todayIso()) {
-        streak = lastActive && daysBetween(lastActive, todayIso()) === 1 ? streak + 1 : 1;
+      if (lastActive !== dbToday) {
+        streak = lastActive && daysBetween(lastActive, dbToday) === 1 ? streak + 1 : 1;
         longest = Math.max(longest, streak);
       }
       await connection.execute("UPDATE users SET total_xp=total_xp+?, hearts=?, streak=?, longest_streak=?, last_active_date=CURDATE() WHERE id=?", [xpEarned, Math.max(0, Number(body.hearts_remaining ?? currentUser.hearts)), streak, longest, userId]);

@@ -15,7 +15,7 @@ import { FillBlank } from "./exercises/FillBlank";
 import { TypeAnswer } from "./exercises/TypeAnswer";
 import { OutOfHeartsModal } from "./modals/OutOfHeartsModal";
 import { LessonCompleteModal } from "./modals/LessonCompleteModal";
-import { playLessonSound } from "@/lib/sounds";
+import { preloadLessonSounds } from "@/lib/sounds";
 
 const EXERCISE_COMPONENTS: Record<string, any> = {
   MULTIPLE_CHOICE: MultipleChoice,
@@ -33,16 +33,12 @@ export function LessonPlayer({ skillId }: { skillId: number }) {
   const user = useUserStore((s) => s.user);
   const fetchUser = useUserStore((s) => s.fetchUser);
   const {
-    exercises, currentIndex, hearts, feedback, lastCorrectAnswer,
+    exercises, currentIndex, hearts, feedback, lastCorrectAnswer, isSubmitting, isAdvancing,
     isOutOfHearts, isLessonComplete, result, loading, loadError,
     loadLesson, submitAnswer, loseHeartForMismatch, advance, reset,
   } = useLessonStore();
 
-  useEffect(() => {
-    if (feedback === "correct" || feedback === "incorrect") {
-      playLessonSound(feedback);
-    }
-  }, [feedback]);
+  useEffect(() => { preloadLessonSounds(); }, []);
 
   const [pendingAnswer, setPendingAnswer] = useState<string>("");
 
@@ -149,6 +145,8 @@ export function LessonPlayer({ skillId }: { skillId: number }) {
         feedback={feedback}
         correctAnswer={lastCorrectAnswer}
         canCheck={!!pendingAnswer}
+        isSubmitting={isSubmitting}
+        isAdvancing={isAdvancing}
         onCheck={handleCheck}
         onContinue={handleContinue}
       />
