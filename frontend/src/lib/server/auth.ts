@@ -55,8 +55,31 @@ export function adminEmailAllowed(email: string): boolean {
 
 export function adminSetupTokenMatches(candidate: string): boolean {
   const expected = process.env.LINGO_ADMIN_SETUP_TOKEN || "";
-  if (expected.length < 24 || candidate.length !== expected.length) return false;
+  if (expected.length < 12 || candidate.length !== expected.length) return false;
   return timingSafeEqual(Buffer.from(candidate), Buffer.from(expected));
+}
+
+function loginAttemptKey(email: string): string {
+  return createHash("sha256").update(email.trim().toLowerCase()).digest("hex");
+}
+
+export async function loginIsLocked(email: string): Promise<boolean> {
+  const row = await one("SELECT locked_until FROM auth_login_attempts WHERE attempt_key=? LIMIT 1", [loginAttemptKey(email)]);
+  return Boolean(row?.locked_until && new Date(String(row.locked_until).replace(" ", "T") + "Z").getTime() > Date.now());
+}
+
+export async function recordFailedLogin(email: string): Promise<void> {
+  const key = loginAttemptKey(email);
+  await execute(`INSERT INTO auth_login_attempts (attempt_key,failed_attempts,window_started_at,locked_until)
+    VALUES (?,1,NOW(),NULL)
+    ON DUPLICATE KEY UPDATE
+      locked_until=IF(window_started_at < NOW()-INTERVAL 15 MINUTE, NULL, IF(failed_attempts >= 7, DATE_ADD(NOW(),INTERVAL 15 MINUTE), locked_until)),
+      failed_attempts=IF(window_started_at < NOW()-INTERVAL 15 MINUTE, 1, LEAST(failed_attempts+1,8)),
+      window_started_at=IF(window_started_at < NOW()-INTERVAL 15 MINUTE, NOW(), window_started_at)`, [key]);
+}
+
+export async function clearFailedLogins(email: string): Promise<void> {
+  await execute("DELETE FROM auth_login_attempts WHERE attempt_key=?", [loginAttemptKey(email)]);
 }
 
 export function safeUser(user: DbRow) {

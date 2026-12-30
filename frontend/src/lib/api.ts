@@ -124,8 +124,9 @@ export interface AdminOverview {
 // ---- API surface ----
 
 export const api = {
-  register: (input: { email: string; password: string; first_name: string; last_name: string; student_number?: string; class_group_id?: number | null; admin_setup_token?: string }) => request<{ user: User; role: string }>("/api/auth/register", { method: "POST", body: JSON.stringify(input) }),
+  register: (input: { email: string; password: string; first_name: string; last_name: string; student_number?: string; class_group_id?: number | null }) => request<{ user: User; role: string }>("/api/auth/register", { method: "POST", body: JSON.stringify(input) }),
   login: (email: string, password: string) => request<{ user: User }>("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
+  activateTeacher: (setupToken: string) => request<{ role: "admin" }>("/api/auth/activate-teacher", { method: "POST", body: JSON.stringify({ admin_setup_token: setupToken }) }),
   logout: () => request<{ ok: boolean }>("/api/auth/logout", { method: "POST" }),
   getClasses: () => request<ClassGroup[]>("/api/auth/classes"),
   getUser: () => request<User>("/api/user/me"),

@@ -123,6 +123,11 @@ async function initialize(): Promise<void> {
       id TINYINT NOT NULL PRIMARY KEY, used BOOLEAN NOT NULL DEFAULT FALSE,
       used_at DATETIME NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    `CREATE TABLE IF NOT EXISTS auth_login_attempts (
+      attempt_key CHAR(64) NOT NULL PRIMARY KEY, failed_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+      window_started_at DATETIME NOT NULL, locked_until DATETIME NULL,
+      KEY ix_login_attempt_window (window_started_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   ];
   for (const statement of ddl) await pool.query(statement);
   await execute("INSERT IGNORE INTO admin_bootstrap (id,used) VALUES (1,FALSE)");

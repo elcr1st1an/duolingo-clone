@@ -33,6 +33,7 @@ export default function LoginPage() {
         <button disabled={busy} className="btn-duo-green w-full">{busy ? "Entrando…" : "Iniciar sesión"}</button>
       </form>
       <p className="mt-5 text-center text-sm text-duo-wolf">¿Primera vez? <Link className="font-extrabold text-duo-blue" href="/registro">Crear cuenta</Link></p>
+      <p className="mt-2 text-center text-sm text-duo-wolf"><Link className="font-extrabold text-duo-blue" href="/activar-docente">Activar acceso docente</Link></p>
     </section>
   </main>;
 }

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { execute, ensureDatabase, one, pool, rows } from "@/lib/server/db";
 import type { DbRow } from "@/lib/server/db";
-import { adminEmailAllowed, adminSetupTokenMatches, createSession, currentSessionUser, hashPassword, revokeSession, safeUser, sessionCookie, verifyPassword } from "@/lib/server/auth";
+import { adminEmailAllowed, adminSetupTokenMatches, clearFailedLogins, createSession, currentSessionUser, hashPassword, loginIsLocked, recordFailedLogin, revokeSession, safeUser, sessionCookie, verifyPassword } from "@/lib/server/auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -103,12 +103,9 @@ async function handle(request: NextRequest): Promise<NextResponse> {
     const password = String(body.password || "");
     const studentNumber = String(body.student_number || "").trim();
     const classGroupId = body.class_group_id ? Number(body.class_group_id) : null;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !firstName || !lastName || password.length < 10) return error(400, "Completa nombre, apellido y correo; la contraseña debe tener al menos 10 caracteres.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !firstName || !lastName || password.length < 8) return error(400, "Completa nombre, apellido y correo; la contraseña debe tener al menos 8 caracteres.");
     const usernameBase = email.split("@")[0].toLowerCase().replace(/[^a-z0-9_.-]/g, "").slice(0, 60) || "estudiante";
     const username = `${usernameBase}-${Date.now().toString(36).slice(-5)}`;
-    const isAdminEmail = adminEmailAllowed(email);
-    const setupToken = String(body.admin_setup_token || "");
-    let role = "student";
     const connection = await pool.getConnection();
     let createdId = 0;
     try {
@@ -119,16 +116,8 @@ async function handle(request: NextRequest): Promise<NextResponse> {
         const [classRows] = await connection.query<any[]>("SELECT id FROM class_groups WHERE id=?", [classGroupId]);
         if (!classRows[0]) { await connection.rollback(); return error(400, "El curso seleccionado ya no está disponible."); }
       }
-      if (isAdminEmail) {
-        if (!adminSetupTokenMatches(setupToken)) { await connection.rollback(); return error(403, "Este correo necesita el código docente de un solo uso."); }
-        const [bootstrapRows] = await connection.query<any[]>("SELECT used FROM admin_bootstrap WHERE id=1 FOR UPDATE");
-        const [admins] = await connection.query<any[]>("SELECT id FROM users WHERE role='admin' LIMIT 1 FOR UPDATE");
-        if (!bootstrapRows[0] || Boolean(bootstrapRows[0].used) || admins[0]) { await connection.rollback(); return error(403, "El primer acceso docente ya fue utilizado."); }
-        role = "admin";
-      }
-      const [created] = await connection.execute<any>("INSERT INTO users (username, display_name, first_name, last_name, email, password_hash, student_number, class_group_id, role, is_demo, avatar_emoji) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, FALSE, '🦉')", [username, `${firstName} ${lastName}`, firstName, lastName, email, await hashPassword(password), studentNumber || null, classGroupId, role]);
+      const [created] = await connection.execute<any>("INSERT INTO users (username, display_name, first_name, last_name, email, password_hash, student_number, class_group_id, role, is_demo, avatar_emoji) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'student', FALSE, '🦉')", [username, `${firstName} ${lastName}`, firstName, lastName, email, await hashPassword(password), studentNumber || null, classGroupId]);
       createdId = Number(created.insertId);
-      if (role === "admin") await connection.execute("UPDATE admin_bootstrap SET used=TRUE,used_at=NOW() WHERE id=1 AND used=FALSE");
       await connection.commit();
     } catch (cause) {
       await connection.rollback();
@@ -136,7 +125,7 @@ async function handle(request: NextRequest): Promise<NextResponse> {
     } finally { connection.release(); }
     const newUser = await one("SELECT * FROM users WHERE id=?", [createdId]);
     const token = await createSession(createdId);
-    const response = json({ user: safeUser(newUser!), role });
+    const response = json({ user: safeUser(newUser!), role: "student" });
     response.headers.set("Set-Cookie", sessionCookie(token));
     return response;
   }
@@ -144,8 +133,13 @@ async function handle(request: NextRequest): Promise<NextResponse> {
     const body = await request.json();
     const email = String(body.email || "").trim().toLowerCase();
     const password = String(body.password || "");
+    if (await loginIsLocked(email)) return error(429, "Demasiados intentos. Espera 15 minutos y vuelve a probar.");
     const candidate = await one("SELECT * FROM users WHERE email=? AND is_demo=FALSE LIMIT 1", [email]);
-    if (!candidate?.password_hash || !await verifyPassword(password, String(candidate.password_hash))) return error(401, "Correo o contraseña incorrectos.");
+    if (!candidate?.password_hash || !await verifyPassword(password, String(candidate.password_hash))) {
+      await recordFailedLogin(email);
+      return error(401, "Correo o contraseña incorrectos.");
+    }
+    await clearFailedLogins(email);
     const token = await createSession(Number(candidate.id));
     const response = json({ user: safeUser(candidate) });
     response.headers.set("Set-Cookie", sessionCookie(token));
@@ -161,6 +155,30 @@ async function handle(request: NextRequest): Promise<NextResponse> {
   if (!signedIn && process.env.NODE_ENV === "production") return error(401, "Inicia sesión para continuar");
   const userId = signedIn ? Number(signedIn.id) : Math.max(1, Number(request.headers.get("x-user-id") || 1));
   let user: DbRow | null;
+
+  if (route === "auth/activate-teacher" && method === "POST") {
+    if (!signedIn) return error(401, "Inicia sesión para continuar.");
+    if (signedIn.role === "admin") return json({ role: "admin" });
+    const email = String(signedIn.email || "").trim().toLowerCase();
+    if (!adminEmailAllowed(email)) return error(403, "Este correo no está autorizado para activar la cuenta docente.");
+    const body = await request.json();
+    const setupToken = String(body.admin_setup_token || "");
+    if (!adminSetupTokenMatches(setupToken)) return error(403, "El código docente no es válido.");
+    const connection = await pool.getConnection();
+    try {
+      await connection.beginTransaction();
+      const [bootstrapRows] = await connection.query<any[]>("SELECT used FROM admin_bootstrap WHERE id=1 FOR UPDATE");
+      const [admins] = await connection.query<any[]>("SELECT id FROM users WHERE role='admin' LIMIT 1 FOR UPDATE");
+      if (!bootstrapRows[0] || Boolean(bootstrapRows[0].used) || admins[0]) { await connection.rollback(); return error(403, "La activación docente inicial ya fue utilizada."); }
+      await connection.execute("UPDATE users SET role='admin' WHERE id=? AND email=?", [userId, email]);
+      await connection.execute("UPDATE admin_bootstrap SET used=TRUE,used_at=NOW() WHERE id=1 AND used=FALSE");
+      await connection.commit();
+      return json({ role: "admin" });
+    } catch (cause) {
+      await connection.rollback();
+      throw cause;
+    } finally { connection.release(); }
+  }
 
   if (route.startsWith("admin/") && signedIn?.role !== "admin") return error(403, "Acceso reservado a docentes.");
   if (process.env.NODE_ENV === "production" && ["user/simulate-day", "hearts/dev-fill"].includes(route)) return error(404, "Not found");
