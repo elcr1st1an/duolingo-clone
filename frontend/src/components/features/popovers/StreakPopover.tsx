@@ -9,6 +9,7 @@ import { FlameIcon } from "../art/icons";
 
 export function StreakPopover({ streak, loading = false }: { streak: number; loading?: boolean }) {
   const [days, setDays] = useState<DayActivity[] | null>(null);
+  const practicedToday = days?.some((day) => day.is_today && day.active) ?? false;
 
   useEffect(() => {
     api.getWeeklyActivity().then(setDays).catch(() => {});
@@ -27,7 +28,13 @@ export function StreakPopover({ streak, loading = false }: { streak: number; loa
         <div className={clsx("rounded-2xl p-4 -m-1 mb-4", streak > 0 ? "bg-duo-fox/10" : "bg-duo-snow")}>
           <p className="font-extrabold text-lg text-duo-eel">{loading ? "Actualizando la racha…" : `Racha de ${streak} ${streak === 1 ? "día" : "días"}`}</p>
           <p className="text-sm text-duo-wolf mt-1">
-            {loading ? "" : streak > 0 ? "¡Sigue así! Haz una lección hoy para mantener tu racha." : "Haz una lección hoy para iniciar una racha."}
+            {loading
+              ? ""
+              : practicedToday
+                ? "¡Ya practicaste hoy! Vuelve mañana para continuar tu racha."
+                : streak > 0
+                  ? "¡Sigue así! Haz una lección hoy para mantener tu racha."
+                  : "Haz una lección hoy para iniciar una racha."}
           </p>
 
           <div className="flex justify-between mt-4">
