@@ -16,6 +16,14 @@ async function databaseToday(): Promise<string> {
   return String(row?.today || todayIso()).slice(0, 10);
 }
 
+async function heartElapsedSeconds(userId: number): Promise<number> {
+  const row = await one(
+    "SELECT GREATEST(0, TIMESTAMPDIFF(SECOND, last_heart_lost_at, NOW())) AS elapsed_seconds FROM users WHERE id=?",
+    [userId],
+  );
+  return Number(row?.elapsed_seconds ?? 0);
+}
+
 function parsePayload(value: unknown): Record<string, unknown> {
   if (typeof value === "string") {
     try { return JSON.parse(value) as Record<string, unknown>; } catch { return {}; }
@@ -51,14 +59,18 @@ async function getUser(userId: number, lock = false): Promise<DbRow | null> {
     }
   }
   if (Number(user.hearts) < Number(user.max_hearts) && user.last_heart_lost_at) {
-    const lostAt = new Date(String(user.last_heart_lost_at).replace(" ", "T") + "Z");
-    const elapsed = Math.max(0, Math.floor((Date.now() - lostAt.getTime()) / 1000));
+    // DATETIME values returned by MySQL have no timezone. Compare them with
+    // MySQL NOW() so cPanel's database timezone cannot refill hearts early.
+    const elapsed = await heartElapsedSeconds(userId);
     const gained = Math.floor(elapsed / REGEN_SECONDS);
     if (gained > 0) {
       const hearts = Math.min(Number(user.max_hearts), Number(user.hearts) + gained);
-      await execute("UPDATE users SET hearts = ?, last_heart_lost_at = ? WHERE id = ?", [hearts, hearts < Number(user.max_hearts) ? new Date().toISOString().slice(0, 19).replace("T", " ") : null, userId]);
+      await execute(
+        "UPDATE users SET hearts=?, last_heart_lost_at=IF(? < max_hearts, TIMESTAMPADD(SECOND, ?, last_heart_lost_at), NULL) WHERE id=?",
+        [hearts, hearts, gained * REGEN_SECONDS, userId],
+      );
       user.hearts = hearts;
-      user.last_heart_lost_at = hearts < Number(user.max_hearts) ? new Date().toISOString().slice(0, 19).replace("T", " ") : null;
+      if (hearts >= Number(user.max_hearts)) user.last_heart_lost_at = null;
     }
   }
   return user;
@@ -443,8 +455,8 @@ async function handle(request: NextRequest): Promise<NextResponse> {
     const exercise = await one("SELECT correct_answer FROM exercises WHERE id=?", [Number(body.exercise_id)]);
     if (!exercise) return error(404, "Exercise not found");
     const correct = normalizedAnswer(body.answer) === normalizedAnswer(exercise.correct_answer);
-    if (!correct && Number(user.hearts) > 0) {
-      await execute("UPDATE users SET hearts=hearts-1, last_heart_lost_at=COALESCE(last_heart_lost_at, NOW()) WHERE id=?", [userId]);
+    if (!correct) {
+      await execute("UPDATE users SET hearts=GREATEST(hearts-1,0), last_heart_lost_at=COALESCE(last_heart_lost_at, NOW()) WHERE id=? AND hearts>0", [userId]);
       user = await getUser(userId);
     }
     if (!user) return error(404, "User not found");
@@ -540,7 +552,7 @@ async function handle(request: NextRequest): Promise<NextResponse> {
     if (!user) return error(404, "User not found");
     let next = null;
     if (Number(user.hearts) < Number(user.max_hearts) && user.last_heart_lost_at) {
-      const elapsed = Math.max(0, Math.floor((Date.now() - new Date(String(user.last_heart_lost_at).replace(" ", "T") + "Z").getTime()) / 1000));
+      const elapsed = await heartElapsedSeconds(userId);
       next = REGEN_SECONDS - (elapsed % REGEN_SECONDS);
     }
     return json({ hearts: Number(user.hearts), max_hearts: Number(user.max_hearts), gems: Number(user.gems), next_heart_in_seconds: next });
