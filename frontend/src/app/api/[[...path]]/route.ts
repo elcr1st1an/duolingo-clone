@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { execute, ensureDatabase, one, pool, rows } from "@/lib/server/db";
 import type { DbRow } from "@/lib/server/db";
+import { adminEmailAllowed, createSession, currentSessionUser, hashPassword, revokeSession, safeUser, sessionCookie, verifyPassword } from "@/lib/server/auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -44,6 +45,9 @@ async function userOut(user: DbRow) {
   const activity = await one("SELECT xp_earned FROM daily_activity WHERE user_id = ? AND activity_date = CURDATE()", [user.id]);
   return {
     id: Number(user.id), username: user.username, display_name: user.display_name, avatar_emoji: user.avatar_emoji,
+    email: user.email || null, role: user.role || "student", first_name: user.first_name || "", last_name: user.last_name || "",
+    student_number: user.student_number || "", class_group_id: user.class_group_id ? Number(user.class_group_id) : null,
+    is_demo: Boolean(user.is_demo),
     streak: Number(user.streak), longest_streak: Number(user.longest_streak), total_xp: Number(user.total_xp),
     hearts: Number(user.hearts), max_hearts: Number(user.max_hearts), gems: Number(user.gems),
     daily_xp_goal: Number(user.daily_xp_goal), xp_today: Number(activity?.xp_earned ?? 0),
@@ -84,8 +88,169 @@ async function handle(request: NextRequest): Promise<NextResponse> {
   const url = new URL(request.url);
   const route = url.pathname.replace(/^\/api\/?/, "").replace(/\/$/, "");
   const method = request.method.toUpperCase();
-  const userId = Math.max(1, Number(request.headers.get("x-user-id") || 1));
+  if (route === "auth/classes" && method === "GET") {
+    return json(await rows("SELECT id, course_name, section_name FROM class_groups ORDER BY course_name, section_name"));
+  }
+  if (route === "auth/me" && method === "GET") {
+    const signedIn = await currentSessionUser(request);
+    return signedIn ? json({ user: safeUser(signedIn) }) : error(401, "Inicia sesión para continuar");
+  }
+  if (route === "auth/register" && method === "POST") {
+    const body = await request.json();
+    const email = String(body.email || "").trim().toLowerCase();
+    const firstName = String(body.first_name || "").trim();
+    const lastName = String(body.last_name || "").trim();
+    const password = String(body.password || "");
+    const studentNumber = String(body.student_number || "").trim();
+    const classGroupId = body.class_group_id ? Number(body.class_group_id) : null;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !firstName || !lastName || password.length < 10) return error(400, "Completa nombre, apellido y correo; la contraseña debe tener al menos 10 caracteres.");
+    if (await one("SELECT id FROM users WHERE email=? LIMIT 1", [email])) return error(409, "Ese correo ya tiene una cuenta.");
+    if (classGroupId && !await one("SELECT id FROM class_groups WHERE id=?", [classGroupId])) return error(400, "El curso seleccionado ya no está disponible.");
+    const usernameBase = email.split("@")[0].toLowerCase().replace(/[^a-z0-9_.-]/g, "").slice(0, 60) || "estudiante";
+    const username = `${usernameBase}-${Date.now().toString(36).slice(-5)}`;
+    const role = adminEmailAllowed(email) ? "admin" : "student";
+    const [created] = await pool.execute<any>("INSERT INTO users (username, display_name, first_name, last_name, email, password_hash, student_number, class_group_id, role, is_demo, avatar_emoji) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, FALSE, '🦉')", [username, `${firstName} ${lastName}`, firstName, lastName, email, await hashPassword(password), studentNumber || null, classGroupId, role]);
+    const newUser = await one("SELECT * FROM users WHERE id=?", [Number(created.insertId)]);
+    const token = await createSession(Number(created.insertId));
+    const response = json({ user: safeUser(newUser!), role });
+    response.headers.set("Set-Cookie", sessionCookie(token));
+    return response;
+  }
+  if (route === "auth/login" && method === "POST") {
+    const body = await request.json();
+    const email = String(body.email || "").trim().toLowerCase();
+    const password = String(body.password || "");
+    const candidate = await one("SELECT * FROM users WHERE email=? AND is_demo=FALSE LIMIT 1", [email]);
+    if (!candidate?.password_hash || !await verifyPassword(password, String(candidate.password_hash))) return error(401, "Correo o contraseña incorrectos.");
+    const token = await createSession(Number(candidate.id));
+    const response = json({ user: safeUser(candidate) });
+    response.headers.set("Set-Cookie", sessionCookie(token));
+    return response;
+  }
+  if (route === "auth/logout" && method === "POST") {
+    await revokeSession(request);
+    const response = json({ ok: true });
+    response.headers.set("Set-Cookie", sessionCookie("", 0));
+    return response;
+  }
+  const signedIn = await currentSessionUser(request);
+  if (!signedIn && process.env.NODE_ENV === "production") return error(401, "Inicia sesión para continuar");
+  const userId = signedIn ? Number(signedIn.id) : Math.max(1, Number(request.headers.get("x-user-id") || 1));
   let user: DbRow | null;
+
+  if (route.startsWith("admin/") && signedIn?.role !== "admin") return error(403, "Acceso reservado a docentes.");
+  if (process.env.NODE_ENV === "production" && ["user/simulate-day", "hearts/dev-fill"].includes(route)) return error(404, "Not found");
+
+  if (route === "admin/overview" && method === "GET") {
+    const [students, classes, unitRows] = await Promise.all([
+      rows("SELECT u.id,u.username,u.display_name,u.email,u.first_name,u.last_name,u.student_number,u.role,u.is_demo,u.streak,u.longest_streak,u.total_xp,u.hearts,u.max_hearts,u.gems,u.daily_xp_goal,u.last_active_date,u.class_group_id,c.course_name,c.section_name FROM users u LEFT JOIN class_groups c ON c.id=u.class_group_id WHERE u.role='student' AND u.is_demo=FALSE ORDER BY u.last_name,u.first_name"),
+      rows("SELECT id,course_name,section_name FROM class_groups ORDER BY course_name,section_name"),
+      rows("SELECT u.id,u.title,u.order_index,(SELECT COUNT(*) FROM skills s WHERE s.unit_id=u.id) AS skills_count FROM units u ORDER BY u.order_index"),
+    ]);
+    const units = [];
+    for (const unit of unitRows) {
+      const skills = await rows("SELECT id,title,icon_name,order_index,description FROM skills WHERE unit_id=? ORDER BY order_index", [unit.id]);
+      const shapedSkills = [];
+      for (const skill of skills) {
+        const lessons = await rows("SELECT id,title,order_index,xp_reward,(SELECT COUNT(*) FROM exercises e WHERE e.lesson_id=l.id) AS exercises_count FROM lessons l WHERE skill_id=? ORDER BY order_index", [skill.id]);
+        shapedSkills.push({ ...skill, lessons });
+      }
+      units.push({ ...unit, skills: shapedSkills });
+    }
+    const lessonCount = await one("SELECT COUNT(*) AS n FROM lessons");
+    const adminStudents = await Promise.all(students.map(async (student) => ({ ...await userOut(student), email: student.email, first_name: student.first_name || "", last_name: student.last_name || "", student_number: student.student_number || "", class_group_id: student.class_group_id ? Number(student.class_group_id) : null, course_name: student.course_name, section_name: student.section_name, role: "student", is_demo: false })));
+    return json({ students: adminStudents, classes, units, totals: { students: students.length, classes: classes.length, units: unitRows.length, lessons: Number(lessonCount?.n || 0) } });
+  }
+
+  if (route === "admin/classes" && method === "POST") {
+    const body = await request.json();
+    const courseName = String(body.course_name || "").trim();
+    const sectionName = String(body.section_name || "").trim();
+    if (!courseName || !sectionName) return error(400, "Indica el curso y la sección.");
+    if (await one("SELECT id FROM class_groups WHERE course_name=? AND section_name=?", [courseName, sectionName])) return error(409, "Ese curso y sección ya existen.");
+    const [created] = await pool.execute<any>("INSERT INTO class_groups (course_name,section_name) VALUES (?,?)", [courseName, sectionName]);
+    return json({ id: Number(created.insertId), course_name: courseName, section_name: sectionName }, 201);
+  }
+
+  if (route === "admin/students" && method === "GET") {
+    return json(await rows("SELECT u.id,u.display_name,u.email,u.student_number,u.class_group_id,c.course_name,c.section_name FROM users u LEFT JOIN class_groups c ON c.id=u.class_group_id WHERE u.role='student' AND u.is_demo=FALSE ORDER BY u.last_name,u.first_name"));
+  }
+  const studentMatch = route.match(/^admin\/students\/(\d+)$/);
+  if (studentMatch && method === "PATCH") {
+    const body = await request.json();
+    const classId = body.class_group_id ? Number(body.class_group_id) : null;
+    if (classId && !await one("SELECT id FROM class_groups WHERE id=?", [classId])) return error(400, "La sección seleccionada no existe.");
+    const studentId = Number(studentMatch[1]);
+    await execute("UPDATE users SET class_group_id=?,student_number=? WHERE id=? AND role='student' AND is_demo=FALSE", [classId, String(body.student_number || "").trim() || null, studentId]);
+    return json({ ok: true });
+  }
+
+  if (route === "admin/units" && method === "POST") {
+    const body = await request.json();
+    const title = String(body.title || "").trim();
+    if (!title) return error(400, "Escribe el nombre de la unidad.");
+    const order = await one("SELECT COALESCE(MAX(order_index),-1)+1 AS n FROM units");
+    const [created] = await pool.execute<any>("INSERT INTO units (title,description,order_index,color_theme) VALUES (?,?,?,?)", [title, String(body.description || ""), Number(order?.n || 0), String(body.color_theme || "green")]);
+    return json({ id: Number(created.insertId) }, 201);
+  }
+  if (route === "admin/skills" && method === "POST") {
+    const body = await request.json();
+    const unitId = Number(body.unit_id);
+    const title = String(body.title || "").trim();
+    if (!unitId || !title || !await one("SELECT id FROM units WHERE id=?", [unitId])) return error(400, "Selecciona una unidad y escribe el nombre de la habilidad.");
+    const order = await one("SELECT COALESCE(MAX(order_index),-1)+1 AS n FROM skills WHERE unit_id=?", [unitId]);
+    const [created] = await pool.execute<any>("INSERT INTO skills (unit_id,title,icon_name,order_index,description) VALUES (?,?,?,?,?)", [unitId, title, String(body.icon_name || "book"), Number(order?.n || 0), String(body.description || "")]);
+    return json({ id: Number(created.insertId) }, 201);
+  }
+  if (route === "admin/lessons" && method === "POST") {
+    const body = await request.json();
+    const skillId = Number(body.skill_id);
+    const title = String(body.title || "").trim();
+    if (!skillId || !title || !await one("SELECT id FROM skills WHERE id=?", [skillId])) return error(400, "Selecciona una habilidad y escribe el título de la lección.");
+    const order = await one("SELECT COALESCE(MAX(order_index),-1)+1 AS n FROM lessons WHERE skill_id=?", [skillId]);
+    const [created] = await pool.execute<any>("INSERT INTO lessons (skill_id,title,order_index,xp_reward) VALUES (?,?,?,?)", [skillId, title, Number(order?.n || 0), Math.max(1, Math.min(500, Number(body.xp_reward || 10)))]);
+    return json({ id: Number(created.insertId) }, 201);
+  }
+  if (route === "admin/exercises" && method === "POST") {
+    const body = await request.json();
+    const lessonId = Number(body.lesson_id);
+    const title = String(body.prompt || "").trim();
+    const type = String(body.type || "");
+    const allowedTypes = ["MULTIPLE_CHOICE", "TRANSLATE", "MATCH_PAIRS", "FILL_BLANK", "TYPE_ANSWER"];
+    if (!lessonId || !title || !String(body.correct_answer || "").trim() || !allowedTypes.includes(type) || !await one("SELECT id FROM lessons WHERE id=?", [lessonId])) return error(400, "Completa la pregunta, respuesta y tipo de ejercicio.");
+    const order = await one("SELECT COALESCE(MAX(order_index),-1)+1 AS n FROM exercises WHERE lesson_id=?", [lessonId]);
+    const payload = body.payload && typeof body.payload === "object" ? JSON.stringify(body.payload) : "{}";
+    const [created] = await pool.execute<any>("INSERT INTO exercises (lesson_id,type,prompt,payload,correct_answer,order_index) VALUES (?,?,?,?,?,?)", [lessonId, type, title, payload, String(body.correct_answer).trim(), Number(order?.n || 0)]);
+    return json({ id: Number(created.insertId) }, 201);
+  }
+  const contentMatch = route.match(/^admin\/(units|skills|lessons|exercises)\/(\d+)$/);
+  if (contentMatch && method === "PATCH") {
+    const [, kind, rawId] = contentMatch;
+    const id = Number(rawId);
+    const body = await request.json();
+    const updates: Record<string, unknown> = {};
+    if (kind === "units") {
+      if (typeof body.title === "string") updates.title = body.title.trim();
+      if (typeof body.description === "string") updates.description = body.description.trim();
+    } else if (kind === "skills") {
+      if (typeof body.title === "string") updates.title = body.title.trim();
+      if (typeof body.description === "string") updates.description = body.description.trim();
+      if (typeof body.icon_name === "string") updates.icon_name = body.icon_name.trim();
+    } else if (kind === "lessons") {
+      if (typeof body.title === "string") updates.title = body.title.trim();
+      if (body.xp_reward !== undefined) updates.xp_reward = Math.max(1, Math.min(500, Number(body.xp_reward)));
+    } else {
+      if (typeof body.type === "string" && ["MULTIPLE_CHOICE", "TRANSLATE", "MATCH_PAIRS", "FILL_BLANK", "TYPE_ANSWER"].includes(body.type)) updates.type = body.type;
+      if (typeof body.prompt === "string") updates.prompt = body.prompt.trim();
+      if (typeof body.correct_answer === "string") updates.correct_answer = body.correct_answer.trim();
+      if (body.payload && typeof body.payload === "object") updates.payload = JSON.stringify(body.payload);
+    }
+    const fields = Object.keys(updates);
+    if (!fields.length || fields.some((field) => updates[field] === "")) return error(400, "No hay cambios válidos para guardar.");
+    const table = ({ units: "units", skills: "skills", lessons: "lessons", exercises: "exercises" } as const)[kind as "units" | "skills" | "lessons" | "exercises"];
+    await execute(`UPDATE ${table} SET ${fields.map((field) => `\`${field}\`=?`).join(",")} WHERE id=?`, [...fields.map((field) => updates[field]), id]);
+    return json({ ok: true });
+  }
 
   if (method === "GET" && !route) return json({ status: "ok", service: "duolingo-clone-api" });
 
@@ -317,8 +482,10 @@ async function handle(request: NextRequest): Promise<NextResponse> {
   if (route === "leaderboard" && method === "GET") {
     user = await getUser(userId);
     if (!user) return error(404, "User not found");
-    const leaderboard = await rows("SELECT u.username, u.display_name, u.avatar_emoji, u.id, COALESCE(w.weekly_xp,0) AS weekly_xp FROM users u LEFT JOIN (SELECT user_id, SUM(xp_earned) AS weekly_xp FROM daily_activity WHERE activity_date >= DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY) GROUP BY user_id) w ON w.user_id=u.id ORDER BY weekly_xp DESC LIMIT 20");
-    return json(leaderboard.map((item, index) => ({ rank: index + 1, username: item.username, display_name: item.display_name, avatar_emoji: item.avatar_emoji, weekly_xp: Number(item.weekly_xp), is_current_user: Number(item.id) === userId })));
+    const scope = url.searchParams.get("scope") === "class" ? "class" : "global";
+    const scopeFilter = scope === "class" && user.class_group_id ? " AND u.class_group_id = ? AND u.is_demo=FALSE" : "";
+    const leaderboard = await rows(`SELECT u.username, u.display_name, u.avatar_emoji, u.id, u.is_demo, COALESCE(w.weekly_xp,0) AS weekly_xp FROM users u LEFT JOIN (SELECT user_id, SUM(xp_earned) AS weekly_xp FROM daily_activity WHERE activity_date >= DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY) GROUP BY user_id) w ON w.user_id=u.id WHERE 1=1${scopeFilter} ORDER BY weekly_xp DESC LIMIT 100`, scopeFilter ? [Number(user.class_group_id)] : []);
+    return json(leaderboard.map((item, index) => ({ rank: index + 1, username: item.username, display_name: item.display_name, avatar_emoji: item.avatar_emoji, weekly_xp: Number(item.weekly_xp), is_current_user: Number(item.id) === userId, is_demo: Boolean(item.is_demo) })));
   }
 
   if (route === "profile" && method === "GET") {

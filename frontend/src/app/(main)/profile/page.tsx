@@ -40,6 +40,7 @@ export default function ProfilePage() {
           <div>
             <h1 className="text-2xl font-extrabold text-duo-eel">{user.display_name}</h1>
             <p className="text-duo-wolf text-sm">@{user.username}</p>
+            {user.is_demo && <span className="mt-1 inline-block rounded-md bg-duo-snow px-2 py-0.5 text-[10px] font-extrabold uppercase text-duo-wolf">Perfil de demostración</span>}
           </div>
         </div>
 

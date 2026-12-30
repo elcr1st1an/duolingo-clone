@@ -1,11 +1,10 @@
 /**
- * Thin fetch wrapper. Every call carries X-User-Id so the backend can
- * resolve "the current learner" without real auth (see backend/app/routes.py).
+ * Same-origin API wrapper. Production identity comes from the HttpOnly
+ * session cookie; the legacy user header remains only as a local demo aid.
  */
 // In production the API is served by Next.js on the same origin. Set
 // NEXT_PUBLIC_API_URL only for an intentional local or external override.
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "";
-const CURRENT_USER_ID = 1;
 
 /**
  * Thrown for any non-2xx response. Carries the HTTP status and, where the
@@ -32,9 +31,10 @@ export class ApiError extends Error {
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const res = await fetch(`${API_URL}${path}`, {
     ...options,
+    credentials: "same-origin",
     headers: {
       "Content-Type": "application/json",
-      "X-User-Id": String(CURRENT_USER_ID),
+      ...(process.env.NODE_ENV !== "production" ? { "X-User-Id": "1" } : {}),
       ...options.headers,
     },
     cache: "no-store",
@@ -56,6 +56,8 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
 export interface User {
   id: number; username: string; display_name: string; avatar_emoji: string;
+  email?: string | null; role?: "student" | "admin"; first_name?: string; last_name?: string;
+  student_number?: string; class_group_id?: number | null; is_demo?: boolean;
   streak: number; longest_streak: number; total_xp: number;
   hearts: number; max_hearts: number; gems: number; daily_xp_goal: number;
   xp_today: number;
@@ -100,7 +102,7 @@ export interface HeartsResponse { hearts: number; max_hearts: number; gems: numb
 
 export interface LeaderboardEntry {
   rank: number; username: string; display_name: string; avatar_emoji: string;
-  weekly_xp: number; is_current_user: boolean;
+  weekly_xp: number; is_current_user: boolean; is_demo?: boolean;
 }
 
 export interface Achievement {
@@ -111,10 +113,21 @@ export interface Profile { user: User; skills_completed: number; lessons_complet
 
 export interface DayActivity { day_label: string; date: string; active: boolean; is_today: boolean; }
 export interface MonthlyChallenge { active_days: number; goal: number; completed: boolean; }
+export interface ClassGroup { id: number; course_name: string; section_name: string; }
+export interface AdminOverview {
+  students: Array<User & { email: string | null; course_name: string | null; section_name: string | null }>;
+  classes: ClassGroup[];
+  units: Array<{ id: number; title: string; order_index: number; skills_count: number; skills: Array<{ id: number; title: string; lessons: Array<{ id: number; title: string; exercises_count: number }> }> }>;
+  totals: { students: number; classes: number; units: number; lessons: number };
+}
 
 // ---- API surface ----
 
 export const api = {
+  register: (input: { email: string; password: string; first_name: string; last_name: string; student_number?: string; class_group_id?: number | null }) => request<{ user: User; role: string }>("/api/auth/register", { method: "POST", body: JSON.stringify(input) }),
+  login: (email: string, password: string) => request<{ user: User }>("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
+  logout: () => request<{ ok: boolean }>("/api/auth/logout", { method: "POST" }),
+  getClasses: () => request<ClassGroup[]>("/api/auth/classes"),
   getUser: () => request<User>("/api/user/me"),
   simulateDay: () => request<User>("/api/user/simulate-day", { method: "POST" }),
   getWeeklyActivity: () => request<DayActivity[]>("/api/user/weekly-activity"),
@@ -138,6 +151,14 @@ export const api = {
   getHearts: () => request<HeartsResponse>("/api/hearts"),
   refillHearts: () => request<HeartsResponse>("/api/hearts/refill", { method: "POST" }),
   devFillHearts: () => request<HeartsResponse>("/api/hearts/dev-fill", { method: "POST" }),
-  getLeaderboard: () => request<LeaderboardEntry[]>("/api/leaderboard"),
+  getLeaderboard: (scope: "global" | "class" = "global") => request<LeaderboardEntry[]>(`/api/leaderboard?scope=${scope}`),
   getProfile: () => request<Profile>("/api/profile"),
+  getAdminOverview: () => request<AdminOverview>("/api/admin/overview"),
+  createClass: (course_name: string, section_name: string) => request<ClassGroup>("/api/admin/classes", { method: "POST", body: JSON.stringify({ course_name, section_name }) }),
+  updateStudent: (id: number, class_group_id: number | null, student_number: string) => request<{ ok: boolean }>(`/api/admin/students/${id}`, { method: "PATCH", body: JSON.stringify({ class_group_id, student_number }) }),
+  createUnit: (input: { title: string; description: string; color_theme: string }) => request<{ id: number }>("/api/admin/units", { method: "POST", body: JSON.stringify(input) }),
+  createSkill: (input: { unit_id: number; title: string; icon_name: string; description: string }) => request<{ id: number }>("/api/admin/skills", { method: "POST", body: JSON.stringify(input) }),
+  createLesson: (input: { skill_id: number; title: string; xp_reward: number }) => request<{ id: number }>("/api/admin/lessons", { method: "POST", body: JSON.stringify(input) }),
+  createExercise: (input: { lesson_id: number; type: string; prompt: string; correct_answer: string; payload: Record<string, unknown> }) => request<{ id: number }>("/api/admin/exercises", { method: "POST", body: JSON.stringify(input) }),
+  renameContent: (kind: "units" | "skills" | "lessons", id: number, title: string) => request<{ ok: boolean }>(`/api/admin/${kind}/${id}`, { method: "PATCH", body: JSON.stringify({ title }) }),
 };

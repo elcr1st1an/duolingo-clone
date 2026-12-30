@@ -155,6 +155,26 @@ first API request, the app creates its tables and inserts the demo course if
 the database has no users. The frontend uses `NEXT_PUBLIC_API_URL` only for a
 deliberate external API origin; leave it blank for cPanel.
 
+## Real accounts and teacher panel
+
+- Student registration: `/registro`; sign in: `/login`.
+- The API uses an HTTP-only, same-site session cookie and scrypt password
+  hashes. New accounts are real (`is_demo=FALSE`); seeded demo accounts
+  remain marked and cannot be used to sign in.
+- Set `LINGO_ADMIN_EMAILS` in cPanel's Node.js environment to the teacher
+  email(s). A matching registration receives the admin role. Do not add this
+  setting to the repository or GitHub Actions.
+- Teacher panel: `/admin`. It lists real students, assigns them to groups,
+  creates course sections, units, skills, lessons and exercises, and can
+  rename curriculum items. Existing course content is retained during the
+  idempotent MySQL schema upgrade.
+- The leaderboard has a global view and a class view for students assigned
+  to a group. Seeded demonstration entries remain marked “Demo” in the
+  global view.
+- Password recovery by email still requires an outbound mail service to be
+  configured. Until then, students should retain their password; do not
+  promise email recovery on the registration screen.
+
 ## Architecture overview
 
 **Auth is intentionally mocked**, per the assignment spec ("assume a default

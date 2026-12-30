@@ -15,6 +15,7 @@ import { FillBlank } from "./exercises/FillBlank";
 import { TypeAnswer } from "./exercises/TypeAnswer";
 import { OutOfHeartsModal } from "./modals/OutOfHeartsModal";
 import { LessonCompleteModal } from "./modals/LessonCompleteModal";
+import { playLessonSound } from "@/lib/sounds";
 
 const EXERCISE_COMPONENTS: Record<string, any> = {
   MULTIPLE_CHOICE: MultipleChoice,
@@ -36,6 +37,12 @@ export function LessonPlayer({ skillId }: { skillId: number }) {
     isOutOfHearts, isLessonComplete, result, loading, loadError,
     loadLesson, submitAnswer, loseHeartForMismatch, advance, reset,
   } = useLessonStore();
+
+  useEffect(() => {
+    if (feedback === "correct" || feedback === "incorrect") {
+      playLessonSound(feedback);
+    }
+  }, [feedback]);
 
   const [pendingAnswer, setPendingAnswer] = useState<string>("");
 

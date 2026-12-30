@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import { NAV_ACTIVE, NAV_ITEMS } from "./Sidebar";
+import { useUserStore } from "@/store/useUserStore";
+import { GraduationCap } from "lucide-react";
 
 // Mirrors real Duolingo's mobile bottom tab bar — shown only below `md`,
 // where Sidebar.tsx (`hidden md:flex`) disappears entirely. Reuses the same
@@ -11,6 +13,7 @@ import { NAV_ACTIVE, NAV_ITEMS } from "./Sidebar";
 // widths, just icon-only instead of icon+label.
 export function MobileNav() {
   const pathname = usePathname();
+  const isAdmin = useUserStore((state) => state.user?.role === "admin");
 
   return (
     <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 flex items-stretch bg-duo-bg border-t-2 border-duo-swan h-16 pb-[env(safe-area-inset-bottom)]">
@@ -29,6 +32,7 @@ export function MobileNav() {
           </Link>
         );
       })}
+      {isAdmin && <Link href="/admin" aria-label="Administración" className="flex-1 flex flex-col items-center justify-center gap-0.5"><span className={clsx("rounded-xl p-1.5 border-2 border-transparent transition-colors", pathname.startsWith("/admin") && NAV_ACTIVE)}><GraduationCap size={22} /></span></Link>}
     </nav>
   );
 }

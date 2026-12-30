@@ -37,13 +37,13 @@ export function LessonCompleteModal({ result }: { result: LessonCompleteResult }
       {size.width > 0 && <Confetti width={size.width} height={size.height} numberOfPieces={220} recycle={false} />}
 
       <div className="text-center flex flex-col items-center gap-2 animate-pop-in max-w-sm w-full">
-        <DuoOwl size={128} className="mb-1" />
-        <h2 className="text-2xl font-extrabold text-duo-yellow-dark">¡Lección completada!</h2>
+        <DuoOwl size={128} className="mb-1 animate-celebrate" />
+        <h2 className="text-2xl font-extrabold text-duo-yellow-dark animate-rise-in">¡Lección completada!</h2>
         {result.next_skill_unlocked && (
           <p className="text-duo-green font-bold text-sm">¡Se desbloqueó «{courseLabel(result.next_skill_unlocked)}»!</p>
         )}
 
-        <div className="grid grid-cols-2 gap-3 w-full my-6">
+        <div className="grid grid-cols-2 gap-3 w-full my-6 animate-rise-in">
           <StatChip icon={XpIcon} color="yellow" label="XP total" value={`+${result.xp_earned}`} />
           <StatChip icon={FlameIcon} color="fox" label="Racha diaria" value={result.streak} />
           <StatChip icon={CrownIcon} color="purple" label="Coronas" value={result.crowns} />

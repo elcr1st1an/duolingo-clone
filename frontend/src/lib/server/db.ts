@@ -44,6 +44,9 @@ async function initialize(): Promise<void> {
     `CREATE TABLE IF NOT EXISTS users (
       id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, username VARCHAR(80) NOT NULL UNIQUE,
       display_name VARCHAR(120) NOT NULL, avatar_emoji VARCHAR(16) NOT NULL DEFAULT '🦉',
+      email VARCHAR(190) NULL, password_hash VARCHAR(255) NULL, role VARCHAR(16) NOT NULL DEFAULT 'student',
+      first_name VARCHAR(100) NULL, last_name VARCHAR(100) NULL, student_number VARCHAR(64) NULL,
+      class_group_id INT NULL, is_demo BOOLEAN NOT NULL DEFAULT TRUE,
       streak INT NOT NULL DEFAULT 0, longest_streak INT NOT NULL DEFAULT 0, total_xp INT NOT NULL DEFAULT 0,
       hearts INT NOT NULL DEFAULT 5, max_hearts INT NOT NULL DEFAULT 5, gems INT NOT NULL DEFAULT 500,
       daily_xp_goal INT NOT NULL DEFAULT 50, last_active_date DATE NULL, last_heart_lost_at DATETIME NULL,
@@ -104,8 +107,39 @@ async function initialize(): Promise<void> {
       PRIMARY KEY (user_id, achievement_id), CONSTRAINT fk_user_achievement_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
       CONSTRAINT fk_user_achievement_achievement FOREIGN KEY (achievement_id) REFERENCES achievements(id) ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    `CREATE TABLE IF NOT EXISTS class_groups (
+      id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, course_name VARCHAR(120) NOT NULL,
+      section_name VARCHAR(80) NOT NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      UNIQUE KEY uq_class_group (course_name, section_name)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    `CREATE TABLE IF NOT EXISTS auth_sessions (
+      id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL,
+      token_hash CHAR(64) NOT NULL UNIQUE, expires_at DATETIME NOT NULL,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      CONSTRAINT fk_session_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+      KEY ix_session_expiry (expires_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   ];
   for (const statement of ddl) await pool.query(statement);
+  // Idempotent upgrades for the existing cPanel database. Existing demo rows
+  // stay marked as demo; new registrations set is_demo=FALSE.
+  const userColumns = await rows("SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='users'");
+  const existingColumns = new Set(userColumns.map((row) => String(row.COLUMN_NAME)));
+  const migrations: Array<[string, string]> = [
+    ["email", "ALTER TABLE users ADD COLUMN email VARCHAR(190) NULL"],
+    ["password_hash", "ALTER TABLE users ADD COLUMN password_hash VARCHAR(255) NULL"],
+    ["role", "ALTER TABLE users ADD COLUMN role VARCHAR(16) NOT NULL DEFAULT 'student'"],
+    ["first_name", "ALTER TABLE users ADD COLUMN first_name VARCHAR(100) NULL"],
+    ["last_name", "ALTER TABLE users ADD COLUMN last_name VARCHAR(100) NULL"],
+    ["student_number", "ALTER TABLE users ADD COLUMN student_number VARCHAR(64) NULL"],
+    ["class_group_id", "ALTER TABLE users ADD COLUMN class_group_id INT NULL"],
+    ["is_demo", "ALTER TABLE users ADD COLUMN is_demo BOOLEAN NOT NULL DEFAULT TRUE"],
+  ];
+  for (const [column, statement] of migrations) if (!existingColumns.has(column)) await pool.query(statement);
+  const emailIndex = await rows("SELECT INDEX_NAME FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='users' AND COLUMN_NAME='email'");
+  if (!emailIndex.length) await pool.query("ALTER TABLE users ADD UNIQUE KEY uq_users_email (email)");
+  const classFk = await rows("SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='users' AND COLUMN_NAME='class_group_id' AND REFERENCED_TABLE_NAME='class_groups'");
+  if (!classFk.length) await pool.query("ALTER TABLE users ADD CONSTRAINT fk_user_class_group FOREIGN KEY (class_group_id) REFERENCES class_groups(id) ON DELETE SET NULL");
   const existing = await one("SELECT id FROM users LIMIT 1");
   if (existing) return;
 

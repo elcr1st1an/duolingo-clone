@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { GraduationCap, School, HelpCircle, LogOut, MoreHorizontal } from "lucide-react";
 import clsx from "clsx";
 import { Logo } from "./art/Logo";
@@ -12,6 +12,8 @@ import {
   BirdhouseIcon, CogIcon, DumbbellIcon, ProfileRingIcon, QuestChestIcon,
   ShieldIcon, StorefrontIcon,
 } from "./art/navIcons";
+import { api } from "@/lib/api";
+import { useUserStore } from "@/store/useUserStore";
 
 // Note: "Lingo" is this clone's own wordmark (see art/Logo.tsx), styled in
 // the same bold-rounded-green treatment as the original — the UX patterns
@@ -43,7 +45,9 @@ export const NAV_ACTIVE = "bg-duo-blue/10 border-duo-blue/40 text-duo-blue";
 const SIDEBAR_ITEMS = NAV_ITEMS.filter((item) => item.href !== "/settings");
 
 export function Sidebar() {
+  const router = useRouter();
   const pathname = usePathname();
+  const user = useUserStore((state) => state.user);
   const [moreOpen, setMoreOpen] = useState(false);
   const moreActive = pathname === "/settings";
 
@@ -85,7 +89,7 @@ export function Sidebar() {
             Más
           </button>
 
-          {moreOpen && <MoreMenu pathname={pathname} />}
+          {moreOpen && <MoreMenu pathname={pathname} isAdmin={user?.role === "admin"} onLogout={async () => { await api.logout().catch(() => undefined); useUserStore.setState({ user: null, error: true }); router.replace("/login"); }} />}
         </div>
       </nav>
 
@@ -94,16 +98,17 @@ export function Sidebar() {
   );
 }
 
-function MoreMenu({ pathname }: { pathname: string }) {
+function MoreMenu({ pathname, isAdmin, onLogout }: { pathname: string; isAdmin: boolean; onLogout: () => void }) {
   return (
     <div className="absolute left-full ml-2 bottom-0 w-60 bg-duo-card border border-duo-swan rounded-2xl shadow-xl py-2 z-30 animate-pop-in">
       <MoreLink href="#" icon={GraduationCap} label="Prueba de inglés de Lingo" />
       <MoreLink href="#" icon={School} label="Escuelas" />
+      {isAdmin && <MoreLink href="/admin" icon={GraduationCap} label="Administración" active={pathname.startsWith("/admin")} />}
       <div className="my-1 border-t border-duo-swan" />
       <ThemeToggle />
       <MoreLink href="/settings" icon={CogIcon} label="Ajustes" active={pathname === "/settings"} />
       <MoreLink href="#" icon={HelpCircle} label="Ayuda" />
-      <MoreLink href="#" icon={LogOut} label="Cerrar sesión" />
+      <button onMouseDown={(event) => event.preventDefault()} onClick={onLogout} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-bold text-duo-eel hover:bg-duo-snow"><LogOut size={18} className="text-duo-wolf" />Cerrar sesión</button>
     </div>
   );
 }

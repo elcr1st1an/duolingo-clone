@@ -72,12 +72,18 @@ const config: Config = {
         // node that's a one-shot action rather than a lesson, so it gets a
         // motion cue instead of the "Start" bubble the current lesson uses.
         "bob": { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-5px)" } },
+        "celebrate": { "0%,100%": { transform: "translateY(0) rotate(0) scale(1)" }, "18%": { transform: "translateY(-11px) rotate(-6deg) scale(1.05)" }, "38%": { transform: "translateY(0) rotate(5deg) scale(1.02)" }, "58%": { transform: "translateY(-6px) rotate(-3deg) scale(1.04)" }, "78%": { transform: "translateY(0) rotate(2deg) scale(1)" } },
+        "wiggle": { "0%,100%": { transform: "rotate(0)" }, "25%": { transform: "rotate(-5deg)" }, "75%": { transform: "rotate(5deg)" } },
+        "rise-in": { "0%": { opacity: "0", transform: "translateY(14px) scale(.96)" }, "100%": { opacity: "1", transform: "translateY(0) scale(1)" } },
       },
       animation: {
         "pop-in": "pop-in 0.2s ease-out",
         "shake": "shake 0.4s ease-in-out",
         "bounce-in": "bounce-in 0.4s ease-out",
         "bob": "bob 1.8s ease-in-out infinite",
+        "celebrate": "celebrate 1.25s ease-in-out infinite",
+        "wiggle": "wiggle .42s ease-in-out",
+        "rise-in": "rise-in .35s cubic-bezier(.2,.8,.2,1) both",
       },
     },
   },

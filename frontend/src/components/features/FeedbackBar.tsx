@@ -35,9 +35,9 @@ export function FeedbackBar({ feedback, correctAnswer, canCheck, onCheck, onCont
       <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           {correct ? (
-            <CheckCircle2 className="text-duo-green shrink-0" size={32} />
+            <CheckCircle2 className="text-duo-green shrink-0 animate-pop-in" size={32} />
           ) : (
-            <XCircle className="text-duo-red shrink-0" size={32} />
+            <XCircle className="text-duo-red shrink-0 animate-shake" size={32} />
           )}
           <div>
             <p className={clsx("font-extrabold", correct ? "text-duo-green-dark" : "text-duo-red-dark")}>
