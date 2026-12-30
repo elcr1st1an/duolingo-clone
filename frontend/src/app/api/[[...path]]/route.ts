@@ -28,10 +28,7 @@ async function getUser(userId: number, lock = false): Promise<DbRow | null> {
   if (!user) return null;
   const today = await databaseToday();
   const lastActive = user.last_active_date ? String(user.last_active_date).slice(0, 10) : null;
-  if (lastActive && daysBetween(lastActive, today) > 1 && Number(user.streak) !== 0) {
-    await execute("UPDATE users SET streak = 0 WHERE id = ?", [userId]);
-    user.streak = 0;
-  } else if (lastActive === today) {
+  if (lastActive || Number(user.streak) || Number(user.longest_streak)) {
     // Repair streaks inflated by the old UTC-vs-MySQL date comparison using
     // the actual distinct activity dates, including the user's best run.
     const activityDays = await rows("SELECT DATE_FORMAT(activity_date, '%Y-%m-%d') AS activity_date FROM daily_activity WHERE user_id=? AND activity_date<=CURDATE() ORDER BY activity_date DESC", [userId]);
@@ -43,7 +40,7 @@ async function getUser(userId: number, lock = false): Promise<DbRow | null> {
       const date = String(activity.activity_date).slice(0, 10);
       run = previousDate && daysBetween(date, previousDate) === 1 ? run + 1 : 1;
       longestStreak = Math.max(longestStreak, run);
-      if (date === today && correctStreak === 0) correctStreak = run;
+      if (previousDate === null && daysBetween(date, today) <= 1) correctStreak = run;
       previousDate = date;
     }
     if (Number(user.streak) !== correctStreak || Number(user.longest_streak) !== longestStreak) {
