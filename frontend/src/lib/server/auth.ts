@@ -64,8 +64,8 @@ function loginAttemptKey(email: string): string {
 }
 
 export async function loginIsLocked(email: string): Promise<boolean> {
-  const row = await one("SELECT locked_until FROM auth_login_attempts WHERE attempt_key=? LIMIT 1", [loginAttemptKey(email)]);
-  return Boolean(row?.locked_until && new Date(String(row.locked_until).replace(" ", "T") + "Z").getTime() > Date.now());
+  const row = await one("SELECT IF(locked_until > NOW(),1,0) AS locked FROM auth_login_attempts WHERE attempt_key=? LIMIT 1", [loginAttemptKey(email)]);
+  return Number(row?.locked || 0) === 1;
 }
 
 export async function recordFailedLogin(email: string): Promise<void> {
