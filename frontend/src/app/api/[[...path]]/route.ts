@@ -44,11 +44,18 @@ async function getUser(userId: number, lock = false): Promise<DbRow | null> {
     let longestStreak = 0;
     let run = 0;
     let previousDate: string | null = null;
+    let currentRunClosed = false;
     for (const activity of activityDays) {
       const date = String(activity.activity_date).slice(0, 10);
-      run = previousDate && daysBetween(date, previousDate) === 1 ? run + 1 : 1;
+      const consecutive = previousDate !== null && daysBetween(date, previousDate) === 1;
+      run = consecutive ? run + 1 : 1;
       longestStreak = Math.max(longestStreak, run);
-      if (previousDate === null && daysBetween(date, today) <= 1) correctStreak = run;
+      if (previousDate === null) {
+        correctStreak = daysBetween(date, today) <= 1 ? 1 : 0;
+      } else if (correctStreak > 0 && !currentRunClosed) {
+        if (consecutive) correctStreak = run;
+        else currentRunClosed = true;
+      }
       previousDate = date;
     }
     if (Number(user.streak) !== correctStreak || Number(user.longest_streak) !== longestStreak) {
