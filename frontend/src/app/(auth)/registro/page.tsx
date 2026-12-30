@@ -9,7 +9,7 @@ import { api, ClassGroup } from "@/lib/api";
 export default function RegisterPage() {
   const router = useRouter();
   const [classes, setClasses] = useState<ClassGroup[]>([]);
-  const [form, setForm] = useState({ first_name: "", last_name: "", email: "", student_number: "", class_group_id: "", password: "" });
+  const [form, setForm] = useState({ first_name: "", last_name: "", email: "", student_number: "", class_group_id: "", password: "", admin_setup_token: "" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => { api.getClasses().then(setClasses).catch(() => setClasses([])); }, []);
@@ -35,6 +35,7 @@ export default function RegisterPage() {
         <label className="grid gap-1 text-sm font-extrabold text-duo-eel">Número de lista <span className="font-medium text-duo-wolf">(opcional)</span><input maxLength={64} value={form.student_number} onChange={(e) => set("student_number", e.target.value)} className="rounded-xl border-2 border-duo-swan bg-duo-bg px-3 py-3" /></label>
         <label className="grid gap-1 text-sm font-extrabold text-duo-eel">Curso y sección<select value={form.class_group_id} onChange={(e) => set("class_group_id", e.target.value)} className="rounded-xl border-2 border-duo-swan bg-duo-bg px-3 py-3"><option value="">Seleccionar luego</option>{classes.map((item) => <option key={item.id} value={item.id}>{item.course_name} · {item.section_name}</option>)}</select></label>
         <label className="grid gap-1 text-sm font-extrabold text-duo-eel sm:col-span-2">Contraseña <span className="font-medium text-duo-wolf">(10 caracteres o más)</span><input required minLength={10} type="password" autoComplete="new-password" value={form.password} onChange={(e) => set("password", e.target.value)} className="rounded-xl border-2 border-duo-swan bg-duo-bg px-3 py-3" /></label>
+        <label className="grid gap-1 text-sm font-extrabold text-duo-eel sm:col-span-2">Código docente <span className="font-medium text-duo-wolf">(solo para el primer registro de administración)</span><input autoComplete="off" value={form.admin_setup_token} onChange={(e) => set("admin_setup_token", e.target.value)} className="rounded-xl border-2 border-duo-swan bg-duo-bg px-3 py-3" /></label>
         {error && <p role="alert" className="rounded-xl bg-duo-red/10 p-3 text-sm font-bold text-duo-red-dark sm:col-span-2">{error}</p>}
         <button disabled={busy} className="btn-duo-green w-full sm:col-span-2">{busy ? "Creando cuenta…" : "Registrarme"}</button>
       </form>

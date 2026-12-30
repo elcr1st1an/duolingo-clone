@@ -53,6 +53,12 @@ export function adminEmailAllowed(email: string): boolean {
   return allowed.includes(email.toLowerCase());
 }
 
+export function adminSetupTokenMatches(candidate: string): boolean {
+  const expected = process.env.LINGO_ADMIN_SETUP_TOKEN || "";
+  if (expected.length < 24 || candidate.length !== expected.length) return false;
+  return timingSafeEqual(Buffer.from(candidate), Buffer.from(expected));
+}
+
 export function safeUser(user: DbRow) {
   return {
     id: Number(user.id), username: user.username, display_name: user.display_name,

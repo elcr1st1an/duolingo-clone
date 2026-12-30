@@ -119,8 +119,13 @@ async function initialize(): Promise<void> {
       CONSTRAINT fk_session_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
       KEY ix_session_expiry (expires_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    `CREATE TABLE IF NOT EXISTS admin_bootstrap (
+      id TINYINT NOT NULL PRIMARY KEY, used BOOLEAN NOT NULL DEFAULT FALSE,
+      used_at DATETIME NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   ];
   for (const statement of ddl) await pool.query(statement);
+  await execute("INSERT IGNORE INTO admin_bootstrap (id,used) VALUES (1,FALSE)");
   // Idempotent upgrades for the existing cPanel database. Existing demo rows
   // stay marked as demo; new registrations set is_demo=FALSE.
   const userColumns = await rows("SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='users'");

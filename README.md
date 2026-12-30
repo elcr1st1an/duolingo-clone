@@ -161,9 +161,10 @@ deliberate external API origin; leave it blank for cPanel.
 - The API uses an HTTP-only, same-site session cookie and scrypt password
   hashes. New accounts are real (`is_demo=FALSE`); seeded demo accounts
   remain marked and cannot be used to sign in.
-- Set `LINGO_ADMIN_EMAILS` in cPanel's Node.js environment to the teacher
-  email(s). A matching registration receives the admin role. Do not add this
-  setting to the repository or GitHub Actions.
+- Set `LINGO_ADMIN_EMAILS` and a private `LINGO_ADMIN_SETUP_TOKEN` in cPanel's
+  Node.js environment. The allowlisted email plus this one-time code grants
+  the first admin account; `admin_bootstrap` records its use. Never add the
+  code to the repository or GitHub Actions.
 - Teacher panel: `/admin`. It lists real students, assigns them to groups,
   creates course sections, units, skills, lessons and exercises, and can
   rename curriculum items. Existing course content is retained during the
