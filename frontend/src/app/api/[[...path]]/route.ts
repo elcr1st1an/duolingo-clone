@@ -118,6 +118,11 @@ async function handle(request: NextRequest): Promise<NextResponse> {
       }
       const [created] = await connection.execute<any>("INSERT INTO users (username, display_name, first_name, last_name, email, password_hash, student_number, class_group_id, role, is_demo, avatar_emoji) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'student', FALSE, '🦉')", [username, `${firstName} ${lastName}`, firstName, lastName, email, await hashPassword(password), studentNumber || null, classGroupId]);
       createdId = Number(created.insertId);
+      // New learners should be able to begin the first skill immediately.
+      const [firstSkills] = await connection.query<any[]>("SELECT s.id FROM skills s JOIN units u ON u.id=s.unit_id ORDER BY u.order_index, s.order_index, s.id LIMIT 1");
+      if (firstSkills[0]) {
+        await connection.execute("INSERT INTO user_skill_progress (user_id, skill_id, status) VALUES (?, ?, 'available')", [createdId, Number(firstSkills[0].id)]);
+      }
       await connection.commit();
     } catch (cause) {
       await connection.rollback();
@@ -338,6 +343,14 @@ async function handle(request: NextRequest): Promise<NextResponse> {
   if (route === "path" && method === "GET") {
     user = await getUser(userId);
     if (!user) return error(404, "User not found");
+    // Repair accounts created before initial skill progress was added. This is
+    // deliberately limited to users with no progress, so existing progress is
+    // never reset or unlocked unexpectedly.
+    const progressCount = await one("SELECT COUNT(*) AS n FROM user_skill_progress WHERE user_id=?", [userId]);
+    if (Number(progressCount?.n ?? 0) === 0) {
+      const firstSkill = await one("SELECT s.id FROM skills s JOIN units u ON u.id=s.unit_id ORDER BY u.order_index, s.order_index, s.id LIMIT 1");
+      if (firstSkill) await execute("INSERT IGNORE INTO user_skill_progress (user_id, skill_id, status) VALUES (?, ?, 'available')", [userId, Number(firstSkill.id)]);
+    }
     const units = await rows("SELECT * FROM units ORDER BY order_index");
     const out = [];
     for (const unit of units) {
