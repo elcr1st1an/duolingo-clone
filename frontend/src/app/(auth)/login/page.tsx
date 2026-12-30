@@ -17,7 +17,8 @@ export default function LoginPage() {
     event.preventDefault(); setBusy(true); setError("");
     try {
       const result = await api.login(email, password);
-      router.push(result.user.role === "admin" ? "/admin" : "/");
+      const next = new URLSearchParams(window.location.search).get("next");
+      router.push(result.user.role === "admin" ? "/admin" : next === "/activar-docente" ? next : "/");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message.replace(/^API \d+: /, "") : "No se pudo iniciar sesión.");
     } finally { setBusy(false); }
