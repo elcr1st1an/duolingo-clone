@@ -55,3 +55,7 @@ Las pruebas unitarias se ejecutan con Node 24 (soporta TypeScript sin paso adici
 ![Propuesta de recorrido, explicación y ejercicio de ciclos](propuesta-ciclos.webp)
 
 Boceto conceptual compartido con Cristian. No representa una pantalla ya implementada.
+
+## Cronograma y entregables del MVP
+
+Consultar [cronograma de ejecución, criterios de aceptación y control por entregable](cronograma-mvp.md). Este archivo es la fuente de seguimiento del trabajo; actualizar cada hito con evidencia y fecha real.
