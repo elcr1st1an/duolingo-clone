@@ -23,10 +23,12 @@ La unidad piloto será estructuras repetitivas: comparaciones y condiciones, int
 - Cronograma inicial registrado en `5f0fe290a1185cd9f9cbccb4441bb12de3149b1e`: 4 sprints, 10 entregables E00–E09, 1/10 técnicamente aceptado. El 15/01 es la meta de primera unidad funcional sin IA y el 29/01 la meta de decisión de piloto/lanzamiento.
 - No se modificó `main`, no se desplegó la rama, no se realizaron migraciones ni se modificaron las cuentas o datos del servidor.
 - La arquitectura montada es Next.js/Node.js + MySQL en cPanel. El backend Python sigue en GitHub como legado; aún se debe verificar si hay servicios activos que puedan desactivarse. No se agrega ni se retira infraestructura sin verificar.
+- E01 en curso: el remoto se actualizó por `fetch` y fast-forward preservando los cambios locales. Añadida una protección que detiene el DDL en desarrollo si el destino de pruebas no está declarado y no coincide con los identificadores explícitos; 11/11 pruebas y build aprobados tras recuperar y reforzar los cambios de Codex en la nube. Se verificó el rechazo HTTP 500 frente a un destino de prueba sintético incorrecto en el build optimizado.
+- Aún no existe evidencia de base MySQL de pruebas, permisos restringidos, sesión autenticada de cPanel ni persistencia/recuperación. No se instaló motor en la Mac. MariaDB 11.8.9 fue inicializado en un datadir temporal de nube, pero no pudo arrancar por restricción del socket Unix. Se preparó el smoke test de integración; falta ejecutarlo con una base independiente, y verificar respaldo y recuperación en hosting. Nunca se conectó a producción.
 
-## Próxima sesión: E01 — entorno seguro de pruebas
+## Próximo paso: completar E01 — entorno seguro de pruebas
 
-Cuando el responsable decida continuar, abrir el cronograma en E01 y realizar en ese orden:
+Continuar E01 desde el [protocolo operativo](E01-entorno-pruebas.md):
 
 1. Comprobar estado actual de la rama, producción y servicios de hosting sin cambiar nada.
 2. Confirmar separación de MySQL de producción y entorno de pruebas; crear estructura aislada y datos sintéticos, sin copiar datos personales innecesarios.
@@ -34,7 +36,7 @@ Cuando el responsable decida continuar, abrir el cronograma en E01 y realizar en
 4. Comprobar inicio/cierre de sesión con docente y estudiantes de dos grupos, persistencia, compilación y ausencia de cambios en producción.
 5. Informar evidencia técnica y mostrar el resultado. Solo entonces comenzar E02.
 
-El 04–05/01 es una estimación, no una restricción; se puede adelantar con autorización y tiempo disponible. No hay trabajo automático iniciado ni fecha de despliegue comprometida. Si falta una sesión autenticada de cPanel, comunicarlo y no intentar cambios con accesos inciertos.
+La estimación 04–05/01 no es una restricción; puede adelantarse con acceso seguro y tiempo disponible. No hay trabajo automático iniciado ni fecha de despliegue comprometida. Mientras falten sesión autenticada de cPanel y una base de pruebas inequívoca, mantener E01 bloqueado y no intentar conexiones ni cambios con accesos inciertos.
 
 ## Reglas de colaboración
 
@@ -45,4 +47,4 @@ El 04–05/01 es una estimación, no una restricción; se puede adelantar con au
 - Mantener las mejoras modulares, sin duplicar plataformas, sin hardcode de materias, sin dependencias innecesarias y sin render pesado en el computador personal. No guardar contraseñas, tokens ni información de estudiantes en el repositorio.
 - En cada nueva conversación de este proyecto, revisar este estado y el cronograma antes de proponer o implementar cambios; preguntar únicamente por decisiones que el estado y el código no resuelven.
 
-**Última decisión de sesión:** dejar el proyecto adelantado hoy, sin iniciar E01. Retomar cuando el responsable indique que desea continuar.
+**Última decisión de sesión:** E01 está en curso. El asistente coordina directamente las verificaciones para no pedir al responsable reenviar respuestas entre chats. Pendiente disponer de cPanel o un MySQL aislado utilizable.

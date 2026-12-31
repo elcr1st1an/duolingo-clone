@@ -1,5 +1,6 @@
 import mysql, { type Pool, type RowDataPacket } from "mysql2/promise";
 import seedData from "@/lib/lingo-seed.json";
+import { assertSafeDatabaseTarget } from "@/lib/server/database-safety";
 
 export type DbRow = RowDataPacket & Record<string, any>;
 
@@ -37,6 +38,16 @@ export async function execute(sql: string, values: unknown[] = []) {
 }
 
 async function initialize(): Promise<void> {
+  assertSafeDatabaseTarget({
+    runtime: process.env.NODE_ENV,
+    mode: process.env.LINGO_DB_MODE,
+    host: process.env.MYSQL_HOST,
+    database: process.env.MYSQL_DATABASE,
+    expectedTestHost: process.env.LINGO_TEST_DB_HOST,
+    expectedTestDatabase: process.env.LINGO_TEST_DB_NAME,
+    productionHost: process.env.LINGO_PRODUCTION_DB_HOST,
+    productionDatabase: process.env.LINGO_PRODUCTION_DB_NAME,
+  });
   const required = ["MYSQL_DATABASE", "MYSQL_USER", "MYSQL_PASSWORD"];
   const missing = required.filter((key) => !process.env[key]);
   if (missing.length) throw new Error(`Missing MySQL configuration: ${missing.join(", ")}`);

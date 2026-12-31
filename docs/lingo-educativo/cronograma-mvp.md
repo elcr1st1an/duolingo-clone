@@ -1,6 +1,6 @@
 # Lingo Educativo — cronograma de implementación del MVP
 
-> **Estado:** planificación propuesta al 31/12/2026. El entregable E00 está verificado; E01–E09 están pendientes. Fechas objetivo, no promesa de entrega. No se publicará en producción sin autorización y verificación.
+> **Estado:** planificación propuesta al 31/12/2026. E00 está verificado; E01 está en curso y E02–E09 están pendientes. Fechas objetivo, no promesa de entrega. No se publicará en producción sin autorización y verificación.
 
 **Objetivo:** que Cristian cree y publique una unidad de refuerzo a partir de sus materiales de clase, y que un grupo pueda estudiar, practicar y recibir repaso, con seguimiento docente.
 
@@ -28,7 +28,7 @@ Inicio objetivo: **lunes 04/01/2027**. Meta de piloto listo: **viernes 29/01/202
 | ID | Entregable | Inicio | Fin objetivo | Depende de | Estado |
 |---|---|---|---|---|---|
 | E00 | Rama y kit visual | 31/12 | 31/12 | — | ✅ Aceptado técnicamente |
-| E01 | Entorno de pruebas seguro | 04/01 | 05/01 | E00 | Pendiente |
+| E01 | Entorno de pruebas seguro | 04/01 | 05/01 | E00 | En curso · bloqueado |
 | E02 | Lingo simplificado y sin penalizaciones | 06/01 | 07/01 | E01 | Pendiente |
 | — | Revisión y margen del sprint 1 | 08/01 | 08/01 | E02 | Pendiente |
 | E03 | Asignaturas, grupos, publicación y accesos | 11/01 | 12/01 | E01–E02 | Pendiente |
@@ -73,6 +73,10 @@ gantt
 - Evidencia: commit `86c752e1a25fef52c9373f6394e8561f8e2975bc`.
 
 ### E01 — Entorno de pruebas seguro (04–05/01)
+
+**Registro de avance — 31/12/2026:** rama `feature/lingo-educativo` sincronizada por fast-forward con el remoto, conservando cambios de documentación; `npm ci` completado, 11/11 pruebas (7 de seguridad de DB y 4 de presentación) aprobadas, `npm run build` y `git diff --check` aprobados. Se añadió protección de DDL contra destinos de prueba no declarados, no coincidentes o iguales a producción. El workflow de publicación automática está limitado a `main`; no se ejecutó `workflow_dispatch` ni se modificó producción. Estas pruebas locales no satisfacen por sí solas la aceptación de E01.
+
+**Bloqueo:** falta identificar y verificar una base MySQL de pruebas distinta de producción y disponer de sesión autenticada de cPanel para revisar servicios, respaldo y recuperación. No hay motor instalado en la Mac. Se inicializó MariaDB en nube pero el arranque fue impedido por la restricción del socket Unix. El build optimizado rechazó una configuración sintética incorrecta, y el smoke test está preparado; todavía no hay conexión SQL verificada. No hay evidencia aún de aislamiento real, persistencia, login de docente/estudiantes de dos grupos ni restauración de respaldo. Mantener E01 en curso hasta obtener esa evidencia.
 
 **Trabajo**
 - [ ] Verificar qué servicios Node y Python están activos; confirmar dependencias antes de desactivar el antiguo backend (no eliminarlo).
@@ -177,7 +181,7 @@ gantt
 | ID | Inicio real | Fin real | Evidencia | Estado |
 |---|---|---|---|---|
 | E00 | 31/12/26 | 31/12/26 | `86c752e`; build y 4 pruebas | Aceptado técnico |
-| E01 | — | — | — | Pendiente |
+| E01 | 31/12/26 | — | guardia de destino DB; 11/11 pruebas, build y diff-check aprobados; integración DB/hosting pendiente | En curso · bloqueado |
 | E02 | — | — | — | Pendiente |
 | E03 | — | — | — | Pendiente |
 | E04 | — | — | — | Pendiente |
