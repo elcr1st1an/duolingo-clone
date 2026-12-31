@@ -59,3 +59,7 @@ Boceto conceptual compartido con Cristian. No representa una pantalla ya impleme
 ## Cronograma y entregables del MVP
 
 Consultar [cronograma de ejecución, criterios de aceptación y control por entregable](cronograma-mvp.md). Este archivo es la fuente de seguimiento del trabajo; actualizar cada hito con evidencia y fecha real.
+
+## Continuidad entre sesiones
+
+Consultar primero [Estado y continuidad](ESTADO.md), que recoge las decisiones vigentes, lo verificado y el próximo entregable. Actualizarlo junto al cronograma al cerrar cada bloque.
