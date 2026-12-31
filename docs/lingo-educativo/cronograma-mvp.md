@@ -29,7 +29,7 @@ Inicio objetivo: **lunes 04/01/2027**. Meta de piloto listo: **viernes 29/01/202
 |---|---|---|---|---|---|
 | E00 | Rama y kit visual | 31/12 | 31/12 | — | ✅ Aceptado técnicamente |
 | E01 | Entorno de pruebas seguro | 04/01 | 05/01 | E00 | ✅ Aceptado técnicamente 31/12 |
-| E02 | Lingo simplificado y sin penalizaciones | 06/01 | 07/01 | E01 | En curso · diseño visual |
+| E02 | Lingo simplificado y sin penalizaciones | 06/01 | 07/01 | E01 | En curso · revisión V8 |
 | — | Revisión y margen del sprint 1 | 08/01 | 08/01 | E02 | Pendiente |
 | E03 | Asignaturas, grupos, publicación y accesos | 11/01 | 12/01 | E01–E02 | Pendiente |
 | E04 | Unidad manual de ciclos y motor de evaluación | 13/01 | 15/01 | E03 | Pendiente |

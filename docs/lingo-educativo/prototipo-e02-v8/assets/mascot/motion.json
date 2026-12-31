@@ -1,0 +1,751 @@
+{
+  "neutral": {
+    "duration": 4200,
+    "tracks": {
+      "head": {
+        "0": "rotate(0deg)",
+        "18": "rotate(-2deg)",
+        "40": "rotate(0deg)",
+        "67": "rotate(2deg)",
+        "100": "rotate(0deg)"
+      },
+      "antenna": {
+        "0": "rotate(0deg)",
+        "25": "rotate(4deg)",
+        "45": "rotate(-2deg)",
+        "75": "rotate(3deg)",
+        "100": "rotate(0deg)"
+      },
+      "arm-left": {
+        "0": "rotate(53deg)",
+        "35": "rotate(56deg)",
+        "72": "rotate(51deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-left": {
+        "0": "rotate(-14deg)",
+        "100": "rotate(-14deg)"
+      },
+      "arm-right": {
+        "0": "rotate(53deg)",
+        "35": "rotate(51deg)",
+        "72": "rotate(56deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-right": {
+        "0": "rotate(-14deg)",
+        "100": "rotate(-14deg)"
+      }
+    },
+    "caption": "Respira visualmente, parpadea y observa a su alrededor; sin flotar."
+  },
+  "welcome": {
+    "duration": 3100,
+    "tracks": {
+      "head": {
+        "0": "rotate(0deg)",
+        "12": "rotate(4deg)",
+        "25": "rotate(-7deg)",
+        "44": "rotate(-4deg)",
+        "61": "rotate(-5deg)",
+        "80": "rotate(2deg)",
+        "100": "rotate(0deg)"
+      },
+      "body": {
+        "0": "none",
+        "12": "rotate(2deg)",
+        "24": "rotate(-3deg) translateY(-1px)",
+        "52": "rotate(-1deg)",
+        "77": "rotate(1deg)",
+        "100": "none"
+      },
+      "antenna": {
+        "0": "rotate(0deg)",
+        "19": "rotate(-9deg)",
+        "35": "rotate(7deg)",
+        "53": "rotate(-5deg)",
+        "79": "rotate(4deg)",
+        "100": "rotate(0deg)"
+      },
+      "arm-left": {
+        "0": "rotate(53deg)",
+        "30": "rotate(57deg)",
+        "70": "rotate(60deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-left": {
+        "0": "rotate(-14deg)",
+        "100": "rotate(-14deg)"
+      },
+      "arm-right": {
+        "0": "rotate(53deg)",
+        "12": "rotate(55deg)",
+        "26": "rotate(-8deg)",
+        "75": "rotate(-4deg)",
+        "88": "rotate(45deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-right": {
+        "0": "rotate(-14deg)",
+        "12": "rotate(-12deg)",
+        "26": "rotate(-67deg)",
+        "36": "rotate(-91deg)",
+        "46": "rotate(-62deg)",
+        "56": "rotate(-91deg)",
+        "66": "rotate(-62deg)",
+        "75": "rotate(-70deg)",
+        "88": "rotate(-50deg)",
+        "100": "rotate(-14deg)"
+      }
+    },
+    "caption": "Anticipa el saludo, levanta la mano, dobla el codo, saluda tres veces y se relaja."
+  },
+  "explain": {
+    "duration": 3400,
+    "tracks": {
+      "head": {
+        "0": "none",
+        "15": "rotate(-4deg)",
+        "31": "rotate(2deg) translateY(2px)",
+        "47": "rotate(-3deg)",
+        "65": "rotate(1deg) translateY(2px)",
+        "84": "rotate(-2deg)",
+        "100": "none"
+      },
+      "mouth": {
+        "0": "scaleY(1)",
+        "11": "scaleY(.65)",
+        "18": "scaleY(1.5)",
+        "24": "scaleY(.7)",
+        "33": "scaleY(1.45)",
+        "42": "scaleY(.8)",
+        "56": "scaleY(1.45)",
+        "66": "scaleY(.65)",
+        "75": "scaleY(1.4)",
+        "88": "scaleY(.9)",
+        "100": "scaleY(1)"
+      },
+      "antenna": {
+        "0": "rotate(0deg)",
+        "21": "rotate(-5deg)",
+        "48": "rotate(4deg)",
+        "69": "rotate(-3deg)",
+        "100": "rotate(0deg)"
+      },
+      "arm-left": {
+        "0": "rotate(53deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-left": {
+        "0": "rotate(-14deg)",
+        "100": "rotate(-14deg)"
+      },
+      "arm-right": {
+        "0": "rotate(53deg)",
+        "18": "rotate(16deg)",
+        "36": "rotate(8deg)",
+        "51": "rotate(18deg)",
+        "65": "rotate(10deg)",
+        "82": "rotate(20deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-right": {
+        "0": "rotate(-14deg)",
+        "18": "rotate(-72deg)",
+        "36": "rotate(-65deg)",
+        "51": "rotate(-74deg)",
+        "65": "rotate(-62deg)",
+        "82": "rotate(-60deg)",
+        "100": "rotate(-14deg)"
+      }
+    },
+    "caption": "Abre la mano hacia el ejemplo de código, acompaña la explicación con la cabeza y regresa al reposo."
+  },
+  "thinking": {
+    "duration": 4600,
+    "tracks": {
+      "head": {
+        "0": "none",
+        "17": "rotate(4deg)",
+        "34": "rotate(9deg) translateY(1px)",
+        "58": "rotate(7deg)",
+        "80": "rotate(-2deg)",
+        "100": "none"
+      },
+      "eyes": {
+        "0": "none",
+        "15": "translateX(1px)",
+        "36": "translate(3px,-2px)",
+        "63": "translate(2px,-1px)",
+        "83": "translateX(-1px)",
+        "100": "none"
+      },
+      "antenna": {
+        "0": "rotate(0deg)",
+        "33": "rotate(-5deg)",
+        "60": "rotate(4deg)",
+        "100": "rotate(0deg)"
+      },
+      "effects": {
+        "0": "translateY(0) scale(.85)",
+        "20": "translateY(-2px) scale(1)",
+        "48": "translateY(-5px) scale(1.04)",
+        "74": "translateY(-2px) scale(1)",
+        "100": "translateY(0) scale(.85)"
+      },
+      "arm-left": {
+        "0": "rotate(53deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-left": {
+        "0": "rotate(-14deg)",
+        "100": "rotate(-14deg)"
+      },
+      "arm-right": {
+        "0": "rotate(53deg)",
+        "18": "rotate(13deg)",
+        "34": "rotate(5deg)",
+        "75": "rotate(8deg)",
+        "91": "rotate(46deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-right": {
+        "0": "rotate(-14deg)",
+        "18": "rotate(-85deg)",
+        "34": "rotate(-139deg)",
+        "60": "rotate(-135deg)",
+        "75": "rotate(-142deg)",
+        "91": "rotate(-53deg)",
+        "100": "rotate(-14deg)"
+      }
+    },
+    "caption": "Acerca la mano al costado inferior del casco y mira arriba; ambos brazos mantienen la misma longitud."
+  },
+  "correct": {
+    "duration": 1800,
+    "tracks": {
+      "body": {
+        "0": "none",
+        "12": "none",
+        "31": "translateY(-14px)",
+        "47": "translateY(-7px) rotate(-2deg)",
+        "60": "translateY(0)",
+        "78": "translateY(-2px)",
+        "100": "none"
+      },
+      "head": {
+        "0": "rotate(0deg)",
+        "15": "rotate(3deg)",
+        "34": "rotate(-4deg)",
+        "57": "rotate(4deg)",
+        "74": "rotate(-1deg)",
+        "100": "rotate(0deg)"
+      },
+      "antenna": {
+        "0": "rotate(0deg)",
+        "20": "rotate(8deg)",
+        "40": "rotate(-9deg)",
+        "59": "rotate(7deg)",
+        "80": "rotate(-3deg)",
+        "100": "rotate(0deg)"
+      },
+      "shadow": {
+        "0": "none",
+        "31": "scale(.72,.85)",
+        "61": "scale(1.08,1)",
+        "100": "none"
+      },
+      "effects": {
+        "0": "scale(.45)",
+        "23": "scale(.8)",
+        "43": "scale(1.12)",
+        "63": "scale(.97)",
+        "100": "scale(1)"
+      },
+      "arm-left": {
+        "0": "rotate(53deg)",
+        "12": "rotate(80deg)",
+        "30": "rotate(-17deg)",
+        "48": "rotate(-2deg)",
+        "66": "rotate(6deg)",
+        "82": "rotate(45deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-left": {
+        "0": "rotate(-14deg)",
+        "12": "rotate(7deg)",
+        "30": "rotate(-58deg)",
+        "48": "rotate(-69deg)",
+        "66": "rotate(-50deg)",
+        "82": "rotate(-20deg)",
+        "100": "rotate(-14deg)"
+      },
+      "arm-right": {
+        "0": "rotate(53deg)",
+        "12": "rotate(80deg)",
+        "30": "rotate(-17deg)",
+        "48": "rotate(-2deg)",
+        "66": "rotate(6deg)",
+        "82": "rotate(45deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-right": {
+        "0": "rotate(-14deg)",
+        "12": "rotate(7deg)",
+        "30": "rotate(-58deg)",
+        "48": "rotate(-69deg)",
+        "66": "rotate(-50deg)",
+        "82": "rotate(-20deg)",
+        "100": "rotate(-14deg)"
+      }
+    },
+    "caption": "Pequeña anticipación, salto de acierto, brazos arriba, aterrizaje suave y comprobación."
+  },
+  "encourage": {
+    "duration": 2500,
+    "tracks": {
+      "head": {
+        "0": "none",
+        "18": "rotate(5deg) translateY(1px)",
+        "37": "rotate(-2deg) translateY(3px)",
+        "54": "rotate(4deg) translateY(1px)",
+        "73": "rotate(0)",
+        "100": "none"
+      },
+      "body": {
+        "0": "none",
+        "28": "rotate(2deg)",
+        "64": "rotate(-1deg)",
+        "100": "none"
+      },
+      "antenna": {
+        "0": "rotate(0deg)",
+        "33": "rotate(5deg)",
+        "61": "rotate(-4deg)",
+        "100": "rotate(0deg)"
+      },
+      "arm-left": {
+        "0": "rotate(53deg)",
+        "15": "rotate(68deg)",
+        "35": "rotate(70deg)",
+        "72": "rotate(70deg)",
+        "86": "rotate(70deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-left": {
+        "0": "rotate(-14deg)",
+        "15": "rotate(24deg)",
+        "35": "rotate(134deg)",
+        "72": "rotate(134deg)",
+        "86": "rotate(45deg)",
+        "100": "rotate(-14deg)"
+      },
+      "arm-right": {
+        "0": "rotate(53deg)",
+        "15": "rotate(68deg)",
+        "35": "rotate(70deg)",
+        "72": "rotate(70deg)",
+        "86": "rotate(70deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-right": {
+        "0": "rotate(-14deg)",
+        "15": "rotate(24deg)",
+        "35": "rotate(134deg)",
+        "72": "rotate(134deg)",
+        "86": "rotate(45deg)",
+        "100": "rotate(-14deg)"
+      }
+    },
+    "caption": "Ofrece un corazón al centro con ambas manos, asiente y baja los brazos sin deformar las articulaciones."
+  },
+  "practice": {
+    "duration": 3100,
+    "tracks": {
+      "head": {
+        "0": "none",
+        "21": "rotate(-5deg)",
+        "40": "rotate(-1deg) translateY(3px)",
+        "57": "rotate(-5deg)",
+        "75": "rotate(0) translateY(1px)",
+        "100": "none"
+      },
+      "eyes": {
+        "0": "none",
+        "22": "translateX(2px)",
+        "65": "translateX(2px)",
+        "100": "none"
+      },
+      "arm-left": {
+        "0": "rotate(53deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-left": {
+        "0": "rotate(-14deg)",
+        "100": "rotate(-14deg)"
+      },
+      "arm-right": {
+        "0": "rotate(53deg)",
+        "20": "rotate(18deg)",
+        "70": "rotate(18deg)",
+        "85": "rotate(35deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-right": {
+        "0": "rotate(-14deg)",
+        "20": "rotate(-68deg)",
+        "70": "rotate(-68deg)",
+        "85": "rotate(-42deg)",
+        "100": "rotate(-14deg)"
+      }
+    },
+    "caption": "Presenta una tarjeta de repaso, asiente y conserva el mismo mecanismo de brazos."
+  },
+  "celebrate": {
+    "duration": 2900,
+    "tracks": {
+      "body": {
+        "0": "none",
+        "9": "none",
+        "24": "translate(-4px,-23px) rotate(-8deg)",
+        "39": "translate(-3px,0) rotate(-3deg)",
+        "48": "none",
+        "65": "translate(4px,-19px) rotate(8deg)",
+        "79": "translate(2px,0) rotate(3deg)",
+        "90": "rotate(-1deg)",
+        "100": "none"
+      },
+      "foot-left": {
+        "0": "none",
+        "24": "translateY(-1px) rotate(-12deg)",
+        "39": "none",
+        "65": "rotate(9deg)",
+        "79": "none",
+        "100": "none"
+      },
+      "foot-right": {
+        "0": "none",
+        "24": "rotate(9deg)",
+        "39": "none",
+        "65": "rotate(12deg) translateY(-1px)",
+        "79": "none",
+        "100": "none"
+      },
+      "head": {
+        "0": "rotate(0deg)",
+        "13": "rotate(4deg)",
+        "27": "rotate(-4deg)",
+        "41": "rotate(3deg)",
+        "66": "rotate(4deg)",
+        "81": "rotate(-3deg)",
+        "100": "rotate(0deg)"
+      },
+      "antenna": {
+        "0": "rotate(0deg)",
+        "24": "rotate(-11deg)",
+        "43": "rotate(10deg)",
+        "65": "rotate(11deg)",
+        "81": "rotate(-10deg)",
+        "92": "rotate(3deg)",
+        "100": "rotate(0deg)"
+      },
+      "shadow": {
+        "0": "none",
+        "24": "scale(.58,.82)",
+        "39": "scale(1.09,1)",
+        "65": "scale(.66,.86)",
+        "79": "scale(1.07,1)",
+        "100": "none"
+      },
+      "effects": {
+        "0": "scale(.4)",
+        "22": "scale(1.08)",
+        "40": "scale(.98)",
+        "64": "scale(1.13)",
+        "80": "scale(1.01)",
+        "100": "scale(1)"
+      },
+      "arm-left": {
+        "0": "rotate(53deg)",
+        "9": "rotate(77deg)",
+        "24": "rotate(-21deg)",
+        "39": "rotate(32deg)",
+        "48": "rotate(70deg)",
+        "65": "rotate(-15deg)",
+        "79": "rotate(33deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-left": {
+        "0": "rotate(-14deg)",
+        "9": "rotate(5deg)",
+        "24": "rotate(-53deg)",
+        "39": "rotate(-42deg)",
+        "48": "rotate(-8deg)",
+        "65": "rotate(-65deg)",
+        "79": "rotate(-44deg)",
+        "100": "rotate(-14deg)"
+      },
+      "arm-right": {
+        "0": "rotate(53deg)",
+        "9": "rotate(77deg)",
+        "24": "rotate(-21deg)",
+        "39": "rotate(32deg)",
+        "48": "rotate(70deg)",
+        "65": "rotate(-15deg)",
+        "79": "rotate(33deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-right": {
+        "0": "rotate(-14deg)",
+        "9": "rotate(5deg)",
+        "24": "rotate(-53deg)",
+        "39": "rotate(-42deg)",
+        "48": "rotate(-8deg)",
+        "65": "rotate(-65deg)",
+        "79": "rotate(-44deg)",
+        "100": "rotate(-14deg)"
+      }
+    },
+    "caption": "Dos saltos alternados con anticipación, giro del cuerpo, pies flexionados, destellos y aterrizaje."
+  },
+  "achievement": {
+    "duration": 2500,
+    "tracks": {
+      "body": {
+        "0": "none",
+        "13": "none",
+        "30": "translateY(-12px) rotate(-5deg)",
+        "46": "translateY(0)",
+        "64": "rotate(3deg)",
+        "82": "rotate(-1deg)",
+        "100": "none"
+      },
+      "head": {
+        "0": "rotate(0deg)",
+        "22": "rotate(-5deg)",
+        "43": "rotate(3deg)",
+        "68": "rotate(-3deg)",
+        "100": "rotate(0deg)"
+      },
+      "antenna": {
+        "0": "rotate(0deg)",
+        "25": "rotate(-8deg)",
+        "51": "rotate(6deg)",
+        "76": "rotate(-3deg)",
+        "100": "rotate(0deg)"
+      },
+      "effects": {
+        "0": "scale(.45)",
+        "25": "scale(.75)",
+        "48": "scale(1.12)",
+        "70": "scale(.95)",
+        "100": "scale(1)"
+      },
+      "shadow": {
+        "0": "none",
+        "30": "scale(.78,.9)",
+        "46": "none",
+        "100": "none"
+      },
+      "arm-left": {
+        "0": "rotate(53deg)",
+        "12": "rotate(80deg)",
+        "30": "rotate(-17deg)",
+        "48": "rotate(-2deg)",
+        "66": "rotate(6deg)",
+        "82": "rotate(45deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-left": {
+        "0": "rotate(-14deg)",
+        "12": "rotate(7deg)",
+        "30": "rotate(-58deg)",
+        "48": "rotate(-69deg)",
+        "66": "rotate(-50deg)",
+        "82": "rotate(-20deg)",
+        "100": "rotate(-14deg)"
+      },
+      "arm-right": {
+        "0": "rotate(53deg)",
+        "12": "rotate(80deg)",
+        "30": "rotate(-17deg)",
+        "48": "rotate(-2deg)",
+        "66": "rotate(6deg)",
+        "82": "rotate(45deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-right": {
+        "0": "rotate(-14deg)",
+        "12": "rotate(7deg)",
+        "30": "rotate(-58deg)",
+        "48": "rotate(-69deg)",
+        "66": "rotate(-50deg)",
+        "82": "rotate(-20deg)",
+        "100": "rotate(-14deg)"
+      }
+    },
+    "caption": "Presenta el logro con un salto pequeño, levanta la mano y deja que la insignia destaque."
+  },
+  "loading": {
+    "duration": 2400,
+    "tracks": {
+      "head": {
+        "0": "rotate(0deg)",
+        "20": "rotate(-3deg)",
+        "50": "rotate(2deg)",
+        "80": "rotate(-1deg)",
+        "100": "rotate(0deg)"
+      },
+      "antenna": {
+        "0": "rotate(0deg)",
+        "20": "rotate(-6deg)",
+        "50": "rotate(6deg)",
+        "80": "rotate(-3deg)",
+        "100": "rotate(0deg)"
+      },
+      "arm-left": {
+        "0": "rotate(53deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-left": {
+        "0": "rotate(-14deg)",
+        "100": "rotate(-14deg)"
+      },
+      "arm-right": {
+        "0": "rotate(53deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-right": {
+        "0": "rotate(-14deg)",
+        "100": "rotate(-14deg)"
+      }
+    },
+    "caption": "La pantalla marca el progreso con tres pulsos alternados y la antena acompaña el ritmo."
+  },
+  "surprise": {
+    "duration": 1900,
+    "tracks": {
+      "body": {
+        "0": "none",
+        "15": "translateY(2px)",
+        "32": "translateY(-16px)",
+        "54": "translateY(0)",
+        "73": "rotate(-2deg)",
+        "100": "none"
+      },
+      "head": {
+        "0": "rotate(0deg)",
+        "14": "rotate(4deg)",
+        "35": "rotate(-6deg)",
+        "64": "rotate(3deg)",
+        "100": "rotate(0deg)"
+      },
+      "eyes": {
+        "0": "scale(1)",
+        "32": "scale(1.12)",
+        "56": "scale(1)",
+        "100": "scale(1)"
+      },
+      "antenna": {
+        "0": "rotate(0deg)",
+        "32": "rotate(-10deg)",
+        "55": "rotate(8deg)",
+        "80": "rotate(-3deg)",
+        "100": "rotate(0deg)"
+      },
+      "effects": {
+        "0": "scale(.35)",
+        "30": "scale(1.13)",
+        "52": "scale(.95)",
+        "100": "scale(1)"
+      },
+      "shadow": {
+        "0": "none",
+        "32": "scale(.74,.85)",
+        "54": "none",
+        "100": "none"
+      },
+      "arm-left": {
+        "0": "rotate(53deg)",
+        "15": "rotate(75deg)",
+        "32": "rotate(-5deg)",
+        "54": "rotate(10deg)",
+        "73": "rotate(25deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-left": {
+        "0": "rotate(-14deg)",
+        "15": "rotate(5deg)",
+        "32": "rotate(-92deg)",
+        "54": "rotate(-80deg)",
+        "73": "rotate(-60deg)",
+        "100": "rotate(-14deg)"
+      },
+      "arm-right": {
+        "0": "rotate(53deg)",
+        "15": "rotate(75deg)",
+        "32": "rotate(-5deg)",
+        "54": "rotate(10deg)",
+        "73": "rotate(25deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-right": {
+        "0": "rotate(-14deg)",
+        "15": "rotate(5deg)",
+        "32": "rotate(-92deg)",
+        "54": "rotate(-80deg)",
+        "73": "rotate(-60deg)",
+        "100": "rotate(-14deg)"
+      }
+    },
+    "caption": "Se sorprende, abre los ojos, da un saltito y levanta las manos frente al descubrimiento."
+  },
+  "rest": {
+    "duration": 3400,
+    "tracks": {
+      "head": {
+        "0": "rotate(0deg)",
+        "18": "rotate(-7deg)",
+        "44": "rotate(-3deg)",
+        "61": "rotate(-5deg)",
+        "82": "rotate(3deg)",
+        "100": "rotate(0deg)"
+      },
+      "antenna": {
+        "0": "rotate(0deg)",
+        "22": "rotate(-8deg)",
+        "47": "rotate(5deg)",
+        "73": "rotate(-4deg)",
+        "100": "rotate(0deg)"
+      },
+      "arm-left": {
+        "0": "rotate(53deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-left": {
+        "0": "rotate(-14deg)",
+        "100": "rotate(-14deg)"
+      },
+      "arm-right": {
+        "0": "rotate(53deg)",
+        "17": "rotate(50deg)",
+        "30": "rotate(-8deg)",
+        "76": "rotate(-3deg)",
+        "88": "rotate(50deg)",
+        "100": "rotate(53deg)"
+      },
+      "fore-right": {
+        "0": "rotate(-14deg)",
+        "17": "rotate(-24deg)",
+        "30": "rotate(-70deg)",
+        "43": "rotate(-90deg)",
+        "55": "rotate(-62deg)",
+        "68": "rotate(-85deg)",
+        "76": "rotate(-70deg)",
+        "88": "rotate(-48deg)",
+        "100": "rotate(-14deg)"
+      }
+    },
+    "caption": "Saluda con un codo articulado, inclina la cabeza y baja la mano de forma natural."
+  }
+}

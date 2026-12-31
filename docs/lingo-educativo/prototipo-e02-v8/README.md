@@ -1,0 +1,2 @@
+# Lingo Educativo · E02 V8
+Maqueta aislada y navegable. Abre index.html en Chrome o Safari; no necesita npm, servidor, cuenta o MySQL. Datos y roles ficticios, no se envían a servicios. El código existente sigue siendo la base de implementación. Conserva identidad aprobada y recursos de V2–V6; V8 reemplaza solamente el rig, gestos y accesorios de V7. Ver [contrato de mascota](LEEME-MASCOTA.md). Revisa [animaciones](movimiento.html) y [control anatómico](control-calidad.html) antes de integrar. No modificar main ni desplegar por la maqueta.

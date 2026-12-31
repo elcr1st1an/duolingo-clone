@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lingo · control anatómico V8</title><link rel="stylesheet" href="css/mascot.css"><style>
+*{box-sizing:border-box}body{font:15px Nunito,Arial,sans-serif;background:#f5f7f6;color:#173e47;margin:0}main{max-width:1100px;margin:auto;padding:24px}h1{margin:0;color:#398900}p{line-height:1.5;color:#516773} .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile{border:2px solid #e3e9e7;background:white;border-radius:16px;text-align:center;overflow:hidden;padding:7px}.tile .mascot{width:100%;height:175px}.tile h3{font-size:14px;margin:3px 0 8px}.controls{display:flex;gap:12px;align-items:center;margin:16px 0}input{accent-color:#58cc02;flex:1}output{font-weight:bold}.measure{background:#58cc02;color:white;font-weight:800;border:0;border-radius:12px;padding:10px 13px;box-shadow:0 3px #58a700;cursor:pointer}.measure:focus-visible{outline:3px solid #1cb0f6} pre{white-space:pre-wrap;background:#e8f6dc;padding:12px;border-radius:10px;color:#244a25} @media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}main{padding:12px}.tile .mascot{height:150px}}
+</style></head><body><main><h1>Control de proporciones · V8</h1><p>La misma estructura mecánica en las doce expresiones. Desliza para ver el mismo porcentaje en todas las animaciones.</p><div class="controls"><label for="pct">Fotograma</label><input id="pct" type="range" min="0" max="100" value="35"><output id="value">35%</output><button class="measure" id="test">Medir los 1,212 fotogramas</button></div><div class="grid" id="grid"></div><pre id="result">Medición de las articulaciones pendiente.</pre></main><script src="js/mascot.js"></script><script src="js/motion-spec.js"></script><script>
+const ids=Object.keys(mascotMoods), grid=document.querySelector('#grid'), slider=document.querySelector('#pct'), output=document.querySelector('#value'), result=document.querySelector('#result');
+grid.innerHTML=ids.map(id=>'<div class="tile" data-state="'+id+'"><span class="mascot mascot--'+id+'">'+mascotArt[id]+'</span><h3>'+mascotMoods[id][0]+'</h3></div>').join('');
+const nodes=[...grid.querySelectorAll('.tile')]; 
+function seek(tile,p){const duration=motionSpec[tile.dataset.state].duration;tile.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=p*duration/100})}
+function frame(p){nodes.forEach(n=>seek(n,p));output.value=p+'%'}
+slider.oninput=()=>frame(+slider.value);
+const point=(n,x=0,y=0)=>new DOMPoint(x,y).matrixTransform(n.getCTM()),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function check(){
+ let count=0,errors=[],max=0, crop=0;
+ for(const tile of nodes){const id=tile.dataset.state,svg=tile.querySelector('svg'); 
+ for(let p=0;p<=100;p++){seek(tile,p);for(const side of ['left','right']){
+ const arm=svg.querySelector('.rig-arm-'+side), fore=svg.querySelector('.rig-fore-'+side), hand=svg.querySelector('.rig-hand-'+side), shoulder=svg.querySelector('.rig-shoulder-'+side), x=side==='left'?45:115;
+ const a=point(arm), e=point(fore), h=point(hand), s=point(shoulder,x,109), factor=Math.hypot(svg.getCTM().a,svg.getCTM().b);
+ const d=[Math.abs(dist(a,e)/factor-21),Math.abs(dist(e,h)/factor-19),dist(a,s)/factor]; max=Math.max(max,...d);if(d.some(x=>x>.08))errors.push(id+' '+p+'% '+side+' '+d.map(x=>x.toFixed(2)));
+ }count++;
+ const bounds=svg.getBoundingClientRect();for(const shape of svg.querySelectorAll('path,rect,circle,ellipse')){const b=shape.getBoundingClientRect();if(b.left<bounds.left-2||b.top<bounds.top-2||b.right>bounds.right+2||b.bottom>bounds.bottom+2)crop++}
+ }}
+ frame(+slider.value);result.textContent='Fotogramas medidos: '+count+' / 1212\nLongitud superior: 21 · antebrazo: 19 · hombro fijo.\nDesviación máxima: '+max.toFixed(4)+' unidades.\nDesajustes de articulación: '+errors.length+' · elementos fuera del encuadre: '+crop+(errors.length?'\n'+errors.slice(0,12).join('\n'):'');
+}
+document.querySelector('#test').onclick=check;
+requestAnimationFrame(()=>frame(+slider.value));
+</script></body></html>
