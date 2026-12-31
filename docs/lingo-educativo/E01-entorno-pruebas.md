@@ -57,3 +57,11 @@ node scripts/e01-smoke.mjs
 ```
 
 Completar aparte el reinicio, respaldo y restauración de la base sintética. Guardar resultados sin contraseñas ni datos personales.
+
+## Infraestructura cPanel verificada — 31/12/2026
+
+- Producción: Node.js 20.20.2 iniciado en `lingo.x.net.do` y base `xnetdo_lingo_app` con usuario propio. Python 3.11.18 legado en `api.lingo.x.net.do` permanece iniciado; no se modificó.
+- Creada base `xnetdo_lingo_edu_test` inicialmente vacía y usuario homónimo, con SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX y REFERENCES exclusivamente en esa base. No se concedieron permisos a producción ni acceso remoto MySQL.
+- Creado subdominio `lingo-educativo-test.x.net.do` con document root separado y aplicación Node 20 en modo Development, raíz `lingo-edu-test-app/frontend`, inicio `server.js` y `LINGO_DB_MODE=test`. Credenciales privadas únicamente en cPanel. El certificado HTTPS y el funcionamiento aún deben verificarse.
+- Workflow nuevo `.github/workflows/deploy-staging.yml`: compila, ejecuta las pruebas y sube solo a la raíz de staging desde `feature/lingo-educativo`. El workflow de producción queda separado y protegido a `main`.
+- Falta confirmar despliegue de staging, conexión a MySQL, smoke test real y recuperación de respaldo. E01 sigue en curso.

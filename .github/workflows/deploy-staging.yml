@@ -1,0 +1,65 @@
+name: Build and deploy Lingo Educativo (staging)
+
+on:
+  push:
+    branches: ["feature/lingo-educativo"]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/deploy-staging.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lingo-educativo-staging
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy-staging:
+    if: github.ref == 'refs/heads/feature/lingo-educativo'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install and test
+        working-directory: frontend
+        run: |
+          npm ci
+          node --test tests/*.test.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build isolated staging package
+        working-directory: frontend
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+        run: |
+          printf '{"environment":"staging","commit":"%s"}\n' "$GITHUB_SHA" > public/staging-build.json
+          npm run build
+          test -f .next/standalone/server.js
+      - name: Configure existing SFTP access
+        env:
+          CPANEL_SSH_KEY_B64: ${{ secrets.CPANEL_SSH_KEY_B64 }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s' "$CPANEL_SSH_KEY_B64" | base64 --decode > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p 22 latam.intodomain.com >> ~/.ssh/known_hosts
+      - name: Deploy only to Lingo Educativo staging
+        run: |
+          test "$GITHUB_REF" = "refs/heads/feature/lingo-educativo"
+          mkdir -p frontend/tmp
+          touch frontend/tmp/restart.txt
+          mkdir -p frontend/public
+          touch frontend/public/.keep
+          sftp -b - -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -P 22 xnetdo@latam.intodomain.com <<'SFTP'
+          put -r frontend/.next/standalone/. /home/xnetdo/lingo-edu-test-app/frontend/
+          put -r frontend/.next/static /home/xnetdo/lingo-edu-test-app/frontend/.next/
+          put -r frontend/public/. /home/xnetdo/lingo-edu-test-app/frontend/public/
+          put frontend/tmp/restart.txt /home/xnetdo/lingo-edu-test-app/frontend/tmp/restart.txt
+          SFTP
