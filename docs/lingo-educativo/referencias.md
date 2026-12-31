@@ -39,3 +39,7 @@ Este catálogo mantiene las referencias fijadas al commit revisado, y sus decisi
 - `finish.mp3`, voces de personajes, ilustraciones SVG de mascotas, logotipos y banderas: no se han incorporado. Utilizar identidad educativa original y material autorizado, no archivos de voz/sonido de procedencia no trazada.
 - `frontend/src/components/features/art/` mantiene todas las ilustraciones originales de Lingo. El robot educativo provisional vive en el paquete nuevo, no sustituye todavía ninguna mascota.
 - No se mezclan Clerk, Stripe, PostgreSQL/Neon, Django o FastAPI con la arquitectura MySQL existente.
+
+## Clon NirajDN — verificación adicional 31/12/2026
+
+https://duolingo-clone-liart.vercel.app/ redirige al login y coincide con homepage de la copia del usuario en GitHub. Revisados README, MascotOwl.tsx, AnimatedCounter, PathSkeleton, AppShell, AuthContext, CSS y página de lección del commit auditado. Usa SVG por expresión, animaciones CSS de entrada/desbloqueo, confeti y precarga; frontend Next.js 14, backend Django y SQLite. Reimplementar ideas con componentes propios, SVG y CSS accesibles; sin trasplantar backend, JWT en localStorage, corazones/monedas ni copiar código/activos sin licencia confirmada. No se inició sesión en el demo.

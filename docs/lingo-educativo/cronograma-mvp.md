@@ -1,6 +1,6 @@
 # Lingo Educativo — cronograma de implementación del MVP
 
-> **Estado:** planificación propuesta al 31/12/2026. E00 y E01 están aceptados técnicamente; E02–E09 están pendientes. Fechas objetivo, no promesa de entrega. No se publicará en producción sin autorización y verificación.
+> **Estado:** planificación propuesta al 31/12/2026. E00 y E01 están aceptados técnicamente; E02 está en revisión visual y E03–E09 están pendientes. Fechas objetivo, no promesa de entrega. No se publicará en producción sin autorización y verificación.
 
 **Objetivo:** que Cristian cree y publique una unidad de refuerzo a partir de sus materiales de clase, y que un grupo pueda estudiar, practicar y recibir repaso, con seguimiento docente.
 
@@ -29,7 +29,7 @@ Inicio objetivo: **lunes 04/01/2027**. Meta de piloto listo: **viernes 29/01/202
 |---|---|---|---|---|---|
 | E00 | Rama y kit visual | 31/12 | 31/12 | — | ✅ Aceptado técnicamente |
 | E01 | Entorno de pruebas seguro | 04/01 | 05/01 | E00 | ✅ Aceptado técnicamente 31/12 |
-| E02 | Lingo simplificado y sin penalizaciones | 06/01 | 07/01 | E01 | Pendiente |
+| E02 | Lingo simplificado y sin penalizaciones | 06/01 | 07/01 | E01 | En curso · diseño visual |
 | — | Revisión y margen del sprint 1 | 08/01 | 08/01 | E02 | Pendiente |
 | E03 | Asignaturas, grupos, publicación y accesos | 11/01 | 12/01 | E01–E02 | Pendiente |
 | E04 | Unidad manual de ciclos y motor de evaluación | 13/01 | 15/01 | E03 | Pendiente |
@@ -88,6 +88,8 @@ gantt
 **Aceptación:** login funciona en pruebas, los datos escritos en la base de pruebas persisten y no aparecen en producción. Compilación aprobada y respaldo/migración verificables. Usuario recibe enlace de pruebas o demostración.
 
 ### E02 — Interfaz limpia y avance libre (06–07/01)
+
+**Avance 31/12:** [maqueta navegable aislada, verificación y secuencia por bloques](E02-diseno-visual.md), pendiente de aprobación visual. No se integró frontend ni se modificó producción.
 
 **Trabajo**
 - [ ] Corregir el retorno aparente a login tras registro o cambio de cuenta detectado en staging; verificar el acceso directo sin recarga para docente y estudiantes.
@@ -183,7 +185,7 @@ gantt
 |---|---|---|---|---|
 | E00 | 31/12/26 | 31/12/26 | `86c752e`; build y 4 pruebas | Aceptado técnico |
 | E01 | 31/12/26 | 31/12/26 | `a6bb55e`; staging HTTPS, 11/11 pruebas, login/roles/persistencia y restauración real | Aceptado técnico |
-| E02 | — | — | — | Pendiente |
+| E02 | 31/12/26 | — | Maqueta navegable aislada y referencias revisables | En curso · diseño visual |
 | E03 | — | — | — | Pendiente |
 | E04 | — | — | — | Pendiente |
 | E05 | — | — | — | Pendiente |

@@ -26,9 +26,9 @@ La unidad piloto será estructuras repetitivas: comparaciones y condiciones, int
 - Node y Python publicados, dominio `lingo.x.net.do`, base de producción y `main` se conservan. No se instaló software en la Mac.
 - **2/10 entregables aceptados técnicamente**: E00 y E01. Siguiente E02.
 
-## Próximo paso: E02 — interfaz limpia y avance libre
+## E02 en curso — interfaz limpia y avance libre
 
-Primero corregir y probar la sincronización de sesión del cliente: se observó un retorno aparente a login tras registro/cambio de cuenta aunque la API ya había autenticado; la navegación directa al panel confirmó la sesión. Luego simplificar navegación y desvincular penalizaciones como está definido en el cronograma. Mantener las pruebas y despliegues en staging; no avanzar a E03 hasta verificar E02.
+Antes de integrar, revisar la [maqueta navegable y contrato visual](E02-diseno-visual.md): seis referencias gráficas y un prototipo HTML/CSS/SVG/JS aislado, renderizado y probado en navegador. Estilos, animaciones, recursos y pantallas independientes; las imágenes de IA son solo referencias. No se modificó frontend. Primero corregir y probar la sincronización de sesión del cliente: se observó un retorno aparente a login tras registro/cambio de cuenta aunque la API ya había autenticado; la navegación directa al panel confirmó la sesión. Luego simplificar navegación y desvincular penalizaciones como está definido en el cronograma. Mantener las pruebas y despliegues en staging; no avanzar a E03 hasta verificar E02.
 
 El MVP se publicará eventualmente en el dominio actual solo con aprobación del lanzamiento, respaldo y plan de reversión. El dominio independiente es el entorno de pruebas, no un nuevo producto ni sustituto inmediato de producción.
 
@@ -41,4 +41,4 @@ El MVP se publicará eventualmente en el dominio actual solo con aprobación del
 - Mantener las mejoras modulares, sin duplicar plataformas, sin hardcode de materias, sin dependencias innecesarias y sin render pesado en el computador personal. No guardar contraseñas, tokens ni información de estudiantes en el repositorio.
 - En cada nueva conversación de este proyecto, revisar este estado y el cronograma antes de proponer o implementar cambios; preguntar únicamente por decisiones que el estado y el código no resuelven.
 
-**Última decisión de sesión:** E01 verificado y aceptado técnicamente; E02 es el siguiente entregable. El asistente coordina las verificaciones directamente, sin requerir que el docente reenvíe respuestas entre chats.
+**Última decisión de sesión:** E01 verificado y aceptado técnicamente; E02 en curso, maqueta navegable pendiente de revisión visual. El asistente coordina las verificaciones directamente, sin requerir que el docente reenvíe respuestas entre chats.
