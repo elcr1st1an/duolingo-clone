@@ -1,0 +1,22 @@
+.podium{position:relative;display:block;width:112px;height:103px;isolation:isolate;border:0;padding:0;background:none;cursor:pointer;appearance:none;outline:none;color:#173e47;flex-shrink:0;-webkit-tap-highlight-color:transparent}
+.podium-model{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.podium-model .podium-face{transform-box:view-box;transform-origin:56px 54px;transition:transform .14s cubic-bezier(.2,.7,.4,1)}
+.podium-art{position:absolute;width:48%;height:52%;top:4%;left:26%;display:grid;place-items:center;transform-origin:50% 91%;transition:transform .16s cubic-bezier(.2,.7,.4,1);filter:drop-shadow(0 1px 0 #173e4718);pointer-events:none}
+.podium-object{width:100%;height:100%;overflow:visible}
+.podium.future .podium-art{filter:saturate(.65) drop-shadow(0 1px 0 #173e4718)}
+.podium-status{display:grid;place-items:center;position:absolute;left:70%;top:69%;width:23%;height:25%;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 0 rgba(21,72,53,.16);pointer-events:none}
+.podium-status svg{width:85%;height:85%}.done-mark{background:#58a700}.next-mark{background:#e8f3f6;border-color:#fff}
+.podium:not(.future):hover .podium-art{transform:translateY(-3px) rotate(-2deg)}
+.podium:not(.future):active .podium-face{transform:translateY(5px)}
+.podium:not(.future):active .podium-art{transform:translateY(5px)}
+.podium:focus-visible{outline:3px solid #168dc1;outline-offset:1px;border-radius:20px}
+.podium.current .podium-art{animation:podium-attention .9s cubic-bezier(.25,.8,.28,1) 2}
+.podium.completed-now .podium-art,.podium.demo-motion .podium-art{animation:podium-reward .66s cubic-bezier(.2,.75,.3,1) both}
+.podium.demo-motion[data-gesture=cycle] .object-loop,.podium:hover[data-gesture=cycle] .object-loop{transform-box:fill-box;transform-origin:center;animation:small-cycle .6s ease both}
+.podium.demo-motion[data-gesture=flag] .object-flag,.podium:hover[data-gesture=flag] .object-flag{transform-box:fill-box;transform-origin:left bottom;animation:small-flag .6s ease both}
+@keyframes podium-attention{0%,100%{transform:none}35%{transform:translateY(-5px) rotate(-3deg)}60%{transform:translateY(1px) rotate(1deg)}}
+@keyframes podium-reward{0%,100%{transform:none}40%{transform:translateY(-9px) scale(1.07)}75%{transform:translateY(1px) scale(.98)}}
+@keyframes small-cycle{0%,100%{transform:rotate(0)}50%{transform:rotate(12deg)}}
+@keyframes small-flag{0%,100%{transform:rotate(0)}40%{transform:rotate(-8deg)}70%{transform:rotate(4deg)}}
+.reduced .podium,.reduced .podium *{animation:none!important;transition:none!important}@media(prefers-reduced-motion:reduce){.podium,.podium *{animation:none!important;transition:none!important}}
+.current-mark{background:#168AC4}
