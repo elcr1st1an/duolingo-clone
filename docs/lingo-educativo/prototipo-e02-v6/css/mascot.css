@@ -1,0 +1,61 @@
+/* E02-V6: same approved V5 robot geometry, articulated SVG motion.
+   Logo stays static. Transform and opacity only; no JS timers or external animation libraries. */
+.mascot{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;overflow:visible}
+.mascot svg{width:100%;height:100%;display:block;overflow:visible}
+.logo-robot{width:38px;height:34px}.rail-robot{width:86px;height:86px}.sidebar-robot{width:76px;height:76px}
+.mascot .rig-body,.mascot .rig-head,.mascot .rig-arm-left,.mascot .rig-arm-right,.mascot .rig-eyes,.mascot .rig-antenna,.mascot .rig-shadow,.mascot .rig-effects,.mascot .rig-mouth,.mascot .rig-dot{transform-box:view-box}
+.mascot .rig-body{transform-origin:80px 143px}
+.mascot .rig-head{transform-origin:80px 93px}
+.mascot .rig-arm-left{transform-origin:53px 105px}
+.mascot .rig-arm-right{transform-origin:107px 105px}
+.mascot .rig-eyes{transform-origin:80px 58px;animation:rig-blink 4.2s ease-in-out infinite}
+.mascot .rig-antenna{transform-origin:80px 30px}
+.mascot .rig-mouth{transform-origin:80px 72px}
+.mascot .rig-shadow{transform-origin:80px 148px}
+.mascot .rig-effects{transform-origin:80px 80px}
+.mascot--neutral .rig-head,.mascot--rest .rig-head{animation:rig-idle 5s ease-in-out infinite}
+.mascot--welcome .rig-arm-right{animation:rig-wave 3.6s ease-in-out infinite}
+.mascot--welcome .rig-head{animation:rig-greet 3.6s ease-in-out infinite}
+.mascot--welcome .rig-antenna{animation:rig-antenna 3.6s ease-in-out infinite}
+.mascot--explain .rig-arm-right,.mascot--practice .rig-arm-right{animation:rig-point 3.2s ease-in-out 2}
+.mascot--explain .rig-mouth{animation:rig-speak 850ms ease-in-out 4}
+.mascot--explain .rig-head,.mascot--practice .rig-head{animation:rig-nod 2.2s ease-in-out 2}
+.mascot--thinking .rig-head{animation:rig-think 3.8s ease-in-out infinite}
+.mascot--thinking .rig-arm-right{animation:rig-think-hand 3.8s ease-in-out infinite}
+.mascot--thinking .rig-effects{animation:rig-think-bubbles 2s ease-in-out infinite}
+.mascot--encourage .rig-arm-left{animation:rig-support-left 1.6s ease-in-out 1}
+.mascot--encourage .rig-arm-right{animation:rig-support-right 1.6s ease-in-out 1}
+.mascot--encourage .rig-head{animation:rig-nod 1.35s ease-in-out 1}
+.mascot--correct .rig-body,.mascot--surprise .rig-body{animation:rig-hop .85s cubic-bezier(.25,.7,.35,1) 1}
+.mascot--correct .rig-arm-left,.mascot--surprise .rig-arm-left,.mascot--celebrate .rig-arm-left,.mascot--achievement .rig-arm-left{animation:rig-cheer-left 1.35s ease-out 1}
+.mascot--correct .rig-arm-right,.mascot--surprise .rig-arm-right,.mascot--celebrate .rig-arm-right,.mascot--achievement .rig-arm-right{animation:rig-cheer-right 1.35s ease-out 1}
+.mascot--correct .rig-effects,.mascot--surprise .rig-effects,.mascot--celebrate .rig-effects,.mascot--achievement .rig-effects{animation:rig-fireworks 1.35s ease-out 1}
+.mascot--celebrate .rig-body,.mascot--achievement .rig-body{animation:rig-dance 1.6s cubic-bezier(.22,.64,.35,1) 1}
+.mascot--celebrate .rig-shadow,.mascot--achievement .rig-shadow{animation:rig-shadow 1.6s ease-in-out 1}
+.mascot--loading .rig-antenna{animation:rig-antenna 1.6s ease-in-out infinite}
+.mascot--loading .rig-dot{animation:rig-dot 1.2s ease-in-out infinite}
+.mascot--loading .rig-dot-2{animation-delay:.2s}.mascot--loading .rig-dot-3{animation-delay:.4s}
+.mascot--rest .rig-arm-right{animation:rig-wave 3.6s ease-in-out 1}
+@keyframes rig-blink{0%,44%,49%,79%,84%,100%{transform:scaleY(1)}46.5%,81.5%{transform:scaleY(.10)}}
+@keyframes rig-idle{0%,100%{transform:rotate(0)}40%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}}
+@keyframes rig-wave{0%,8%,55%,100%{transform:rotate(0)}16%,35%{transform:rotate(-23deg)}25%,45%{transform:rotate(16deg)}}
+@keyframes rig-greet{0%,8%,60%,100%{transform:rotate(0)}20%,42%{transform:rotate(-6deg)}}
+@keyframes rig-antenna{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}65%{transform:rotate(9deg)}}
+@keyframes rig-point{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-14deg)}38%{transform:rotate(-6deg)}}
+@keyframes rig-speak{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.65)}}
+@keyframes rig-nod{0%,100%{transform:rotate(0) translateY(0)}25%,65%{transform:rotate(-4deg) translateY(3px)}45%{transform:rotate(1deg) translateY(-2px)}}
+@keyframes rig-think{0%,100%{transform:rotate(0)}22%,62%{transform:rotate(8deg)}}
+@keyframes rig-think-hand{0%,100%{transform:rotate(0)}25%,60%{transform:rotate(10deg)}}
+@keyframes rig-think-bubbles{0%,100%{opacity:.6;transform:translateY(1px)}50%{opacity:1;transform:translateY(-3px)}}
+@keyframes rig-support-left{0%,100%{transform:rotate(0)}35%,68%{transform:rotate(18deg)}}
+@keyframes rig-support-right{0%,100%{transform:rotate(0)}35%,68%{transform:rotate(-18deg)}}
+@keyframes rig-hop{0%,100%{transform:translateY(0) scale(1)}18%{transform:scale(1.07,.92)}48%{transform:translateY(-17px) scale(.96,1.06)}76%{transform:translateY(0) scale(1.04,.94)}}
+@keyframes rig-cheer-left{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(24deg)}40%,80%{transform:rotate(-10deg)}}
+@keyframes rig-cheer-right{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-24deg)}40%,80%{transform:rotate(10deg)}}
+@keyframes rig-fireworks{0%{opacity:0;transform:scale(.55)}30%{opacity:1;transform:scale(1.1)}65%{opacity:1;transform:scale(1.02)}100%{opacity:1;transform:scale(1)}}
+@keyframes rig-dance{0%,100%{transform:translateY(0) rotate(0) scale(1)}12%{transform:scale(1.09,.91)}28%{transform:translateY(-22px) rotate(-8deg) scale(.95,1.04)}43%{transform:translateY(0) rotate(-3deg) scale(1.06,.95)}62%{transform:translateY(-17px) rotate(8deg) scale(.95,1.04)}82%{transform:translateY(0) rotate(2deg) scale(1.04,.96)}}
+@keyframes rig-shadow{0%,100%{transform:scale(1);opacity:1}28%,62%{transform:scale(.64);opacity:.55}}
+@keyframes rig-dot{0%,100%{opacity:.35;transform:translateY(1px)}50%{opacity:1;transform:translateY(-4px)}}
+@media(max-width:700px){.brand-mobile .logo-robot{width:30px;height:28px}.rail-robot{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){.mascot,.mascot *{animation:none!important;transform:none!important}}
+.reduced .mascot,.reduced .mascot *{animation:none!important;transform:none!important}
