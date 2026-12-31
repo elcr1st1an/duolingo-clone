@@ -21,22 +21,16 @@ La unidad piloto será estructuras repetitivas: comparaciones y condiciones, int
 - Rama de trabajo: `feature/lingo-educativo`, creada desde `main` en `2c72b49811df06b42a7f7ff9577888238d0796c5`.
 - E00 aceptado técnicamente: commit `86c752e1a25fef52c9373f6394e8561f8e2975bc`. Se agregaron seis componentes visuales reutilizables, funciones auxiliares, cuatro pruebas, catálogo y maqueta. La compilación pasó; las cuatro pruebas pasaron; el kit aún no está conectado a la navegación ni a las lecciones.
 - Cronograma inicial registrado en `5f0fe290a1185cd9f9cbccb4441bb12de3149b1e`: 4 sprints, 10 entregables E00–E09, 1/10 técnicamente aceptado. El 15/01 es la meta de primera unidad funcional sin IA y el 29/01 la meta de decisión de piloto/lanzamiento.
-- No se modificó `main`, no se desplegó la rama, no se realizaron migraciones ni se modificaron las cuentas o datos del servidor.
-- La arquitectura montada es Next.js/Node.js + MySQL en cPanel. El backend Python sigue en GitHub como legado; aún se debe verificar si hay servicios activos que puedan desactivarse. No se agrega ni se retira infraestructura sin verificar.
-- E01 en curso: el remoto se actualizó por `fetch` y fast-forward preservando los cambios locales. Añadida una protección que detiene el DDL en desarrollo si el destino de pruebas no está declarado y no coincide con los identificadores explícitos; 11/11 pruebas y build aprobados tras recuperar y reforzar los cambios de Codex en la nube. Se verificó el rechazo HTTP 500 frente a un destino de prueba sintético incorrecto en el build optimizado.
-- Aún no existe evidencia de base MySQL de pruebas, permisos restringidos, sesión autenticada de cPanel ni persistencia/recuperación. No se instaló motor en la Mac. MariaDB 11.8.9 fue inicializado en un datadir temporal de nube, pero no pudo arrancar por restricción del socket Unix. Se preparó el smoke test de integración; falta ejecutarlo con una base independiente, y verificar respaldo y recuperación en hosting. Nunca se conectó a producción.
+- E01 aceptado técnicamente el 31/12/2026. Staging independiente en https://lingo-educativo-test.x.net.do, despliegue `a6bb55e64d7a925588f01629c4a146305a3a14ea`, [ejecución exitosa](https://github.com/elcr1st1an/duolingo-clone/actions/runs/53002460073), 11/11 pruebas, build aprobado. MySQL/MariaDB exclusivo de staging, cuenta limitada, certificado HTTPS y guardia contra destino de producción verificados.
+- Pruebas manuales reales: docente, estudiantes de dos grupos y estudiante sin grupo; acceso administrativo denegado a estudiantes; persistencia de identidades y grupos tras reinicio, respaldo y restauración en una base independiente (15 tablas, 390 filas). El script automatizado de integración queda como herramienta repetible y no se afirma que se ejecutó completo.
+- Node y Python publicados, dominio `lingo.x.net.do`, base de producción y `main` se conservan. No se instaló software en la Mac.
+- **2/10 entregables aceptados técnicamente**: E00 y E01. Siguiente E02.
 
-## Próximo paso: completar E01 — entorno seguro de pruebas
+## Próximo paso: E02 — interfaz limpia y avance libre
 
-Continuar E01 desde el [protocolo operativo](E01-entorno-pruebas.md):
+Primero corregir y probar la sincronización de sesión del cliente: se observó un retorno aparente a login tras registro/cambio de cuenta aunque la API ya había autenticado; la navegación directa al panel confirmó la sesión. Luego simplificar navegación y desvincular penalizaciones como está definido en el cronograma. Mantener las pruebas y despliegues en staging; no avanzar a E03 hasta verificar E02.
 
-1. Comprobar estado actual de la rama, producción y servicios de hosting sin cambiar nada.
-2. Confirmar separación de MySQL de producción y entorno de pruebas; crear estructura aislada y datos sintéticos, sin copiar datos personales innecesarios.
-3. Asegurar que las pruebas y migraciones nunca apuntan a producción; documentar respaldo, configuración y procedimiento de recuperación.
-4. Comprobar inicio/cierre de sesión con docente y estudiantes de dos grupos, persistencia, compilación y ausencia de cambios en producción.
-5. Informar evidencia técnica y mostrar el resultado. Solo entonces comenzar E02.
-
-La estimación 04–05/01 no es una restricción; puede adelantarse con acceso seguro y tiempo disponible. No hay trabajo automático iniciado ni fecha de despliegue comprometida. Mientras falten sesión autenticada de cPanel y una base de pruebas inequívoca, mantener E01 bloqueado y no intentar conexiones ni cambios con accesos inciertos.
+El MVP se publicará eventualmente en el dominio actual solo con aprobación del lanzamiento, respaldo y plan de reversión. El dominio independiente es el entorno de pruebas, no un nuevo producto ni sustituto inmediato de producción.
 
 ## Reglas de colaboración
 
@@ -47,4 +41,4 @@ La estimación 04–05/01 no es una restricción; puede adelantarse con acceso s
 - Mantener las mejoras modulares, sin duplicar plataformas, sin hardcode de materias, sin dependencias innecesarias y sin render pesado en el computador personal. No guardar contraseñas, tokens ni información de estudiantes en el repositorio.
 - En cada nueva conversación de este proyecto, revisar este estado y el cronograma antes de proponer o implementar cambios; preguntar únicamente por decisiones que el estado y el código no resuelven.
 
-**Última decisión de sesión:** E01 está en curso. El asistente coordina directamente las verificaciones para no pedir al responsable reenviar respuestas entre chats. Pendiente disponer de cPanel o un MySQL aislado utilizable.
+**Última decisión de sesión:** E01 verificado y aceptado técnicamente; E02 es el siguiente entregable. El asistente coordina las verificaciones directamente, sin requerir que el docente reenvíe respuestas entre chats.

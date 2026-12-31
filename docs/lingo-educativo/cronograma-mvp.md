@@ -1,6 +1,6 @@
 # Lingo Educativo — cronograma de implementación del MVP
 
-> **Estado:** planificación propuesta al 31/12/2026. E00 está verificado; E01 está en curso y E02–E09 están pendientes. Fechas objetivo, no promesa de entrega. No se publicará en producción sin autorización y verificación.
+> **Estado:** planificación propuesta al 31/12/2026. E00 y E01 están aceptados técnicamente; E02–E09 están pendientes. Fechas objetivo, no promesa de entrega. No se publicará en producción sin autorización y verificación.
 
 **Objetivo:** que Cristian cree y publique una unidad de refuerzo a partir de sus materiales de clase, y que un grupo pueda estudiar, practicar y recibir repaso, con seguimiento docente.
 
@@ -28,7 +28,7 @@ Inicio objetivo: **lunes 04/01/2027**. Meta de piloto listo: **viernes 29/01/202
 | ID | Entregable | Inicio | Fin objetivo | Depende de | Estado |
 |---|---|---|---|---|---|
 | E00 | Rama y kit visual | 31/12 | 31/12 | — | ✅ Aceptado técnicamente |
-| E01 | Entorno de pruebas seguro | 04/01 | 05/01 | E00 | En curso · bloqueado |
+| E01 | Entorno de pruebas seguro | 04/01 | 05/01 | E00 | ✅ Aceptado técnicamente 31/12 |
 | E02 | Lingo simplificado y sin penalizaciones | 06/01 | 07/01 | E01 | Pendiente |
 | — | Revisión y margen del sprint 1 | 08/01 | 08/01 | E02 | Pendiente |
 | E03 | Asignaturas, grupos, publicación y accesos | 11/01 | 12/01 | E01–E02 | Pendiente |
@@ -72,24 +72,25 @@ gantt
 - [x] Comprobar que `main` quedó intacta y no hubo despliegue.
 - Evidencia: commit `86c752e1a25fef52c9373f6394e8561f8e2975bc`.
 
-### E01 — Entorno de pruebas seguro (04–05/01)
+### E01 — Entorno de pruebas seguro (verificado el 31/12)
 
 **Registro de avance — 31/12/2026:** rama `feature/lingo-educativo` sincronizada por fast-forward con el remoto, conservando cambios de documentación; `npm ci` completado, 11/11 pruebas (7 de seguridad de DB y 4 de presentación) aprobadas, `npm run build` y `git diff --check` aprobados. Se añadió protección de DDL contra destinos de prueba no declarados, no coincidentes o iguales a producción. El workflow de publicación automática está limitado a `main`; no se ejecutó `workflow_dispatch` ni se modificó producción. Estas pruebas locales no satisfacen por sí solas la aceptación de E01.
 
-**Bloqueo:** falta identificar y verificar una base MySQL de pruebas distinta de producción y disponer de sesión autenticada de cPanel para revisar servicios, respaldo y recuperación. No hay motor instalado en la Mac. Se inicializó MariaDB en nube pero el arranque fue impedido por la restricción del socket Unix. El build optimizado rechazó una configuración sintética incorrecta, y el smoke test está preparado; todavía no hay conexión SQL verificada. No hay evidencia aún de aislamiento real, persistencia, login de docente/estudiantes de dos grupos ni restauración de respaldo. Mantener E01 en curso hasta obtener esa evidencia.
+**Cierre técnico (31/12):** entorno exclusivo con HTTPS, base MariaDB de pruebas y permisos limitados; build, 11 pruebas, verificación manual de docente, dos estudiantes de grupos diferentes y estudiante sin grupo; reinicio y recuperación real (15 tablas, 390 filas). [Evidencia detallada y procedimiento](E01-entorno-pruebas.md). No se modificó producción. Se identificó un ajuste de estado de sesión del cliente que debe cerrarse al iniciar E02.
 
 **Trabajo**
-- [ ] Verificar qué servicios Node y Python están activos; confirmar dependencias antes de desactivar el antiguo backend (no eliminarlo).
-- [ ] Preparar MySQL de pruebas separado, con acceso restringido y datos ficticios; exportar estructura y respaldo autorizado sin mover datos personales a servicios externos.
-- [ ] Definir archivos de migración versionados; comprobar nombre/conexión de base antes de aplicar cambios. No tocar producción.
-- [ ] Configurar build y ejecución en pruebas sin habilitar publicación automática de la rama a cPanel publicado.
-- [ ] Crear casos de prueba con docente, estudiantes de dos grupos y una cuenta sin grupo; verificar inicio/cierre de sesión.
+- [x] Verificar servicios Node y Python activos; se conservan ambos sin cambios (no retirar legado sin confirmar dependencias).
+- [x] Preparar MySQL de pruebas separado, con acceso restringido y datos ficticios; exportar estructura y respaldo autorizado sin mover datos personales a servicios externos.
+- [x] Verificar inicializador y protección de destino versionados; comprobar nombre/conexión antes del DDL. Nuevas migraciones se versionarán por entregable. No tocar producción.
+- [x] Configurar build y ejecución en pruebas sin habilitar publicación automática de la rama a cPanel publicado.
+- [x] Crear casos de prueba con docente, estudiantes de dos grupos y una cuenta sin grupo; verificar inicio/cierre de sesión y permisos de servidor.
 
 **Aceptación:** login funciona en pruebas, los datos escritos en la base de pruebas persisten y no aparecen en producción. Compilación aprobada y respaldo/migración verificables. Usuario recibe enlace de pruebas o demostración.
 
 ### E02 — Interfaz limpia y avance libre (06–07/01)
 
 **Trabajo**
+- [ ] Corregir el retorno aparente a login tras registro o cambio de cuenta detectado en staging; verificar el acceso directo sin recarga para docente y estudiantes.
 - [ ] Simplificar navegación de escritorio y móvil: Aprender, Practicar, Perfil, Ajustes y Administración solo para docente.
 - [ ] Quitar tienda, gemas, publicidad de suscripción y clasificación visible; deshabilitar operaciones de compra/recarga no necesarias.
 - [ ] Desvincular corazones y cofres del acceso/avance. Conservar registros antiguos, XP y rachas motivadoras, sin condiciones comerciales para estudiar.
@@ -181,7 +182,7 @@ gantt
 | ID | Inicio real | Fin real | Evidencia | Estado |
 |---|---|---|---|---|
 | E00 | 31/12/26 | 31/12/26 | `86c752e`; build y 4 pruebas | Aceptado técnico |
-| E01 | 31/12/26 | — | guardia de destino DB; 11/11 pruebas, build y diff-check aprobados; integración DB/hosting pendiente | En curso · bloqueado |
+| E01 | 31/12/26 | 31/12/26 | `a6bb55e`; staging HTTPS, 11/11 pruebas, login/roles/persistencia y restauración real | Aceptado técnico |
 | E02 | — | — | — | Pendiente |
 | E03 | — | — | — | Pendiente |
 | E04 | — | — | — | Pendiente |
