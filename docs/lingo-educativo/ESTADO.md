@@ -87,3 +87,6 @@ El MVP se publicará eventualmente en el dominio actual solo con aprobación del
 
 
 **Aprobación 01/01/2027 10:13 AST:** Cristian aprueba expresamente la ruta Estaciones de aprendizaje con andenes A/B y llegada terminal ajustada. Conservar la versión `Lingo_Estaciones_Andenes_Orientados.html` (Library ID libfile_c36883594d4881919426d0e94b13d533, fuentes libfile_31f6d468ae748191951e0c785eb36aed). Dos de cuatro rutas visuales aprobadas: Islas y Estaciones. Siguiente: Circuito de código; luego Sendero clásico. E02 continúa; no despliegue ni cambios a las dos rutas aprobadas.
+
+
+**Inicio Circuito de código 10:15 AST:** Inventario de 21 recursos previos revisado; las piezas decorativas pueden reutilizarse, pero los chips isométricos y conectores frontales no deben mezclarse sin coherencia. Prompt de Gemini enviado con referencia aprobada, inventario y capturas PC/móvil de Estaciones: fondo blanco con trama tenue, chips en perspectiva coherente, conectores compatibles y sin flechas de dirección incorporadas, pulso eléctrico animado por código, estados completado/actual/bloqueado/lectura/reto/logro. Requiere maquetas PC 654 px/móvil 353 px, atlas de chips y conectores, y plano técnico de anclajes. Aplicar criterio de longitud dinámica 6/12/15/30 y verificación responsive. Pendiente recibir recursos; conservar Islas/Estaciones íntegramente. E02 abierto.
