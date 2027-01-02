@@ -12,6 +12,8 @@
 
 ## 1. Alcance exacto del MVP
 
+**Decisión 02/01/2027:** el MVP incluye tres rutas visuales (Islas de conocimiento, Estaciones de aprendizaje y Sendero clásico); Circuito de código PCB se reserva para MVP 2.0 y no bloquea E02 ni el piloto. La revisión de diseño se hará en orden: rutas, sistema visual global, pantallas de estudiante, lecciones, panel docente y seguimiento; la implementación funcional conserva las dependencias y criterios E02–E07.
+
 - Una asignatura inicial: Programación / Desarrollo de aplicaciones; dos grupos sintéticos para probar aislamiento, un grupo piloto autorizado.
 - Una unidad completa de estructuras repetitivas: condiciones/comparaciones, introducción a ciclos, FOR, WHILE, DO WHILE, comparación y reto integrador.
 - Lecciones cortas de lectura, ejemplo y ejercicios. Cinco tipos de ejercicios existentes adaptados, más verdadero/falso y ordenar pasos cuando se pueda reutilizar su motor.
@@ -29,7 +31,7 @@ Inicio objetivo: **lunes 04/01/2027**. Meta de piloto listo: **viernes 29/01/202
 |---|---|---|---|---|---|
 | E00 | Rama y kit visual | 31/12 | 31/12 | — | ✅ Aceptado técnicamente |
 | E01 | Entorno de pruebas seguro | 04/01 | 05/01 | E00 | ✅ Aceptado técnicamente 31/12 |
-| E02 | Lingo simplificado y sin penalizaciones | 06/01 | 07/01 | E01 | En curso · revisión V8 |
+| E02 | Lingo simplificado y sin penalizaciones | 06/01 | 07/01 | E01 | En curso · Sendero clásico y sistema visual; PCB diferido |
 | — | Revisión y margen del sprint 1 | 08/01 | 08/01 | E02 | Pendiente |
 | E03 | Asignaturas, grupos, publicación y accesos | 11/01 | 12/01 | E01–E02 | Pendiente |
 | E04 | Unidad manual de ciclos y motor de evaluación | 13/01 | 15/01 | E03 | Pendiente |
